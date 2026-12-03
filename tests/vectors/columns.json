@@ -383,6 +383,72 @@
    "forecast": {
     "simulations": 1500,
     "seed": 7919
+   },
+   "reading": {
+    "shared_races": "own_class",
+    "names": {
+     "main": "^(.*?)\\s*\\b([A-Z])(\\d*)-Main$",
+     "bracket": "^(.*?)\\s*\\b1/(\\d+)\\s*(?:Final|\\((?:Odd|Even)\\))$",
+     "heat": "^(.*?)\\s*\\((?:Heat|Round) \\d+(?:/\\d+)?\\)$"
+    },
+    "finish": {
+     "mains": "one_order",
+     "legs": "points_page",
+     "missed_leg_extra": 1,
+     "legs_tie": "laps",
+     "bumped_up_no_start": "higher_main",
+     "points_page_order": "page",
+     "points": "flag",
+     "points_lower_better": true,
+     "untimed_main": "grid",
+     "final_results_page": true,
+     "did_not_qualify": "non_starters",
+     "did_not_qualify_order": [
+      "site_ranking",
+      "speed"
+     ],
+     "non_starters": "after_starters",
+     "non_starter_order": [
+      "grid",
+      "speed",
+      "site_ranking",
+      "fastest_lap"
+     ],
+     "no_mains": "site_best_run",
+     "min_racers": 2
+    },
+    "speed": {
+     "single_lap_fallback": true,
+     "site_ranking_fallback": true,
+     "two_cars": "each_car"
+    },
+    "laps": {
+     "own_pace_share": 0.25,
+     "own_pace_min_laps": 6,
+     "own_pace_floor": 0.6,
+     "field_pace_min_laps": 8,
+     "bad_read_own": 0.75,
+     "bad_read_own_2": 0.85,
+     "bad_read_field_2": 0.9,
+     "first_lap_min": 0.9,
+     "short_lap": 0.6,
+     "typical_share": 0.25,
+     "typical_min_racers": 2,
+     "typical_min_laps": 8,
+     "fragment_own": 0.4,
+     "after_fragment": 0.9,
+     "practice_stop_cap": 3
+    },
+    "missed_loops": {
+     "count": true,
+     "tolerance": 0.08,
+     "share": 0.4,
+     "min_laps": 5,
+     "max_multiple": 3,
+     "steady_laps": 2,
+     "field_match": 0.25,
+     "min_other_racers": 2
+    }
    }
   },
   "as_of": null,
@@ -456,6 +522,72 @@
    "forecast": {
     "simulations": 1500,
     "seed": 7919
+   },
+   "reading": {
+    "shared_races": "own_class",
+    "names": {
+     "main": "^(.*?)\\s*\\b([A-Z])(\\d*)-Main$",
+     "bracket": "^(.*?)\\s*\\b1/(\\d+)\\s*(?:Final|\\((?:Odd|Even)\\))$",
+     "heat": "^(.*?)\\s*\\((?:Heat|Round) \\d+(?:/\\d+)?\\)$"
+    },
+    "finish": {
+     "mains": "one_order",
+     "legs": "points_page",
+     "missed_leg_extra": 1,
+     "legs_tie": "laps",
+     "bumped_up_no_start": "higher_main",
+     "points_page_order": "page",
+     "points": "flag",
+     "points_lower_better": true,
+     "untimed_main": "grid",
+     "final_results_page": true,
+     "did_not_qualify": "non_starters",
+     "did_not_qualify_order": [
+      "site_ranking",
+      "speed"
+     ],
+     "non_starters": "after_starters",
+     "non_starter_order": [
+      "grid",
+      "speed",
+      "site_ranking",
+      "fastest_lap"
+     ],
+     "no_mains": "site_best_run",
+     "min_racers": 2
+    },
+    "speed": {
+     "single_lap_fallback": true,
+     "site_ranking_fallback": true,
+     "two_cars": "each_car"
+    },
+    "laps": {
+     "own_pace_share": 0.25,
+     "own_pace_min_laps": 6,
+     "own_pace_floor": 0.6,
+     "field_pace_min_laps": 8,
+     "bad_read_own": 0.75,
+     "bad_read_own_2": 0.85,
+     "bad_read_field_2": 0.9,
+     "first_lap_min": 0.9,
+     "short_lap": 0.6,
+     "typical_share": 0.25,
+     "typical_min_racers": 2,
+     "typical_min_laps": 8,
+     "fragment_own": 0.4,
+     "after_fragment": 0.9,
+     "practice_stop_cap": 3
+    },
+    "missed_loops": {
+     "count": true,
+     "tolerance": 0.08,
+     "share": 0.4,
+     "min_laps": 5,
+     "max_multiple": 3,
+     "steady_laps": 2,
+     "field_match": 0.25,
+     "min_other_racers": 2
+    }
    }
   },
   "rankings": {

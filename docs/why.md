@@ -10,6 +10,37 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 - **A non-starter has no finishing result in the rating.** A car can break before the start. Placing them last would say they lost to everyone in a race they never ran. They keep their speed result. They still score championship points, because they took part.
 - **Groups fixed before the race are separate results.** Pilots in different fixed groups never raced each other. Mains connected on the day, with bump-ups, stay one order, because the day's speed linked them.
 
+## Reading a race day
+
+`readRaceDay` follows these rules (settings in the rule set's `reading` section). Each one is there because a real club race day needed it.
+
+**Laps** (`reading.laps`). A timing loop can miss a car, read it twice, or read a cut. So a lap only counts toward the speed order when it looks like a real lap:
+
+- A lap under 60 % of the field's typical lap (`short_lap`, `typical_share`) is nobody's lap: a double reading.
+- A lap under 75 % of the racer's own pace, and faster than the field's best pace, is a double read or a cut (`bad_read_own`). Under 85 % of their own pace and under 90 % of the field's is too (`bad_read_own_2`, `bad_read_field_2`).
+- The first lap must be at least 90 % of the racer's pace (`first_lap_min`): a start from the grid or the pits can make it a partial lap.
+- A fragment (under 40 % of the racer's pace) splits one lap in two, so the next lap goes too when it is short as well (`fragment_own`, `after_fragment`).
+- A racer's own pace is the fast quarter of their laps, once they have 6 laps, without laps under 60 % of their middle lap (`own_pace_*`). With too few laps to tell, every lap that isn't far too short counts.
+- On a practice night, laps over 3 times the field's pace are stops, not laps, and stay out of a racer's own pace (`practice_stop_cap`).
+
+**Missed loops** (`reading.missed_loops`). When a loop keeps missing one car, some of its laps read at an exact 2 or 3 times its normal lap. When that happens on at least 40 % of a racer's laps, within 8 % (`share`, `tolerance`), and the racer's normal lap matches the field's, the missed laps are counted back in and the racer re-placed by laps. One slow lap is a crash, not a missed loop.
+
+**The speed order** (`reading.speed`, `results.speed_run_laps`). Best 3 real laps in a row from any race of the day. Racers who never ran 3 in a row come after, by their best real lap (`single_lap_fallback`). A class with no lap times at all uses the timing site's own ranking, but only if it matches the starting grid of the mains (`site_ranking_fallback`): a ranking that didn't set the grid measures something else. A racer in two cars gets each car's best run (`two_cars`).
+
+**The finishing order** (`reading.finish`).
+
+- Mains connected by bump-ups are one order: A-Main, then B-Main (`mains`). A racer bumped up is placed by the higher main. One who was bumped up but didn't start it is placed last there with the laps of their lower main (`bumped_up_no_start`): they earned the spot.
+- A main run in legs follows its points page (`legs`, `points_page_order`). A page whose order contradicts its own points is flagged for a person (`points`); nothing is guessed. With no points page, the order is the total of places over the legs, a missed leg counting as the field plus one (`missed_leg_extra`), ties by laps (`legs_tie`).
+- A main uploaded twice: a mostly empty copy is a false start and is left out; two full copies are flagged.
+- A main with no laps at all wasn't timed: its racers go by their starting spot, which the heats set (`untimed_main`). A lower main with no laps under a timed one wasn't run.
+- Knockout rounds: the final's order, then each earlier round's racers who went no further, by laps and time.
+- Laps scored by hand (laps with no time) are placed by laps within their main.
+- Racers who made no main, when the timing site's Final Results page lists them with laps, come right after the mains as finishers, in that page's order (`final_results_page`): the site placed them from the day's qualifying, so they raced, and its order is the event's own.
+- Other racers who ran the heats but made no main, and racers who didn't start the main, come after the starters (`did_not_qualify`, `non_starters`): by their best starting spot, then their speed, then the timing site's ranking, then their fastest lap (`non_starter_order`). They don't go into the events' finishing order (see Results above). A racer with no laps all day is left out.
+- A night of timed rounds with no mains: ranked by the timing site's best 3 laps in a row (`no_mains`), or by our own best 3 when the site has none, or by laps when there are no times (flagged).
+- A main shared by two classes: each class's order holds only its own racers (`shared_races`).
+- A class with fewer than 2 racers gives no order (`min_racers`).
+
 ## Ratings
 
 - **One rating period is one week.** Glicko-2 updates in periods. A week holds a race day or a race weekend.

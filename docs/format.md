@@ -45,6 +45,54 @@ The playground reads it (`readTabs` in `web/sheets.js`); the RaceRank package it
 
 Spell each pilot's name the same way every time: the name is the pilot.
 
+## Race day (JSON, for `readRaceDay`)
+
+Everything a timing site shows of one race day: every heat, main, leg and lap. `readRaceDay(day, rules)` turns it into each class's finishing order and speed order, ready for the events file above, plus a list of problems for an organizer to look at. It is the shape RacingRank's importer (`everything()`) reads off a timing site's pages.
+
+```json
+{
+  "date": "2025-01-11",
+  "name": "Club race 1",
+  "track": "Example raceway",
+  "practice": false,
+  "entries": [{"racer": "Ava Lindqvist", "class": "Buggy", "number": "7", "transponder": "1234567"}],
+  "races": [
+    {
+      "heading": "Buggy A-Main",
+      "round": "Main Events",
+      "rows": [
+        {"place": "1", "racer": "Ava Lindqvist", "car": "1", "qual": "2", "result": "17/5:02.100", "top3": "52.310",
+         "laps": [{"lap": 1, "time": "19.200"}, {"lap": 2, "time": "17.550"}]}
+      ]
+    }
+  ],
+  "finals": [
+    {"class": "Buggy", "main": "A", "rows": [{"place": "1", "racer": "Ava Lindqvist", "points": "3"}]}
+  ],
+  "final_results": [
+    {"place": "1", "racer": "Ava Lindqvist", "result": "[1] 17/5:02.100", "race": "A Main", "class": "Buggy"},
+    {"place": "9", "racer": "Bruno Okafor", "result": "6/2:01.300", "race": "Qualified 9th", "class": "Buggy"}
+  ],
+  "fastest_laps_ranking": [{"place": "1", "racer": "Ava Lindqvist", "result": "3/52.310", "class": "Buggy"}]
+}
+```
+
+| Field | Needed | What it is |
+|---|---|---|
+| `races` | yes | Every race of the day, in any order. |
+| `races[].heading` | yes | The race's name. Its kind comes from the name, with the patterns in the rules' `reading.names`: `Buggy A-Main` (a main; `A1-Main`, `A2-Main` are legs of one main), `Buggy 1/2 (Odd)` or `Buggy 1/1 Final` (knockout rounds), `Buggy (Heat 1/3)` (a heat). Anything else is a practice or qualifying round. The class is the longest known class name the heading starts with (from `entries`, `finals` and the mains). |
+| `races[].rows` | yes | One row per car: `racer`; `place`; `result` as `laps/time` (`17/5:02.1`, `[2] 40/30:44.274` with points, or `0`); `qual`, the starting spot; `car`, to tell apart two cars of one racer; `top3`, the timing site's own best 3 laps in a row; `laps`, each lap's time (`[{"lap", "time"}]`, or plain numbers). Times are seconds or `m:ss.sss`. |
+| `races[].round` | no | The timing site's round name. |
+| `races[].class` | no | The class, when the heading doesn't say. |
+| `date` | no | `YYYY-MM-DD`; copied to the events. |
+| `practice` | no | `true` for a practice night: a speed order only. |
+| `entries` | no | Who entered which class. With it, a main shared by two classes is split by class, and a heat's racers are matched to their class. |
+| `finals` | no | A points page for a main run in legs: `class`, `main` (the letter) and `rows` (`racer`, `points`) in the page's order. |
+| `final_results` | no | The timing site's own final results of the day, per class, in its order: `racer`, `place`, `result`, `class`, and `race`, the race that placed them (`A Main`, `Final`, or `Qualified 9th` for a racer who made no main). Used to place racers who made no main (`reading.finish.final_results_page`). |
+| `fastest_laps_ranking` | no | The timing site's own ranking of the class (`racer`, `result`, `class`), in its order: used only when a class has no lap times, and for racers who didn't start the main. |
+
+Other fields are ignored. Every number and choice in the reading is in the rule set's `reading` section; `docs/why.md` says why each one is there.
+
 ## Spreadsheet (CSV)
 
 One row per pilot per result, with a header row:

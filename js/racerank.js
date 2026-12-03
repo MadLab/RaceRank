@@ -194,6 +194,462 @@ export function practiceNight(lapsByPilot, rules) {
   return [order.filter(([p]) => !out.includes(p)), out];
 }
 
+// ---------- reading a race day ----------
+// From every heat, main, leg and lap of a race day (as a timing site shows them) to each class's finishing order and
+// speed order. Every number and choice is in the rules' "reading" section; why each rule is there: docs/why.md.
+
+/** A name as compared: spaces squeezed, upper case. */
+export const nameKey = s => String(s ?? "").replace(/\s+/g, " ").trim().toUpperCase();
+/** Seconds from "25.730", "1:02.5" or "1:05:12.524"; null for anything else. */
+export const clock = s => { s = String(s ?? "").trim(); return /^\d+(:\d+)*(\.\d+)?$/.test(s) ? s.split(":").reduce((t, x) => t * 60 + Number(x), 0) : null; };
+/** {laps, time, points} from a result like "[2] 40/30:44.274 (DNF)", "17/5:02.1" or "0". */
+export function raceResult(s) {
+  s = String(s ?? "");
+  const m = s.match(/(?:\[([\d.]+)\]\s*)?(\d+)\/([\d:.]+)/);
+  if (m) return {laps: +m[2], time: clock(m[3]), points: m[1] != null ? +m[1] : null};
+  const n = s.trim().match(/^(\d+)$/);
+  return {laps: n ? +n[1] : null, time: null, points: null};
+}
+const quantile = (v, q) => { v = [...v].sort((a, b) => a - b); if (!v.length) return null; const k = (v.length - 1) * q, lo = Math.floor(k); return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (k - lo); };
+const r3 = x => Math.round(x * 1000) / 1000;
+const readingRules = rules => loadRules(rules).reading;
+
+/** A racer's normal good lap from their lap lists (each list from lap 1): null with too few laps to tell. */
+export function ownPace(lists, rules) {
+  const L = readingRules(rules).laps, laps = lists.flatMap(l => l.slice(1)).filter(x => x);
+  if (laps.length < L.own_pace_min_laps) return null;
+  const med = quantile(laps, 0.5), kept = laps.filter(x => x >= L.own_pace_floor * med);
+  return kept.length ? quantile(kept, L.own_pace_share) : null;
+}
+/** The rest of the field's typical lap, from the other racers' lap lists ([[lists of one racer], ...]); null when too few. */
+export function fieldTypical(others, rules) {
+  const L = readingRules(rules).laps, laps = others.flatMap(v => v.flatMap(l => l.slice(1))).filter(x => x);
+  if (others.filter(v => v.some(l => l.slice(1).some(x => x))).length < L.typical_min_racers || laps.length < L.typical_min_laps) return null;
+  return quantile(laps, L.typical_share);
+}
+/** Which laps of one lap list are real: [true/false per lap]. own: the racer's pace, field: the field's pace, typical: fieldTypical. */
+export function realLaps(laps, own, field, typical, rules) {
+  const L = readingRules(rules).laps, short = x => typical && x < L.short_lap * typical;
+  const good = laps.map((x, i) => {
+    if (!x || short(x)) return false;               // no time, or far shorter than anyone's lap: a missed or doubled reading
+    if (own == null) return true;                     // too few laps to judge the racer by their own pace
+    if (i === 0) return x >= L.first_lap_min * own;   // a partial first lap
+    if (x < L.bad_read_own * own && (field == null || x < field)) return false;   // a double read or a cut
+    if (field != null && x < L.bad_read_own_2 * own && x < L.bad_read_field_2 * field) return false;
+    return true;
+  });
+  const norm = own || typical;  // a fragment may have split one lap in two: the next lap goes too when it is short as well
+  for (let i = 0; i < laps.length - 1; i++) if (laps[i] && (short(laps[i]) || (norm && laps[i] < L.fragment_own * norm))) {
+    good[i] = false;
+    if (norm && laps[i + 1] && laps[i + 1] < L.after_fragment * norm) good[i + 1] = false;
+  }
+  return good;
+}
+/** The best `run` real laps in a row: {time, laps} or null. */
+export function bestRun(laps, good, run = 3) {
+  let best = null;
+  for (let i = 0; i + run <= laps.length; i++) if (good.slice(i, i + run).every(Boolean)) {
+    const t = r3(laps.slice(i, i + run).reduce((s, x) => s + x, 0));
+    if (!best || t < best.time) best = {time: t, laps: laps.slice(i, i + run)};
+  }
+  return best;
+}
+/** Laps the timing missed in one lap list of a main (a lap at a near-exact 2x or 3x the racer's normal lap), or 0. */
+export function missedLoops(laps, fieldLap, rules) {
+  const M = readingRules(rules).missed_loops;
+  if (!fieldLap || laps.length < M.min_laps) return 0;
+  const clean = laps.slice(1).filter(x => x >= (1 - M.field_match) * fieldLap).sort((a, b) => a - b);
+  if (clean.length < 3) return 0;
+  const base = quantile(clean.slice(0, 3), 0.5);
+  if (base < (1 - M.field_match) * fieldLap || base > (1 + M.field_match) * fieldLap) return 0;
+  if (laps.slice(1).filter(x => Math.abs(x / base - 1) <= M.tolerance).length < M.steady_laps) return 0;
+  const extra = x => { const k = Math.round(x / base); return k >= 2 && k <= M.max_multiple && Math.abs(x / base - k) <= M.tolerance * k ? k - 1 : 0; };
+  if (laps.slice(1).filter(extra).length < M.share * laps.slice(1).length) return 0;
+  return laps.reduce((s, x) => s + extra(x), 0);
+}
+
+/** Each race of the day, read: its class, kind (main, bracket, heat or other), main letter and leg, and its rows. */
+function readRaces(day, R, known) {
+  const re = Object.fromEntries(Object.entries(R.names).map(([k, v]) => [k, new RegExp(v)]));
+  const labels = [...known].sort((a, b) => b.length - a.length);
+  return (day.races || []).map((race, n) => {
+    const name = String(race.heading || race.label || "").replace(/^Race \d+:\s*/, "").replace(/\s+/g, " ").trim();
+    let kind = "other", cls = null, letter = null, leg = null, stage = null, m;
+    if ((m = name.match(re.main))) { kind = "main"; cls = m[1]; letter = m[2]; leg = m[3] ? +m[3] : null; }
+    else if ((m = name.match(re.bracket))) { kind = "bracket"; cls = m[1]; stage = +m[2]; }
+    else if ((m = name.match(re.heat))) { kind = "heat"; cls = m[1]; }
+    const page = labels.find(l => nameKey(name).startsWith(nameKey(l)));  // the longest class name the race's name starts with
+    cls = (page ?? (cls || race.class || name)).replace(/\s+/g, " ").trim();
+    const rows = (race.rows || []).map((r, i) => {
+      const res = raceResult(r.result), laps = (r.laps || []).map(x => typeof x === "number" ? x : parseFloat(x.time)).filter(x => x > 0);
+      return {racer: String(r.racer || "").replace(/\s+/g, " ").trim(), key: nameKey(r.racer), place: parseInt(r.place) || i + 1, grid: parseInt(r.qual) || null,
+              car: r.car || String(i), laps: res.laps ?? laps.length, time: res.time, top: clock(r.top3), lapList: laps};
+    }).filter(r => r.key);
+    return {n, name, kind, cls, page: page ?? null, letter, leg, stage, rows, round: race.round || ""};
+  });
+}
+
+/** The speed lists of the day: {class key: {best: Map(racer key -> {time, laps, race}), single: Map(racer key -> {lap, race})}}. */
+function speedLists(races, entered, R, rules, practice = false) {
+  const L = R.laps, run = loadRules(rules).results.speed_run_laps;
+  const withPages = new Set(races.filter(r => r.page && r.rows.some(x => x.lapList.length)).map(r => nameKey(r.page)));
+  const runs = [], twice = new Set();
+  for (const race of races) {
+    const seen = new Map();
+    for (const row of race.rows) seen.set(row.key, (seen.get(row.key) || 0) + 1);
+    for (const [k, c] of seen) if (c > 1) twice.add(k);
+    for (const row of race.rows) {
+      if (!row.lapList.length) continue;
+      const mine = entered.get(row.key) || new Set(), page = race.page ? nameKey(race.page) : null;
+      let cls;
+      if (R.shared_races === "race_class") cls = nameKey(race.cls);
+      else if (page === null) cls = mine.size === 1 ? [...mine][0] : !mine.size && race.kind !== "other" ? nameKey(race.cls) : null;
+      else if (mine.has(page) || !mine.size) cls = page;
+      else cls = mine.size === 1 && ![...mine].some(c => withPages.has(c)) ? [...mine][0] : null;
+      if (cls !== null) runs.push({cls, racer: row.racer, key: row.key, car: row.car, race: race.name, laps: row.lapList});
+    }
+  }
+  const id = x => `${x.cls}\u0000${x.key}\u0000${R.speed.two_cars === "each_car" && twice.has(x.key) ? x.car : ""}`;
+  const lists = new Map();
+  for (const x of runs) { if (!lists.has(id(x))) lists.set(id(x), {cls: x.cls, key: x.key, lists: []}); lists.get(id(x)).lists.push(x.laps); }
+  const enough = v => v.reduce((s, l) => s + l.slice(1).filter(Boolean).length, 0) >= L.field_pace_min_laps;
+  const own = new Map([...lists].map(([k, v]) => [k, ownPace(v.lists, rules)]));
+  let big = [...lists].filter(([k, v]) => own.get(k) != null && enough(v.lists));
+  if (practice) {  // practice laps can be long stops: laps over a few times the field's pace are left out of a racer's own pace
+    for (const [k, v] of lists) {
+      const others = big.filter(([k2, v2]) => v2.cls === v.cls && v2.key !== v.key).map(([k2]) => own.get(k2));
+      if (others.length) { const cap = L.practice_stop_cap * Math.min(...others); own.set(k, ownPace(v.lists.map(l => l.map(x => x && x <= cap ? x : null)), rules)); }
+    }
+    big = [...lists].filter(([k, v]) => own.get(k) != null && enough(v.lists));
+  }
+  const out = {};
+  for (const x of runs) {
+    const c = out[x.cls] ||= {best: new Map(), single: new Map(), names: new Map()};
+    if (!c.names.has(x.key)) c.names.set(x.key, x.racer);
+    const typ = fieldTypical([...lists.values()].filter(v => v.cls === x.cls && v.key !== x.key).map(v => v.lists), rules);
+    const real = x.laps.filter(t => !(typ && t < L.short_lap * typ));
+    if (real.length && (!c.single.has(x.key) || Math.min(...real) < c.single.get(x.key).lap)) c.single.set(x.key, {lap: Math.min(...real), race: x.race});
+    if (x.laps.length < run) continue;
+    const others = big.filter(([, v]) => v.cls === x.cls && v.key !== x.key).map(([k]) => own.get(k));
+    const b = bestRun(x.laps, realLaps(x.laps, own.get(id(x)), others.length ? Math.min(...others) : null, typ, rules), run);
+    if (b && (!c.best.has(x.key) || b.time < c.best.get(x.key).time)) c.best.set(x.key, {...b, race: x.race});
+  }
+  for (const c of Object.values(out)) for (const k of c.best.keys()) c.single.delete(k);
+  return out;
+}
+
+/** The fastest lap of the day of each racer, any class (the last way to order racers who did not start a final). */
+function fastestLaps(races, rules) {
+  const L = readingRules(rules).laps, laps = new Map(), out = new Map();
+  for (const race of races) for (const row of race.rows) (laps.get(row.key) || laps.set(row.key, []).get(row.key)).push(...(row.lapList.length > 1 ? row.lapList.slice(1) : row.lapList));
+  for (const [k, v] of laps) { const med = [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)] || 0, ok = v.filter(x => x >= L.own_pace_floor * med); if (ok.length) out.set(k, Math.min(...ok)); }
+  return out;
+}
+
+/**
+ * One race day, read: per class the finishing order and the speed order, and the problems an organizer should look at.
+ * day: what a timing site shows of the day (docs/format.md, "Race day"). rules: a rule set; its "reading" section holds
+ * every setting. Returns {date, name, track, classes: [{class, finish, speed, notes}], events, problems}:
+ *   finish: [{racer, place, main, laps, time, started}], best first; racers who did not start come last (started false).
+ *   speed: [{racer, place, time, laps, lap, race}]: best run of laps in a row (time, laps), then best single lap (lap).
+ *   events: the same results as RaceRank events ({date, class, finish, speed, practice}), ready for Ranking or compute;
+ *           racers who did not start are left out of their finish (they raced nobody in it).
+ *   problems: [{class, kind, message}], for a person to look at; nothing is changed because of them.
+ */
+export function readRaceDay(day, rules) {
+  rules = loadRules(rules); const R = rules.reading, F = R.finish;
+  const entered = new Map(), known = new Map(), problems = [];
+  const knowClass = c => { c = String(c || "").replace(/\s+/g, " ").trim(); if (c && !known.has(nameKey(c))) known.set(nameKey(c), c); };
+  for (const e of day.entries || []) { knowClass(e.class); if (e.class && e.racer) (entered.get(nameKey(e.racer)) || entered.set(nameKey(e.racer), new Set()).get(nameKey(e.racer))).add(nameKey(e.class)); }
+  for (const f of day.finals || []) knowClass(f.class);
+  for (const s of day.fastest_laps_ranking || []) knowClass(s.class);
+  let races = readRaces(day, R, known.values());
+  for (const r of races) if (r.kind === "main" || r.kind === "bracket") knowClass(r.cls);
+  races = readRaces(day, R, known.values());
+  for (const r of races) knowClass(r.cls);
+  const speed = speedLists(races, entered, R, rules, !!day.practice);
+  const active = new Set(races.flatMap(r => r.rows.filter(x => x.lapList.length || x.laps > 0).map(x => x.key)));
+  let fastest = null;
+  const out = [];
+  for (const [ck, cls] of known) {
+    const notes = [], flag = (kind, message) => problems.push({class: cls, kind, message});
+    const mine = races.filter(r => nameKey(r.cls) === ck);
+    // a main shared by several classes: each class's result holds only its own racers (those entered in it, or in no class)
+    const own = x => !entered.get(x.key)?.size || entered.get(x.key).has(ck) || R.shared_races === "race_class";
+    const ownRows = r => ({...r, rows: r.rows.filter(own)});
+    const mains = mine.filter(r => r.kind === "main").map(ownRows), brackets = mine.filter(r => r.kind === "bracket").map(ownRows);
+    const pointsPages = (day.finals || []).filter(f => nameKey(f.class) === ck);
+    const sp = speed[ck] || {best: new Map(), single: new Map(), names: new Map()};
+    if (!mine.some(r => r.rows.some(x => x.laps > 0 || x.lapList.length || (r.kind === "main" && x.grid))) && !pointsPages.length && !sp.best.size && !sp.single.size) continue;
+
+    // ----- the speed order -----
+    let speedOrder = [];
+    const name = k => sp.names.get(k) || k;
+    if (sp.best.size) {
+      speedOrder = [...sp.best].sort((a, b) => a[1].time - b[1].time).map(([k, v]) => ({racer: name(k), time: v.time, laps: v.laps, lap: null, race: v.race}));
+      if (R.speed.single_lap_fallback) speedOrder.push(...[...sp.single].sort((a, b) => a[1].lap - b[1].lap).map(([k, v]) => ({racer: name(k), time: null, laps: null, lap: v.lap, race: v.race})));
+    }
+
+    // ----- the finishing order -----
+    let finish = [];
+    const heatLaps = new Set(mine.filter(r => r.kind !== "main" && r.kind !== "bracket").flatMap(r => r.rows.filter(x => x.laps > 0).map(x => x.key)));
+    const grid = new Map();  // racer -> [main letter, starting spot]: their best spot on a main's grid
+    for (const m of mains) for (const x of m.rows) if (x.grid) { const g = [m.letter, x.grid], h = grid.get(x.key); if (!h || g[0] < h[0] || (g[0] === h[0] && g[1] < h[1])) grid.set(x.key, g); }
+    const byLetter = {};
+    for (const m of mains) (byLetter[m.letter] ||= []).push(m);
+    const noMains = !mains.length && !brackets.length;
+    if (!noMains || pointsPages.length) {
+      const letters = [...new Set([...Object.keys(byLetter), ...pointsPages.map(p => p.main).filter(Boolean)])].sort();
+      const withLaps = m => m.rows.filter(x => x.laps > 0).length;
+      const groups = {};
+      for (const letter of letters) {
+        let pages = byLetter[letter] || [];
+        // a main uploaded twice: the mostly empty copy is left out
+        const byLeg = {};
+        for (const p of pages) (byLeg[p.leg ?? ""] ||= []).push(p);
+        pages = Object.values(byLeg).flatMap(ps => {
+          if (ps.length < 2) return ps;
+          const best = ps.reduce((a, b) => withLaps(b) > withLaps(a) ? b : a);
+          const gone = ps.filter(p => p !== best && 2 * withLaps(p) < p.rows.length && withLaps(p) < withLaps(best));
+          if (gone.length) notes.push(`${letter}-Main: a mostly empty copy of the race was left out`);
+          if (ps.length - gone.length > 1) flag("main_twice", `${letter}-Main has ${ps.length - gone.length} result pages with laps; the one with the most racers is used`);
+          return [best];
+        });
+        const legs = pages.length > 1;
+        const lapsOver = k => pages.reduce((s, p) => s + p.rows.filter(x => x.key === k).reduce((t, x) => t + (x.laps || 0), 0), 0);
+        const timeOver = k => r3(pages.reduce((s, p) => s + p.rows.filter(x => x.key === k && x.laps > 0).reduce((t, x) => t + (x.time || 0), 0), 0));
+        const pp = pointsPages.find(p => p.main === letter), ppPoints = pp ? pp.rows.map(r => parseFloat(r.points)) : [];
+        let rows;
+        if (pp && ppPoints.some(x => x) && F.legs === "points_page" && (legs || !pages.length)) {
+          rows = pp.rows.map(r => ({racer: r.racer.replace(/\s+/g, " ").trim(), key: nameKey(r.racer), main: letter, points: parseFloat(r.points),
+                                    laps: pages.length ? lapsOver(nameKey(r.racer)) : null, time: pages.length ? timeOver(nameKey(r.racer)) : null, untimed: !pages.length}));
+          if (!pages.length) notes.push(`${letter}-Main: order from its points page (no race pages)`);
+          if (F.points_page_order === "points") rows.sort((a, b) => (F.points_lower_better ? 1 : -1) * ((Number.isFinite(a.points) ? a.points : Infinity) - (Number.isFinite(b.points) ? b.points : Infinity)) || 0);
+          // the points page's order should follow its points
+          let good = 0, bad = 0;
+          for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+            const a = rows[i].points, b = rows[j].points; if (!Number.isFinite(a) || !Number.isFinite(b) || a === b) continue;
+            ((a < b) === F.points_lower_better ? good++ : bad++);
+          }
+          if (bad > good) {
+            if (F.points === "resort") { rows.sort((a, b) => (F.points_lower_better ? 1 : -1) * ((a.points ?? Infinity) - (b.points ?? Infinity))); notes.push(`${letter}-Main: order re-sorted by the points shown`); }
+            else flag("points_contradict_order", `${letter}-Main: the order on the results page contradicts its points`);
+          }
+          const on = new Set(rows.map(r => r.key)), extra = new Map();
+          for (const p of pages) for (const x of p.rows) if (x.laps > 0 && !on.has(x.key)) extra.set(x.key, x.racer);
+          if (extra.size) {
+            rows.push(...[...extra].sort((a, b) => lapsOver(b[0]) - lapsOver(a[0])).map(([k, racer]) => ({racer, key: k, main: letter, laps: lapsOver(k), time: timeOver(k)})));
+            notes.push(`${letter}-Main: ran a leg but not on the points page, placed after it: ${[...extra.values()].join(", ")}`);
+          }
+        } else if (legs) {
+          // a main run in legs: the total of places over the legs (a leg not run counts as the leg's field plus one)
+          const keys = new Map(), score = new Map(), best = new Map();
+          for (const p of pages) for (const x of p.rows) if (!keys.has(x.key)) keys.set(x.key, x.racer);
+          for (const p of pages) {
+            const got = new Map(p.rows.filter(x => x.laps > 0).map(x => [x.key, x]));
+            for (const k of keys.keys()) {
+              const pl = got.has(k) ? got.get(k).place : p.rows.length + F.missed_leg_extra;
+              score.set(k, (score.get(k) || 0) + pl); best.set(k, Math.min(best.get(k) ?? Infinity, pl));
+            }
+          }
+          const tie = F.legs_tie === "best_place" ? (a, b) => best.get(a) - best.get(b) : (a, b) => lapsOver(b) - lapsOver(a);
+          rows = [...keys.keys()].sort((a, b) => score.get(a) - score.get(b) || tie(a, b)).map(k => ({racer: keys.get(k), key: k, main: letter, laps: lapsOver(k), time: timeOver(k), points: score.get(k)}));
+          flag("legs_by_places", `${letter}-Main: run in ${pages.length} legs with no points page; order worked out from the places in each leg`);
+        } else if (pages.length) {
+          const p = pages[0];
+          rows = [...p.rows].sort((a, b) => a.place - b.place).map(x => ({racer: x.racer, key: x.key, main: letter, laps: x.laps || 0, time: x.time, lapList: x.lapList, page: p}));
+        } else continue;
+        groups[letter] = {rows, pages, legs, untimed: pages.length > 0 && pages.every(p => p.rows.length) && !pages.some(withLaps)};
+      }
+      // a main with no laps: not timed (its racers by their starting spot) or not run
+      const timed = letters.filter(l => groups[l] && !groups[l].untimed && groups[l].pages.length);
+      const allUntimed = letters.length > 0 && !timed.length && letters.every(l => !groups[l] || groups[l].untimed || !groups[l].pages.length);
+      for (const letter of letters) {
+        const g = groups[letter]; if (!g || !g.untimed) continue;
+        if (letter !== letters[0] && !allUntimed) {
+          if (timed.some(l => l < letter)) notes.push(`${letter}-Main has no laps: not run`);
+          else flag("main_no_laps", `${letter}-Main has no laps at all; was it run?`);
+          continue;
+        }
+        if (F.untimed_main !== "grid") { flag("main_not_timed", `${letter}-Main was not timed`); continue; }
+        const spot = new Map(g.pages.flatMap(p => p.rows.filter(x => x.grid).map(x => [x.key, x.grid])));
+        if (2 * g.rows.filter(r => spot.has(r.key)).length < g.rows.length) { flag("main_not_timed", `${letter}-Main was not timed and has no starting grid`); continue; }
+        if (2 * g.rows.filter(r => heatLaps.has(r.key)).length < g.rows.length) flag("untimed_main_no_qualifying", `${letter}-Main was not timed and most of its racers have no qualifying laps: the order is only the starting grid`);
+        g.rows.sort((a, b) => (spot.get(a.key) ?? 999) - (spot.get(b.key) ?? 999)).forEach(r => { r.untimed = true; r.laps = null; r.time = null; });
+        notes.push(`${letter}-Main not timed: racers ordered by their starting spot`);
+      }
+      for (const letter of letters) if (groups[letter] && groups[letter].untimed && !groups[letter].rows.some(r => r.untimed)) groups[letter].rows.forEach(r => { r.laps = 0; });
+      // a racer moved up who did not start the higher main: where the higher main put them, or their lower main's result
+      const lowerLaps = (k, letter) => { for (const l of letters) if (l > letter && groups[l]) { const r = groups[l].rows.find(x => x.key === k && x.laps > 0); if (r) return r; } return null; };
+      const placed = new Set(), moved = [];
+      for (const letter of letters) {
+        const g = groups[letter]; if (!g) continue;
+        for (const r of g.rows) {
+          if (placed.has(r.key)) {  // bumped up: already placed by the higher main
+            if (finish.some(x => x.key === r.key && x.main === letter) && r.laps > 0) flag("listed_twice", `${r.racer} is listed twice in the ${letter}-Main; the first row is kept`);
+            continue;
+          }
+          if (!r.laps && !r.untimed) {
+            const low = lowerLaps(r.key, letter);
+            if (low) { if (F.bumped_up_no_start === "lower_main") continue; r.laps = low.laps; r.time = low.time; moved.push(r.racer); }
+          }
+          placed.add(r.key); finish.push(r);
+        }
+      }
+      if (moved.length) notes.push(`moved up but did not start the higher main: placed last there with the laps of their lower main: ${moved.join(", ")}`);
+      // knockout rounds (1/4, 1/2, final): the final's order, then each earlier round's racers who went no further
+      if (brackets.length) {
+        const stages = [...new Set(brackets.map(b => b.stage))].sort((a, b) => a - b);
+        for (const st of stages) {
+          const rows = brackets.filter(b => b.stage === st).flatMap(b => b.rows).filter(x => !placed.has(x.key));
+          rows.sort((a, b) => (b.laps || 0) - (a.laps || 0) || (a.time ?? Infinity) - (b.time ?? Infinity) || a.place - b.place);
+          for (const x of rows) if (!placed.has(x.key)) { placed.add(x.key); finish.push({racer: x.racer, key: x.key, main: st === 1 ? "Final" : `1/${st}`, laps: x.laps || 0, time: x.time}); }
+        }
+        notes.push("knockout rounds: the final's order, then each earlier round's racers who went no further, by laps and time");
+      }
+      // laps with no time (scored by hand): placed by laps within their main
+      const manual = finish.filter(r => r.laps > 0 && r.time === 0);
+      for (const r of manual) {
+        finish.splice(finish.indexOf(r), 1);
+        const same = finish.map((x, i) => [x, i]).filter(([x]) => x.main === r.main), at = same.find(([x]) => (x.laps || 0) < r.laps);
+        const after = finish.findIndex(x => (x.main || "Z") > (r.main || "Z"));
+        finish.splice(at ? at[1] : same.length ? same[same.length - 1][1] + 1 : after < 0 ? finish.length : after, 0, r);
+      }
+      if (manual.length) notes.push(`laps with no time (scored by hand), placed by laps in their main: ${manual.map(r => r.racer).join(", ")}`);
+      // missed timing loops: laps at 2x or 3x the racer's normal lap are counted back in, and the racer re-placed by laps
+      if (R.missed_loops.count) for (const letter of letters) {
+        const g = groups[letter]; if (!g || g.legs || g.pages.length !== 1) continue;
+        const page = g.pages[0], fixed = [];
+        for (const r of finish.filter(x => x.main === letter && x.page === page && x.laps > 0 && x.time)) {
+          if (page.rows.filter(x => x.key === r.key).length !== 1 || r.lapList.length !== r.laps) continue;
+          const others = page.rows.filter(x => x.key !== r.key && x.lapList.length >= R.missed_loops.min_laps).map(x => quantile(x.lapList.slice(1), 0.25)).sort((a, b) => a - b);
+          if (others.length < R.missed_loops.min_other_racers) continue;
+          const k = missedLoops(r.lapList, others[Math.floor(others.length / 2)], rules);
+          if (!k) continue;
+          r.laps += k; r.missed_laps = k; fixed.push(`${r.racer} (${r.laps - k} -> ${r.laps} laps)`);
+          finish.splice(finish.indexOf(r), 1);
+          const grp = finish.filter(x => x.main === letter), at = grp.find(x => (x.laps || 0) < r.laps || (x.laps === r.laps && (x.time || 0) > r.time));
+          finish.splice(at ? finish.indexOf(at) : grp.length ? finish.indexOf(grp[grp.length - 1]) + 1 : finish.length, 0, r);
+        }
+        if (fixed.length) notes.push(`${letter}-Main: missed timing loops counted back in: ${fixed.join(", ")}`);
+      }
+    } else {
+      // no mains (a club night of timed rounds): ranked by best laps in a row across the rounds
+      const top = new Map();
+      if (F.no_mains === "site_best_run") for (const r of mine) for (const x of r.rows) if (x.top > 0 && x.top < 9999 && (!top.has(x.key) || x.top < top.get(x.key).time)) top.set(x.key, {racer: x.racer, time: x.top});
+      if (top.size >= 2) finish = [...top].sort((a, b) => a[1].time - b[1].time).map(([k, v]) => ({racer: v.racer, key: k, main: null, laps: null, time: v.time}));
+      else if (sp.best.size >= 2) finish = [...sp.best].sort((a, b) => a[1].time - b[1].time).map(([k, v]) => ({racer: name(k), key: k, main: null, laps: null, time: v.time}));
+      else {
+        const most = new Map();
+        for (const r of mine) for (const x of r.rows) if (x.laps > 0 && x.laps > (most.get(x.key)?.laps || 0)) most.set(x.key, {racer: x.racer, laps: x.laps});
+        finish = [...most].sort((a, b) => b[1].laps - a[1].laps).map(([k, v]) => ({racer: v.racer, key: k, main: null, laps: v.laps, time: null}));
+        if (finish.length >= 2) flag("no_positions", "no positions or lap times to rank by: listed by laps run");
+      }
+      if (finish.length) { finish.forEach(r => { r.counted = true; }); notes.push("no mains: ranked by best laps in a row across the rounds"); }
+    }
+    // the same racer twice: the row with laps is kept
+    const seen = new Map(), kept = [];
+    for (const r of finish) {
+      const had = seen.get(r.key);
+      if (!had) { seen.set(r.key, r); kept.push(r); continue; }
+      if (had.laps > 0 && r.laps > 0) flag("listed_twice", `${r.racer} is listed twice with laps; the first is kept`);
+      else if (!(had.laps > 0) && r.laps > 0) { kept[kept.indexOf(had)] = r; seen.set(r.key, r); }
+    }
+    finish = kept;
+    const pace = new Map([...sp.best].sort((a, b) => a[1].time - b[1].time).map(([k], i) => [k, i]));
+    const site = new Map((day.fastest_laps_ranking || []).filter(s => nameKey(s.class) === ck && raceResult(s.result).laps > 0).map((s, i) => [nameKey(s.racer), i]));
+    // racers who made no main, on the timing site's Final Results page ("Qualified 5th"): after every main, as finishers, in
+    // the page's order, as the site placed them
+    const results = (day.final_results || []).filter(r => nameKey(r.class) === ck);
+    if (!noMains && F.final_results_page && results.length) {
+      const inFinal = new Set(finish.map(r => r.key)), seenR = new Set(), add = [];
+      for (const r of results) {
+        const k = nameKey(r.racer), res = raceResult(r.result);
+        if (inFinal.has(k) || seenR.has(k) || !(res.laps > 0) || !own({key: k})) continue;
+        seenR.add(k); add.push({racer: String(r.racer).replace(/\s+/g, " ").trim(), key: k, main: null, laps: res.laps, time: res.time, counted: true});
+      }
+      finish.push(...add);
+      if (add.length) notes.push(`made no main, placed after the mains as the Final Results page lists them: ${add.map(r => r.racer).join(", ")}`);
+    }
+    // racers who ran this class's heats but made no main: after every main, in the order the day qualified them
+    if (!noMains && F.did_not_qualify !== "left_out") {
+      const inFinal = new Set(finish.map(r => r.key)), how = k => { for (const [i, w] of F.did_not_qualify_order.entries()) { if (w === "site_ranking" && site.has(k)) return [i, site.get(k)]; if (w === "speed" && pace.has(k)) return [i, pace.get(k)]; } return [9, 0]; };
+      const dnq = [...sp.names.keys()].filter(k => !inFinal.has(k) && heatLaps.has(k)).sort((a, b) => how(a)[0] - how(b)[0] || how(a)[1] - how(b)[1]);
+      const counted = F.did_not_qualify === "after_mains";  // else they are placed with the racers who did not start the final
+      finish.push(...dnq.map(k => ({racer: name(k), key: k, main: null, laps: counted ? null : 0, time: null, counted})));
+      if (dnq.length) notes.push(`ran the heats but made no main, placed after the ${counted ? "mains" : "starters"}: ${dnq.map(name).join(", ")}`);
+    }
+    // who started: laps in the final (or an untimed main). The rest raced earlier in the day, or not at all.
+    const started = finish.filter(r => r.laps > 0 || r.untimed || r.counted);
+    let notStarted = finish.filter(r => !started.includes(r) && active.has(r.key));
+    const placedBy = {}, other = [];
+    if (notStarted.length) {
+      const elsewhere = new Set(races.filter(r => nameKey(r.cls) !== ck).flatMap(r => r.rows.filter(x => x.laps > 0).map(x => x.key)));
+      if (F.non_starter_order.includes("fastest_lap")) fastest ||= fastestLaps(races, rules);
+      const how = r => {
+        for (const [i, w] of F.non_starter_order.entries()) {
+          if (w === "grid" && grid.has(r.key)) return [i, grid.get(r.key)[0].charCodeAt(0), grid.get(r.key)[1]];
+          if (w === "speed" && pace.has(r.key)) return [i, pace.get(r.key)];
+          if (w === "site_ranking" && site.has(r.key)) return [i, site.get(r.key)];
+          if (w === "fastest_lap" && fastest.has(r.key) && !elsewhere.has(r.key)) return [i, fastest.get(r.key)];
+        }
+        return null;
+      };
+      const cmp = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? -1) !== (b[i] ?? -1)) return (a[i] ?? -1) - (b[i] ?? -1); return 0; };
+      for (const r of notStarted) { const h = how(r); if (h) { r.how = h; placedBy[F.non_starter_order[h[0]]] = (placedBy[F.non_starter_order[h[0]]] || 0) + 1; } else other.push(r.racer); }
+      notStarted = notStarted.filter(r => r.how).sort((a, b) => cmp(a.how, b.how));
+      notes.push(`did not start the final, placed after its starters: ${Object.entries(placedBy).map(([w, n]) => `${n} by ${w.replace("_", " ")}`).join(", ")}`
+                 + (other.length ? `; not placed (laps only in another class): ${other.join(", ")}` : ""));
+    }
+    const gone = finish.filter(r => !started.includes(r) && !active.has(r.key)).map(r => r.racer);
+    if (gone.length) notes.push(`left out (no laps all day): ${gone.join(", ")}`);
+    const row = (r, i, s) => ({racer: r.racer, place: i + 1, main: r.main ?? null, laps: r.untimed ? null : r.laps ?? null, time: r.untimed ? null : r.time ?? null, started: s,
+                               ...(r.missed_laps ? {missed_laps: r.missed_laps} : {})});
+    finish = started.map((r, i) => row(r, i, true)).concat(F.non_starters === "after_starters" ? notStarted.map((r, i) => row(r, started.length + i, false)) : []);
+
+    // the track's own ranking, only for a class with no lap times
+    if (!sp.best.size && R.speed.site_ranking_fallback && !noMains) {
+      const site = (day.fastest_laps_ranking || []).filter(s => nameKey(s.class) === ck && raceResult(s.result).laps > 0);
+      const seenS = new Set(), list = site.filter(s => !seenS.has(nameKey(s.racer)) && seenS.add(nameKey(s.racer)));
+      // checked against the starting grid of each main: a ranking that did not set the grid measures something else
+      const pos = new Map(list.map((s, i) => [nameKey(s.racer), i + 1])), wrong = [];
+      let below = new Set();
+      for (const m of [...mains].sort((a, b) => (b.letter + (b.leg ?? "")).localeCompare(a.letter + (a.leg ?? "")))) {
+        const g = m.rows.filter(x => x.grid && !below.has(x.key) && pos.has(x.key));
+        const byGrid = [...g].sort((a, b) => a.grid - b.grid).map(x => x.key), byPos = [...g].sort((a, b) => pos.get(a.key) - pos.get(b.key)).map(x => x.key);
+        g.forEach(x => { if (byGrid.indexOf(x.key) !== byPos.indexOf(x.key) && pos.get(x.key) !== x.grid) wrong.push(x.racer); });
+        below = new Set([...below, ...m.rows.map(x => x.key)]);
+      }
+      if (wrong.length) notes.push(`the track's ranking left out: it does not match the starting grid (${wrong.join(", ")})`);
+      else if (list.length) { speedOrder = list.map(s => ({racer: s.racer.replace(/\s+/g, " ").trim(), time: null, laps: null, lap: null, race: null})); notes.push("speed: the track's own ranking (no lap times)"); }
+    }
+    speedOrder = speedOrder.map((s, i) => ({...s, place: i + 1}));
+    if (day.practice) {  // a practice night: everyone by their speed; a short run in the slower half is left out of the rating
+      const tot = new Map();
+      for (const r of mine) for (const x of r.rows) tot.set(x.key, (tot.get(x.key) || 0) + x.lapList.length);
+      const xs = speedOrder.map(s => tot.get(nameKey(s.racer)) || 0).sort((a, b) => a - b), n = xs.length;
+      const mid = n ? (n % 2 ? xs[(n - 1) / 2] : (xs[n / 2 - 1] + xs[n / 2]) / 2) : 0;
+      speedOrder.forEach(s => { if ((tot.get(nameKey(s.racer)) || 0) < rules.practice.short_run_share * mid && s.place > n / 2) s.short_run = true; });
+      finish = [];
+    }
+    const enough = x => x.length >= F.min_racers;
+    if (!enough(finish.filter(r => r.started)) && finish.length) notes.push(`finishing order not used: fewer than ${F.min_racers} racers`);
+    if (!enough(speedOrder) && speedOrder.length) notes.push(`speed order not used: fewer than ${F.min_racers} racers`);
+    if (!enough(finish.filter(r => r.started))) finish = [];
+    if (!enough(speedOrder)) speedOrder = [];
+    if (!finish.length && !speedOrder.length) continue;
+    out.push({class: cls, finish, speed: speedOrder, notes});
+  }
+  const events = [];
+  for (const c of out) {
+    const fin = c.finish.filter(r => r.started), spd = c.speed.filter(s => !s.short_run).map(s => [s.racer, s.place]);
+    const parts = F.mains === "each_main" && fin.some(r => r.main) ? [...new Set(fin.map(r => r.main))].map(m => [` (${m})`, fin.filter(r => r.main === m)]) : [["", fin]];
+    parts.forEach(([suffix, rows], i) => events.push({date: day.date, class: c.class + (F.mains === "each_main" ? suffix : ""), ...(day.practice ? {practice: true} : {}),
+      finish: rows.map((r, j) => [r.racer, j + 1]), speed: i === 0 ? spd : []}));
+  }
+  return {date: day.date ?? null, name: day.name ?? null, track: day.track ?? null, classes: out, events, problems};
+}
+
 // ---------- championships ----------
 
 /** Points for a place (1 = winner) in a final of `field` pilots. */
