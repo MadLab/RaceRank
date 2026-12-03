@@ -127,8 +127,10 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="importmap">{"imports": {"@madlab/racerank": "./js/racerank.js"}}</script>
 <script type="module">
-import * as R from "./js/racerank.js";
+import * as R from "@madlab/racerank";
+import { readTabs, isoDate } from "./sheets.js";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -181,7 +183,7 @@ function showChecks(issues, example) {
 async function openFile(f) {
   try {
     const tabs = tabsFromWorkbook(await f.arrayBuffer());
-    use(R.readTabs(tabs), f.name, false, tabs);
+    use(readTabs(tabs), f.name, false, tabs);
   } catch (e) { fail("Couldn't read that file: " + e.message); }
 }
 let EXAMPLE = null;  // the example workbook's tabs, read once
@@ -216,12 +218,12 @@ function dress(tabs) {
   return out;
 }
 const exampleTabs = async () => EXAMPLE ||= dress(tabsFromWorkbook(await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer()));
-async function loadExample() { use(R.readTabs(await exampleTabs()), "the example workbook", true); }
+async function loadExample() { use(readTabs(await exampleTabs()), "the example workbook", true); }
 // the example as it goes in: a season tab's first rows, nothing worked out yet
 async function previewExample() {
   const tabs = await exampleTabs(), names = Object.keys(tabs), first = names.find(n => /^(19|20)\d\d\s/.test(n));
   const rows = tabs[first].filter(r => r.some(c => c !== "")).slice(0, 9);
-  const cell = c => typeof c === "number" && c > 30000 ? R.isoDate(c) : c;
+  const cell = c => typeof c === "number" && c > 30000 ? isoDate(c) : c;
   $("sheetprev").innerHTML = `<div class="sheetcap">Today's made-up club: <b>${esc(THEME.club)}</b> · ${esc(THEME.sport)}</div><div class="stabs">${names.map(n => `<span class="${n === first ? "on" : ""}">${esc(n)}</span>`).join("")}</div>
     <table>${rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(cell(c))}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
 }
@@ -250,7 +252,7 @@ async function loadSheet() {
     const buf = await r.arrayBuffer();
     if (new Uint8Array(buf.slice(0, 2)).join() !== "80,75") return fail(NOT_SHARED);
     const tabs = tabsFromWorkbook(buf);
-    use(R.readTabs(tabs), "your Google Sheet", false, tabs);
+    use(readTabs(tabs), "your Google Sheet", false, tabs);
   } catch (e) { fail("Couldn't read that sheet: " + e.message); }
   finally { b.disabled = r2.disabled = false; b.textContent = label; r2.textContent = "Read the sheet again"; }
 }
@@ -283,7 +285,7 @@ function checkTabs(tabs) {
     rows.slice(hi + 1).forEach((r, i) => {
       const at = `${name}, row ${hi + i + 2}`;
       if (!r || !r.some(x => String(x ?? "").trim() !== "")) return;
-      const raw = r[cD], date = R.isoDate(raw);
+      const raw = r[cD], date = isoDate(raw);
       let p = String(r[cP] ?? "").trim();
       if (!String(raw ?? "").trim() && !p) return;
       if (!/^\d{4}-\d\d-\d\d$/.test(date)) return add("error", at, `the date "${raw}" isn't a date. Write it like 2026-03-14.`);

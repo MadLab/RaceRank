@@ -10,7 +10,7 @@ The easiest way. Start from `examples/racerank-example.xlsx`, filled in with a m
   - The club site: `club name`, `sport`, `language` (English or Spanish), `colour` (such as `#2a7de1`), `logo` (an https link to an image) and `web address` (lower-case letters, numbers and hyphens). The playground and RaceRank club sites read the same tab.
   - The maths: `rule set`, `as of`, or any single rule by its path, such as `championship.max_counted`.
 
-Read it with `readTabs` (JavaScript) or `racerank.io.read_xlsx` (Python, needs `openpyxl`).
+The playground reads it (`readTabs` in `web/sheets.js`); the RaceRank package itself only takes races (below).
 
 ## Events file (JSON)
 

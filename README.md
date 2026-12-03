@@ -12,7 +12,7 @@ Made by [MadLab](https://madlab.com). This repository holds only the method: the
 
 ## What it works out
 
-It comes in two versions that give the same results: Python (`racerank/`) and JavaScript (`js/racerank.js`, one file, no dependencies). Shared test cases keep them in step.
+It's one JavaScript file with no dependencies (`js/racerank.js`, on npm as `@madlab/racerank`). An older Python version (`racerank/`) gives the same results on shared test cases.
 
 | Module | What it does |
 |---|---|
@@ -100,41 +100,33 @@ It comes in two versions that give the same results: Python (`racerank/`) and Ja
 
 **With a spreadsheet, no code.** Copy the example spreadsheet from [the playground page](https://madlab.github.io/RaceRank/), clear the made-up results as its Read me says, fill in your own, and open it there.
 
-**By hand, from the command line.** Put your results in a CSV file (one row per pilot per result; see [docs/format.md](docs/format.md)) and run:
+**In your own code.** RaceRank is one small JavaScript file with no dependencies. It runs in browsers, Node, Deno and Cloudflare Workers. It only does the maths: you give it races, it gives back rankings, championships and awards. Reading spreadsheets is up to you (the playground's `web/sheets.js` is one way).
 
 ```bash
-python3 -m racerank my_results.csv --as-of 2025-12-31
+npm install @madlab/racerank
 ```
 
-**From any language.** `racerank.compute` reads an events file and writes everything as one JSON document: rankings, championships and awards. A site in PHP, JavaScript, Ruby or anything else runs the command and reads the output:
-
-```bash
-python3 -m racerank.compute events.json --as-of 2025-12-31 > results.json
+```js
+import { compute } from "@madlab/racerank";
+const races = [
+  {date: "2026-03-07", class: "Buggy", finish: [["Ana", 1], ["Ben", 2], ["Cy", 3]], speed: [["Ben", 1], ["Ana", 2], ["Cy", 3]]},
+  {date: "2026-03-14", class: "Buggy", finish: [["Ben", 1], ["Cy", 2], ["Ana", 3]]},
+];
+const out = compute(races, "2026-12-31");
+console.log(out.rankings, out.championships, out.awards);
 ```
 
-**Inside Python code:**
-
-```python
-from racerank import Ranking, championship
-
-rk = Ranking(rules="classic-points").replay(events, "2025-12-31")
-print(rk.leaderboard("2025-12-31"))
-table = championship.season(championship.finals_from_events(events, "2025"))
-```
-
-**Inside a web page or Node.js:** copy `js/racerank.js` and `js/rulesets.js` into your site.
+Or straight from a web page, with no install:
 
 ```html
 <script type="module">
-  import { readCsv, compute } from "./racerank.js";
-  const out = compute(readCsv(csvText), "2025-12-31");
-  console.log(out.rankings, out.championships, out.awards);
+  import { compute } from "https://cdn.jsdelivr.net/npm/@madlab/racerank/js/racerank.js";
 </script>
 ```
 
-It has the same pieces as the Python version (`Ranking`, `season`, `seasonForecast`, `winChance`...), named in JavaScript style. The playground page (`web/index.html`) is a full example.
+The races format is in [docs/format.md](docs/format.md). Every rule is a setting (see Changing the rules below). The pieces can also be used one by one: `Ranking`, `season`, `seasonForecast`, `winChance` and the rest.
 
-Install the Python version with `pip install .` to get the `racerank`, `racerank-compute` and `racerank-backtest` commands.
+**The Python version** (`racerank/`) gives the same results and is checked against the same test cases. It stays while older sites still use it and will be retired after that: new work goes into the JavaScript version.
 
 ## Changing the rules
 
