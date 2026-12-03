@@ -1,0 +1,5230 @@
+{
+ "input": {
+  "events": [
+   {
+    "date": "2022-01-15",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Dario Venn",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-02-05",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-02-26",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-03-12",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-03-26",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-04-09",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-05-07",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Felix Ward",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Ava Lindqvist",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-06-04",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-06-18",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-07-09",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-08-06",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Bruno Okafor",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Bruno Okafor",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-09-03",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-10-01",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-10-22",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Elena Brightwater",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-11-05",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-11-19",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-12-17",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2022-12-31",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-01-21",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-02-18",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-03-04",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-03-18",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-04-01",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-04-15",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-05-13",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-06-10",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-07-08",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-07-22",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-08-19",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-09-09",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-10-07",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-10-28",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-11-25",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2023-12-09",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-01-06",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-02-03",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-02-17",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-03-16",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-04-13",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-05-04",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-06-01",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-06-29",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-07-13",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-07-27",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-08-10",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-08-31",
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Hugo Brenner",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-09-21",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-10-12",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-11-02",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Dario Venn",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-11-23",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2024-12-21",
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "fastest": "Chloe Marsh",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-01-18",
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Iris Calder",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Bruno Okafor",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "fastest": "Jonah Reyes",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-02-15",
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Ava Lindqvist",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Elena Brightwater",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Jonah Reyes",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-03-15",
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Iris Calder",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-04-12",
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Nico Varga",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Ava Lindqvist",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Nico Varga",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Iris Calder",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-05-03",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-05-31",
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Iris Calder",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Iris Calder",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-06-21",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-07-19",
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Jonah Reyes",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-08-09",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Nico Varga",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Bruno Okafor",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Nico Varga",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Elena Brightwater",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ],
+     [
+      "Dario Venn",
+      9
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-08-30",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Nico Varga",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Jonah Reyes",
+      6
+     ],
+     [
+      "Ava Lindqvist",
+      7
+     ],
+     [
+      "Elena Brightwater",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ],
+     [
+      "Dario Venn",
+      10
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Nico Varga",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Iris Calder",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Chloe Marsh",
+      6
+     ],
+     [
+      "Hugo Brenner",
+      7
+     ],
+     [
+      "Ava Lindqvist",
+      8
+     ],
+     [
+      "Dario Venn",
+      9
+     ],
+     [
+      "Felix Ward",
+      10
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-09-27",
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Iris Calder",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-10-25",
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Iris Calder",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-11-15",
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Iris Calder",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ],
+     [
+      "Dario Venn",
+      9
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Iris Calder",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Chloe Marsh",
+      6
+     ],
+     [
+      "Elena Brightwater",
+      7
+     ],
+     [
+      "Bruno Okafor",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "fastest": "Jonah Reyes",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-12-06",
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Ava Lindqvist",
+      8
+     ]
+    ],
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Greta Holm",
+      6
+     ],
+     [
+      "Hugo Brenner",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Greta Holm",
+    "class": "Buggy"
+   },
+   {
+    "date": "2025-12-27",
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Iris Calder",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Elena Brightwater",
+      8
+     ],
+     [
+      "Dario Venn",
+      9
+     ]
+    ],
+    "fastest": "Iris Calder",
+    "class": "Buggy"
+   }
+  ],
+  "visitors": [
+   "Nico Varga"
+  ],
+  "as_of": "2025-12-31",
+  "rules": null
+ },
+ "output": {
+  "as_of": "2025-12-31",
+  "rules": {
+   "name": "RaceRank default",
+   "rating": {
+    "starting_rating": 1500,
+    "starting_rd": 200,
+    "starting_volatility": 0.06,
+    "tau": 0.5,
+    "max_rd": 350,
+    "max_volatility": 0.15,
+    "speed_weight": 1.0,
+    "age_half_life_years": 4,
+    "newcomer_at_class_average": true,
+    "leaderboard_rd_multiplier": 3,
+    "missed_race_fade": {
+     "points_per_race": 3,
+     "max_points": 150
+    }
+   },
+   "results": {
+    "speed_run_laps": 3
+   },
+   "practice": {
+    "weight": 1.0,
+    "short_run_share": 0.25
+   },
+   "championship": {
+    "points_table": [],
+    "per_pilot_beaten": 1,
+    "podium_bonus": [
+     20,
+     10,
+     5
+    ],
+    "fastest_lap_point": 1,
+    "min_field": 3,
+    "counted": "half_plus_one",
+    "max_counted": 10
+   },
+   "awards": {
+    "min_races": 6,
+    "min_field": 3,
+    "rookie_years": 3,
+    "rookie_races_before": 24,
+    "rookie_share_points": 50,
+    "rookie_max_winners": 3,
+    "improved_share_points": 50,
+    "improved_max_winners": 2
+   },
+   "predict": {
+    "pull": 1.1,
+    "pull_per_100_uncertainty": 0.6,
+    "pull_from_uncertainty": 60,
+    "shown_min": 10,
+    "shown_max": 90
+   },
+   "forecast": {
+    "simulations": 1500,
+    "seed": 7919
+   }
+  },
+  "rankings": {
+   "Buggy": [
+    {
+     "pilot": "Greta Holm",
+     "score": 1771.6,
+     "rating": 2011.0,
+     "uncertainty": 79.8,
+     "events": 47,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Iris Calder",
+     "score": 1684.0,
+     "rating": 1905.6,
+     "uncertainty": 73.8,
+     "events": 13,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Jonah Reyes",
+     "score": 1678.4,
+     "rating": 1916.9,
+     "uncertainty": 78.5,
+     "events": 12,
+     "last_raced": "2025-12-06",
+     "missed_race_fade": 3
+    },
+    {
+     "pilot": "Hugo Brenner",
+     "score": 1508.9,
+     "rating": 1725.0,
+     "uncertainty": 72.0,
+     "events": 48,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Chloe Marsh",
+     "score": 1481.6,
+     "rating": 1682.2,
+     "uncertainty": 66.9,
+     "events": 54,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Ava Lindqvist",
+     "score": 1328.9,
+     "rating": 1530.3,
+     "uncertainty": 67.1,
+     "events": 57,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Elena Brightwater",
+     "score": 1177.4,
+     "rating": 1391.2,
+     "uncertainty": 71.3,
+     "events": 48,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Bruno Okafor",
+     "score": 1121.7,
+     "rating": 1330.6,
+     "uncertainty": 69.6,
+     "events": 55,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Dario Venn",
+     "score": 808.9,
+     "rating": 1047.0,
+     "uncertainty": 79.3,
+     "events": 52,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Felix Ward",
+     "score": 735.7,
+     "rating": 981.9,
+     "uncertainty": 82.1,
+     "events": 52,
+     "last_raced": "2025-12-27",
+     "missed_race_fade": 0
+    }
+   ]
+  },
+  "visitors": {
+   "Buggy": [
+    {
+     "pilot": "Nico Varga",
+     "score": 1563.3,
+     "rating": 1929.1,
+     "uncertainty": 116.9,
+     "events": 3,
+     "last_raced": "2025-08-30",
+     "missed_race_fade": 15
+    }
+   ]
+  },
+  "championships": {
+   "Buggy": {
+    "2022": [
+     {
+      "pilot": "Chloe Marsh",
+      "points": 249,
+      "finals": 15,
+      "wins": 9,
+      "podiums": 13,
+      "results": [
+       27,
+       26,
+       -9,
+       15,
+       24,
+       27,
+       26,
+       null,
+       26,
+       -3,
+       25,
+       -2,
+       26,
+       null,
+       -9,
+       27,
+       -15,
+       null
+      ]
+     },
+     {
+      "pilot": "Greta Holm",
+      "points": 221,
+      "finals": 14,
+      "wins": 6,
+      "podiums": 12,
+      "results": [
+       15,
+       null,
+       -3,
+       27,
+       -14,
+       15,
+       16,
+       26,
+       -10,
+       27,
+       null,
+       26,
+       16,
+       null,
+       -3,
+       null,
+       27,
+       26
+      ]
+     },
+     {
+      "pilot": "Hugo Brenner",
+      "points": 159,
+      "finals": 15,
+      "wins": 2,
+      "podiums": 12,
+      "results": [
+       -1,
+       14,
+       26,
+       -3,
+       null,
+       9,
+       -3,
+       14,
+       15,
+       15,
+       null,
+       -8,
+       -9,
+       14,
+       27,
+       15,
+       null,
+       10
+      ]
+     },
+     {
+      "pilot": "Elena Brightwater",
+      "points": 102,
+      "finals": 14,
+      "wins": 1,
+      "podiums": 7,
+      "results": [
+       null,
+       null,
+       null,
+       9,
+       7,
+       3,
+       -2,
+       -2,
+       3,
+       9,
+       null,
+       14,
+       3,
+       24,
+       15,
+       -1,
+       -3,
+       15
+      ]
+     },
+     {
+      "pilot": "Ava Lindqvist",
+      "points": 64,
+      "finals": 16,
+      "wins": 0,
+      "podiums": 6,
+      "results": [
+       2,
+       8,
+       15,
+       2,
+       0,
+       -2,
+       0,
+       8,
+       -1,
+       -2,
+       7,
+       null,
+       null,
+       7,
+       -2,
+       3,
+       9,
+       3
+      ]
+     },
+     {
+      "pilot": "Bruno Okafor",
+      "points": 37,
+      "finals": 15,
+      "wins": 0,
+      "podiums": 2,
+      "results": [
+       3,
+       2,
+       1,
+       null,
+       1,
+       -1,
+       -1,
+       0,
+       2,
+       -1,
+       13,
+       0,
+       2,
+       null,
+       null,
+       9,
+       2,
+       2
+      ]
+     },
+     {
+      "pilot": "Felix Ward",
+      "points": 19,
+      "finals": 14,
+      "wins": 0,
+      "podiums": 1,
+      "results": [
+       0,
+       0,
+       3,
+       0,
+       null,
+       null,
+       9,
+       1,
+       0,
+       null,
+       1,
+       null,
+       0,
+       1,
+       1,
+       2,
+       0,
+       1
+      ]
+     },
+     {
+      "pilot": "Dario Venn",
+      "points": 14,
+      "finals": 14,
+      "wins": 0,
+      "podiums": 1,
+      "results": [
+       9,
+       1,
+       0,
+       1,
+       null,
+       0,
+       null,
+       null,
+       null,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     }
+    ],
+    "2023": [
+     {
+      "pilot": "Greta Holm",
+      "points": 233,
+      "finals": 14,
+      "wins": 9,
+      "podiums": 14,
+      "results": [
+       null,
+       26,
+       -10,
+       -15,
+       25,
+       26,
+       26,
+       25,
+       -15,
+       27,
+       null,
+       26,
+       25,
+       -10,
+       27,
+       -14
+      ]
+     },
+     {
+      "pilot": "Hugo Brenner",
+      "points": 172,
+      "finals": 11,
+      "wins": 4,
+      "podiums": 11,
+      "results": [
+       26,
+       14,
+       26,
+       25,
+       -7,
+       -9,
+       null,
+       13,
+       25,
+       15,
+       null,
+       null,
+       13,
+       15,
+       null,
+       null
+      ]
+     },
+     {
+      "pilot": "Chloe Marsh",
+      "points": 158,
+      "finals": 10,
+      "wins": 3,
+      "podiums": 10,
+      "results": [
+       10,
+       null,
+       null,
+       null,
+       13,
+       16,
+       14,
+       null,
+       null,
+       null,
+       26,
+       14,
+       -7,
+       26,
+       15,
+       24
+      ]
+     },
+     {
+      "pilot": "Elena Brightwater",
+      "points": 83,
+      "finals": 10,
+      "wins": 0,
+      "podiums": 7,
+      "results": [
+       15,
+       8,
+       15,
+       8,
+       null,
+       null,
+       null,
+       null,
+       -2,
+       9,
+       14,
+       8,
+       null,
+       3,
+       3,
+       null
+      ]
+     },
+     {
+      "pilot": "Bruno Okafor",
+      "points": 41,
+      "finals": 15,
+      "wins": 0,
+      "podiums": 4,
+      "results": [
+       2,
+       null,
+       0,
+       2,
+       0,
+       2,
+       8,
+       7,
+       -1,
+       3,
+       8,
+       2,
+       0,
+       -2,
+       -1,
+       7
+      ]
+     },
+     {
+      "pilot": "Ava Lindqvist",
+      "points": 29,
+      "finals": 13,
+      "wins": 0,
+      "podiums": 2,
+      "results": [
+       3,
+       1,
+       3,
+       1,
+       null,
+       1,
+       0,
+       1,
+       8,
+       -1,
+       2,
+       0,
+       null,
+       null,
+       9,
+       -1
+      ]
+     },
+     {
+      "pilot": "Dario Venn",
+      "points": 14,
+      "finals": 11,
+      "wins": 0,
+      "podiums": 0,
+      "results": [
+       1,
+       2,
+       2,
+       null,
+       1,
+       3,
+       1,
+       0,
+       null,
+       0,
+       1,
+       null,
+       null,
+       1,
+       2,
+       null
+      ]
+     },
+     {
+      "pilot": "Felix Ward",
+      "points": 7,
+      "finals": 14,
+      "wins": 0,
+      "podiums": 0,
+      "results": [
+       0,
+       0,
+       1,
+       0,
+       null,
+       0,
+       2,
+       null,
+       0,
+       2,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "2024": [
+     {
+      "pilot": "Greta Holm",
+      "points": 222,
+      "finals": 10,
+      "wins": 8,
+      "podiums": 9,
+      "results": [
+       26,
+       25,
+       null,
+       27,
+       null,
+       25,
+       null,
+       25,
+       26,
+       null,
+       -2,
+       null,
+       26,
+       26,
+       null,
+       16,
+       null
+      ]
+     },
+     {
+      "pilot": "Hugo Brenner",
+      "points": 199,
+      "finals": 13,
+      "wins": 6,
+      "podiums": 12,
+      "results": [
+       -8,
+       null,
+       27,
+       null,
+       27,
+       -3,
+       26,
+       null,
+       null,
+       25,
+       25,
+       16,
+       -9,
+       14,
+       13,
+       26,
+       -13
+      ]
+     },
+     {
+      "pilot": "Chloe Marsh",
+      "points": 166,
+      "finals": 15,
+      "wins": 3,
+      "podiums": 14,
+      "results": [
+       14,
+       -13,
+       -3,
+       15,
+       -9,
+       null,
+       16,
+       -13,
+       14,
+       15,
+       null,
+       26,
+       16,
+       -8,
+       25,
+       -9,
+       25
+      ]
+     },
+     {
+      "pilot": "Ava Lindqvist",
+      "points": 85,
+      "finals": 15,
+      "wins": 0,
+      "podiums": 8,
+      "results": [
+       2,
+       7,
+       9,
+       -2,
+       15,
+       14,
+       9,
+       7,
+       8,
+       0,
+       14,
+       -2,
+       -1,
+       null,
+       -1,
+       -2,
+       null
+      ]
+     },
+     {
+      "pilot": "Elena Brightwater",
+      "points": 54,
+      "finals": 13,
+      "wins": 0,
+      "podiums": 4,
+      "results": [
+       null,
+       -1,
+       15,
+       9,
+       3,
+       null,
+       -1,
+       -1,
+       null,
+       2,
+       8,
+       9,
+       3,
+       2,
+       null,
+       3,
+       -1
+      ]
+     },
+     {
+      "pilot": "Bruno Okafor",
+      "points": 34,
+      "finals": 12,
+      "wins": 0,
+      "podiums": 3,
+      "results": [
+       null,
+       null,
+       2,
+       1,
+       0,
+       8,
+       3,
+       null,
+       0,
+       8,
+       null,
+       3,
+       0,
+       1,
+       null,
+       1,
+       7
+      ]
+     },
+     {
+      "pilot": "Dario Venn",
+      "points": 20,
+      "finals": 15,
+      "wins": 0,
+      "podiums": 1,
+      "results": [
+       0,
+       0,
+       1,
+       3,
+       1,
+       0,
+       2,
+       0,
+       1,
+       1,
+       2,
+       -1,
+       2,
+       0,
+       7,
+       null,
+       null
+      ]
+     },
+     {
+      "pilot": "Felix Ward",
+      "points": 6,
+      "finals": 12,
+      "wins": 0,
+      "podiums": 0,
+      "results": [
+       1,
+       null,
+       0,
+       0,
+       2,
+       1,
+       0,
+       null,
+       2,
+       null,
+       0,
+       0,
+       null,
+       null,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "2025": [
+     {
+      "pilot": "Iris Calder",
+      "points": 181,
+      "finals": 13,
+      "wins": 5,
+      "podiums": 9,
+      "results": [
+       28,
+       16,
+       28,
+       28,
+       null,
+       -4,
+       15,
+       null,
+       28,
+       -6,
+       11,
+       -10,
+       -5,
+       27,
+       -6
+      ]
+     },
+     {
+      "pilot": "Jonah Reyes",
+      "points": 175,
+      "finals": 12,
+      "wins": 4,
+      "podiums": 10,
+      "results": [
+       18,
+       28,
+       -4,
+       -4,
+       -15,
+       26,
+       26,
+       27,
+       null,
+       -12,
+       16,
+       null,
+       18,
+       16,
+       null
+      ]
+     },
+     {
+      "pilot": "Greta Holm",
+      "points": 160,
+      "finals": 9,
+      "wins": 4,
+      "podiums": 8,
+      "results": [
+       null,
+       null,
+       null,
+       10,
+       27,
+       15,
+       10,
+       null,
+       12,
+       30,
+       null,
+       null,
+       28,
+       -3,
+       28
+      ]
+     },
+     {
+      "pilot": "Hugo Brenner",
+      "points": 86,
+      "finals": 9,
+      "wins": 2,
+      "podiums": 4,
+      "results": [
+       5,
+       2,
+       10,
+       null,
+       null,
+       null,
+       null,
+       2,
+       null,
+       3,
+       27,
+       26,
+       null,
+       -1,
+       11
+      ]
+     },
+     {
+      "pilot": "Ava Lindqvist",
+      "points": 79,
+      "finals": 13,
+      "wins": 0,
+      "podiums": 5,
+      "results": [
+       4,
+       3,
+       null,
+       -2,
+       -1,
+       -1,
+       null,
+       15,
+       -3,
+       -2,
+       4,
+       15,
+       11,
+       10,
+       17
+      ]
+     },
+     {
+      "pilot": "Chloe Marsh",
+      "points": 62,
+      "finals": 14,
+      "wins": 0,
+      "podiums": 4,
+      "results": [
+       11,
+       4,
+       16,
+       -3,
+       -2,
+       9,
+       -3,
+       9,
+       5,
+       4,
+       null,
+       -3,
+       -3,
+       -3,
+       4
+      ]
+     },
+     {
+      "pilot": "Bruno Okafor",
+      "points": 38,
+      "finals": 13,
+      "wins": 0,
+      "podiums": 2,
+      "results": [
+       2,
+       10,
+       3,
+       -1,
+       9,
+       null,
+       -2,
+       -1,
+       4,
+       null,
+       3,
+       -1,
+       -1,
+       4,
+       3
+      ]
+     },
+     {
+      "pilot": "Elena Brightwater",
+      "points": 22,
+      "finals": 11,
+      "wins": 0,
+      "podiums": 0,
+      "results": [
+       3,
+       -1,
+       2,
+       null,
+       3,
+       null,
+       -1,
+       3,
+       2,
+       5,
+       2,
+       null,
+       2,
+       null,
+       -1
+      ]
+     },
+     {
+      "pilot": "Dario Venn",
+      "points": 9,
+      "finals": 12,
+      "wins": 0,
+      "podiums": 0,
+      "results": [
+       1,
+       0,
+       1,
+       null,
+       0,
+       0,
+       0,
+       null,
+       0,
+       1,
+       0,
+       2,
+       4,
+       null,
+       0
+      ]
+     },
+     {
+      "pilot": "Felix Ward",
+      "points": 6,
+      "finals": 12,
+      "wins": 0,
+      "podiums": 0,
+      "results": [
+       0,
+       null,
+       0,
+       0,
+       null,
+       2,
+       null,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       2
+      ]
+     }
+    ]
+   }
+  },
+  "awards": {
+   "2022": {
+    "driver_of_the_year": [
+     "Greta Holm"
+    ],
+    "overall_champion": [
+     "Chloe Marsh"
+    ]
+   },
+   "2023": {
+    "driver_of_the_year": [
+     "Greta Holm"
+    ],
+    "overall_champion": [
+     "Greta Holm"
+    ],
+    "rookie_of_the_year": [
+     "Greta Holm"
+    ],
+    "most_improved": [
+     "Hugo Brenner"
+    ]
+   },
+   "2024": {
+    "driver_of_the_year": [
+     "Greta Holm"
+    ],
+    "overall_champion": [
+     "Greta Holm"
+    ],
+    "most_improved": [
+     "Hugo Brenner",
+     "Ava Lindqvist"
+    ]
+   },
+   "2025": {
+    "driver_of_the_year": [
+     "Greta Holm"
+    ],
+    "overall_champion": [
+     "Iris Calder"
+    ],
+    "rookie_of_the_year": [
+     "Iris Calder",
+     "Jonah Reyes"
+    ],
+    "most_improved": [
+     "Ava Lindqvist"
+    ]
+   }
+  }
+ }
+}

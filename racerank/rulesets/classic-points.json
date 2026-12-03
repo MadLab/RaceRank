@@ -1,0 +1,10 @@
+{
+  "name": "Classic points (25-18-15...)",
+  "championship": {
+    "points_table": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+    "per_pilot_beaten": 0,
+    "podium_bonus": [],
+    "fastest_lap_point": 1,
+    "counted": "all"
+  }
+}

@@ -1,19 +1,28 @@
 # RaceRank
 
-Ratings, championships and season awards for racing: RC cars, FPV drones, sim racing, or any sport where many people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
+Ratings, rankings, championships and season awards for racing: RC cars, FPV drones, sim racing, or any sport where many people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
+
+**Try it in your browser:** [madlab.github.io/RaceRank](https://madlab.github.io/RaceRank/). Paste results, get rankings, championships and awards. Nothing is uploaded.
 
 Made by [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
 
 ## What it works out
 
+It comes in two versions that give the same results: Python (`racerank/`) and JavaScript (`js/racerank.js`, one file, no dependencies). Shared test cases keep them in step.
+
 | Module | What it does |
 |---|---|
-| `racerank/rating.py` | The ratings and the ranking list |
-| `racerank/results.py` | Turning timing into results: the speed order and the finishing order |
-| `racerank/championship.py` | Season championships: points, dropped results and tie-breaks |
-| `racerank/awards.py` | Season awards: Driver of the Year, Overall Champion, Rookie of the Year, Most Improved |
-| `racerank/predict.py` | The chance that one pilot finishes ahead of another |
-| `racerank/glicko2.py` | Standard Glicko-2, checked against the worked example in Glickman's paper |
+| `rating.py` | Ratings and ranking lists: per class, or one overall list for a whole discipline; visitors rated one way |
+| `results.py` | Turning timing into results: the speed order, the finishing order, practice nights |
+| `championship.py` | Season championships: points, dropped results, tie-breaks |
+| `forecast.py` | Each pilot's chance of the title and the podium, mid-season |
+| `awards.py` | Driver of the Year, Overall Champion, Rookie of the Year, Most Improved |
+| `predict.py` | The chance that one pilot finishes ahead of another |
+| `backtest.py` | The prediction test: how well the ratings predict races they haven't seen |
+| `compute.py` | Everything at once, JSON in and JSON out |
+| `io.py`, `report.py` | Reading JSON or CSV results; printing tables |
+| `rules.py`, `rulesets/` | Every number RaceRank uses, in one file |
+| `glicko2.py` | Standard Glicko-2, checked against the worked example in Glickman's paper |
 
 ## Example
 
@@ -23,31 +32,52 @@ Made by [MadLab](https://madlab.com). This repository holds only the method: the
 
 | #  | Pilot             | Score  | Rating | Uncertainty | Races |
 |----|-------------------|--------|--------|-------------|-------|
-| 1  | Greta Holm        | 1771.2 | 2010.6 | 79.8        | 47    |
-| 2  | Iris Calder       | 1683.4 | 1904.9 | 73.8        | 13    |
-| 3  | Jonah Reyes       | 1677.8 | 1916.2 | 78.5        | 12    |
-| 4  | Hugo Brenner      | 1508.5 | 1724.6 | 72.0        | 48    |
-| 5  | Chloe Marsh       | 1481.2 | 1681.8 | 66.9        | 54    |
-| 6  | Ava Lindqvist     | 1328.6 | 1530.0 | 67.1        | 57    |
-| 7  | Elena Brightwater | 1177.2 | 1390.9 | 71.2        | 48    |
-| 8  | Bruno Okafor      | 1121.5 | 1330.3 | 69.6        | 55    |
-| 9  | Dario Venn        | 808.8  | 1046.8 | 79.3        | 52    |
-| 10 | Felix Ward        | 735.6  | 981.8  | 82.1        | 52    |
+| 1  | Greta Holm        | 1771.6 | 2011.0 | 79.8        | 47    |
+| 2  | Iris Calder       | 1684.0 | 1905.6 | 73.8        | 13    |
+| 3  | Jonah Reyes       | 1678.4 | 1916.9 | 78.5        | 12    |
+| 4  | Hugo Brenner      | 1508.9 | 1725.0 | 72.0        | 48    |
+| 5  | Chloe Marsh       | 1481.6 | 1682.2 | 66.9        | 54    |
+| 6  | Ava Lindqvist     | 1328.9 | 1530.3 | 67.1        | 57    |
+| 7  | Elena Brightwater | 1177.4 | 1391.2 | 71.3        | 48    |
+| 8  | Bruno Okafor      | 1121.7 | 1330.6 | 69.6        | 55    |
+| 9  | Dario Venn        | 808.9  | 1047.0 | 79.3        | 52    |
+| 10 | Felix Ward        | 735.7  | 981.9  | 82.1        | 52    |
 
-**Championship 2025: 15 finals, best 8 count**
+**Visitors**
+
+| # | Pilot      | Score  | Rating | Uncertainty | Races |
+|---|------------|--------|--------|-------------|-------|
+| 1 | Nico Varga | 1563.3 | 1929.1 | 116.9       | 3     |
+
+**Championship 2025:** 15 finals, best 8 count
 
 | #  | Pilot             | Points | Finals | Wins | Podiums |
 |----|-------------------|--------|--------|------|---------|
-| 1  | Iris Calder       | 179    | 13     | 5    | 10      |
-| 2  | Jonah Reyes       | 176    | 12     | 4    | 11      |
-| 3  | Greta Holm        | 169    | 9      | 4    | 8       |
+| 1  | Iris Calder       | 181    | 13     | 5    | 9       |
+| 2  | Jonah Reyes       | 175    | 12     | 4    | 10      |
+| 3  | Greta Holm        | 160    | 9      | 4    | 8       |
 | 4  | Hugo Brenner      | 86     | 9      | 2    | 4       |
 | 5  | Ava Lindqvist     | 79     | 13     | 0    | 5       |
-| 6  | Chloe Marsh       | 67     | 14     | 0    | 5       |
+| 6  | Chloe Marsh       | 62     | 14     | 0    | 4       |
 | 7  | Bruno Okafor      | 38     | 13     | 0    | 2       |
 | 8  | Elena Brightwater | 22     | 11     | 0    | 0       |
 | 9  | Dario Venn        | 9      | 12     | 0    | 0       |
 | 10 | Felix Ward        | 6      | 12     | 0    | 0       |
+
+**Forecast on 2025-06-21:** 7 finals run, 8 to go
+
+| #  | Pilot             | Points | Title | Podium | Likely place |
+|----|-------------------|--------|-------|--------|--------------|
+| 1  | Iris Calder       | 100    | 44 %  | 100 %  | 2            |
+| 2  | Jonah Reyes       | 98     | 53 %  | 100 %  | 1            |
+| 3  | Greta Holm        | 62     | 3 %   | 83 %   | 3            |
+| 4  | Chloe Marsh       | 40     | 0 %   | 17 %   | 4            |
+| 5  | Bruno Okafor      | 24     | 0 %   | 0 %    | 6            |
+| 6  | Hugo Brenner      | 17     | 0 %   | 0 %    | 5            |
+| 7  | Ava Lindqvist     | 10     | 0 %   | 0 %    | 8            |
+| 8  | Elena Brightwater | 9      | 0 %   | 0 %    | 7            |
+| 9  | Felix Ward        | 2      | 0 %   | 0 %    | 10           |
+| 10 | Dario Venn        | 2      | 0 %   | 0 %    | 9            |
 
 **Season awards**
 
@@ -56,98 +86,103 @@ Made by [MadLab](https://madlab.com). This repository holds only the method: the
 | 2022 | Greta Holm         | Chloe Marsh      | -                        | -                           |
 | 2023 | Greta Holm         | Greta Holm       | Greta Holm               | Hugo Brenner                |
 | 2024 | Greta Holm         | Greta Holm       | -                        | Hugo Brenner, Ava Lindqvist |
-| 2025 | Greta Holm         | Iris Calder      | Jonah Reyes, Iris Calder | Ava Lindqvist               |
+| 2025 | Greta Holm         | Iris Calder      | Iris Calder, Jonah Reyes | Ava Lindqvist               |
 
-**Next race: Greta Holm finishes ahead of Iris Calder: 61 %**
+**Next race:** Greta Holm finishes ahead of Iris Calder: 61 %
 
-## Ratings
+**Prediction test:** 1245 head-to-heads, favourite ahead 83 % of the time, log loss 0.399 (a coin flip is 0.693)
 
-**A race becomes head-to-head games.** Every pilot in a result is scored against every other pilot in it: 1 for finishing ahead, 0.5 for a tie, 0 for finishing behind. Each event gives two results per class:
+## How to use it
 
-- the **speed order**: each pilot's best 3 laps in a row, fastest first; pilots without 3 laps in a row follow, by their best single lap;
-- the **finishing order**.
-
-Both count together as one Glicko-2 rating period.
-
-**One rating period is one week.** A week without racing doesn't change a pilot's rating. It only makes it less certain.
-
-**Bigger fields count more, but not in proportion.** A result of n pilots is worth √(n − 1) games in all. A 10-pilot race counts as 3 games and a 37-pilot race as 6, so one huge race can't outweigh a season.
-
-**Older results count less.** A result's weight halves every 4 years.
-
-**Practice nights** can count less than races. By default they count the same.
-
-**Safety limits.** Volatility is capped, so one freak result can't blow up a rating. A result whose outcome was already certain carries no information and counts as no race at all.
-
-## The ranking list
-
-The list shows a cautious score, not the rating itself:
-
-```
-score = rating − 3 × uncertainty − missed-race fade
-```
-
-- A pilot needs both a high rating and enough results to rank high. A newcomer's uncertainty is high, so they start low and climb as they race.
-- **Missed-race fade:** a pilot loses 3 points for each race of the class held without them, up to 150. The list then reflects who is racing now. Coming back clears it at once.
-
-## Results
-
-- **Everyone who started gets a place.** A breakdown at any lap is a finish at the back of the race, by how far the pilot got.
-- **Non-starters:** a pilot who raced at the event but didn't start the final goes after every starter, in the event's own order: grid slot, else qualifying, else fastest lap.
-- **Who is left out:** only a pilot who never turned a lap.
-- **For the rating only:**
-  - a pilot who didn't start the final has no finishing result, only their speed;
-  - groups fixed before the race, which pilots can't move between, are each their own result;
-  - mains connected on the day (seeded by that day's speed, with bump-ups) stay one order.
-
-## Championships
-
-- **Points per final:**
-  - 1 for every pilot beaten;
-  - 20, 10 or 5 extra for 1st, 2nd or 3rd;
-  - 1 for the fastest lap of the race.
-
-  Beating a bigger field earns more on purpose, so series of very different sizes can be combined.
-- **Which finals count:** each needs at least 3 pilots. Each pilot keeps their best half of the season's finals, plus one, and never more than 10.
-- **Ties on points:**
-  1. most wins, then most 2nd places, then 3rds and on down;
-  2. for two pilots still level, who finished ahead more often on the dates both raced;
-  3. then their best dropped result, then the next.
-- **Visitors** never score but count in the field: a local 3rd behind two visitors scores 3rd place.
-
-## Season awards
-
-All four come from one number per pilot and year: the **season level**. It's the level that best explains that year's results, each race scored against every rival's rating right before it.
-
-| Award | Rule |
-|---|---|
-| Driver of the Year | The best level of the year. Needs 6 races that year and at least 3 pilots who qualify. Never shared. |
-| Overall Champion | Among that year's season champions, the best level. Never shared. |
-| Rookie of the Year | Pilots in their first 3 years with fewer than 24 earlier races. Won once. Rookies within 50 points of the best share it, up to 3. |
-| Most Improved | This year's level minus the pilot's best earlier full season, so only a level never reached before counts. Shared when the best two are within 50 points. |
-
-## Predictions
-
-The chance that one pilot finishes ahead of another comes from both pilots' ratings and uncertainties. It's then pulled toward 50 %, more when either pilot has few races, because raw chances ran overconfident when checked against real results. Shown chances are rounded toward 50 and kept between 10 % and 90 %.
-
-## Use it
+**By hand, with a spreadsheet.** Put your results in a CSV file (one row per pilot per result; see [docs/format.md](docs/format.md)) and run:
 
 ```bash
-python3 -m racerank examples/sample_events.json --as-of 2025-12-31
-python3 examples/demo.py
-python3 -m unittest discover -s tests -t .
+python3 -m racerank my_results.csv --as-of 2025-12-31
 ```
 
-Events file format:
+**From any language.** `racerank.compute` reads an events file and writes everything as one JSON document: rankings, championships and awards. A site in PHP, JavaScript, Ruby or anything else runs the command and reads the output:
+
+```bash
+python3 -m racerank.compute events.json --as-of 2025-12-31 > results.json
+```
+
+**Inside Python code:**
+
+```python
+from racerank import Ranking, championship
+
+rk = Ranking(rules="classic-points").replay(events, "2025-12-31")
+print(rk.leaderboard("2025-12-31"))
+table = championship.season(championship.finals_from_events(events, "2025"))
+```
+
+**Inside a web page or Node.js:** copy `js/racerank.js` and `js/rulesets.js` into your site.
+
+```html
+<script type="module">
+  import { readCsv, compute } from "./racerank.js";
+  const out = compute(readCsv(csvText), "2025-12-31");
+  console.log(out.rankings, out.championships, out.awards);
+</script>
+```
+
+It has the same pieces as the Python version (`Ranking`, `season`, `seasonForecast`, `winChance`...), named in JavaScript style. The playground page (`web/index.html`) is a full example.
+
+Install the Python version with `pip install .` to get the `racerank`, `racerank-compute` and `racerank-backtest` commands.
+
+## Changing the rules
+
+Every number lives in [`racerank/rulesets/default.json`](racerank/rulesets/default.json): rating settings, championship points, award thresholds, prediction settings. A rule set of your own lists only what it changes:
 
 ```json
-{"settings": {"age_half_life_years": 4},
- "events": [{"date": "2025-01-11", "practice": false,
-             "speed":  [["Ava Lindqvist", 1], ["Bruno Okafor", 2]],
-             "finish": [["Bruno Okafor", 1], ["Ava Lindqvist", 2]]}]}
+{"name": "My club", "championship": {"podium_bonus": [10, 6, 3], "max_counted": 8}}
 ```
 
-Places can be equal (a tie). `settings` and `speed` are optional. Every setting and its default is in `DEFAULTS` in `racerank/rating.py`.
+Use it with `--rules my-club.json`, or `"rules": "my-club.json"` in the events file. `classic-points` (25, 18, 15...) comes included.
+
+For a rule that's more than a number, pass your own function. For example, `championship.season(finals, place_points=my_points)` scores with your own points.
+
+**Check a change before you keep it.** The prediction test replays every race and measures how well the ratings predicted each one:
+
+```bash
+python3 -m racerank.backtest my_results.csv
+python3 -m racerank.backtest my_results.csv --rules my-club.json
+```
+
+Keep the rule set with the lower log loss. [docs/why.md](docs/why.md) explains why each rule is set the way it is.
+
+## The method in short
+
+- **A race becomes head-to-head games.** Every pilot is scored against every other pilot in the result, once for the speed order (best 3 laps in a row) and once for the finishing order.
+- **Rating rounds:** one rating period is one week.
+- **Field size:** bigger fields count more, but not in proportion. A result of n pilots is worth √(n − 1) games.
+- **Age:** results lose half their weight every 4 years.
+- **Newcomers** start at the class's current average.
+- **The ranking list** shows a cautious score: rating − 3 × uncertainty − a small fade for each race missed. A pilot needs both a high rating and enough results.
+- **Visitors** are rated one way: they never move the locals' ratings, and they get their own list.
+- **Championships:**
+  - 1 point per pilot beaten, plus 20, 10 or 5 for the podium, plus 1 for the fastest lap;
+  - best half of the finals plus one count, at most 10;
+  - ties broken as in Formula 1.
+- **Season awards** come from each pilot's level that year, scored against every rival's rating right before each race.
+- **Win chances** are pulled toward 50 % because raw chances ran overconfident. They're shown between 10 % and 90 %.
+
+Full detail and the reasons: [docs/why.md](docs/why.md). Input format: [docs/format.md](docs/format.md).
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -t .
+node js/test.mjs
+```
+
+They run on every push. `node js/test.mjs` checks that the JavaScript version gives the Python version's results on the cases in `tests/vectors/`. After changing a rule set or the Python code, run `python3 tools/sync.py` to rewrite `js/rulesets.js` and those cases, then make the JavaScript match.
+
+To try the playground page locally:
+
+```bash
+mkdir -p _site && cp web/* _site/ && cp -r js examples _site/ && python3 -m http.server -d _site
+```
 
 ## Licence
 

@@ -20,31 +20,41 @@ never score, but they count in the field: a local 3rd behind two visitors
 scores 3rd place.
 """
 
-PODIUM = (20, 10, 5)
-MIN_FIELD = 3
-MAX_COUNTED = 10
+from . import rules as RULES
 
 
-def place_points(place, field, podium=PODIUM):
-    """Points for a place (1 = winner) in a final of `field` pilots."""
-    return (field - place) + (podium[place - 1] if place <= len(podium) else 0)
+def place_points(place, field, rules=None):
+    """Points for a place (1 = winner) in a final of `field` pilots.
+
+    The default: one per pilot beaten, plus the podium bonus. A rule set can
+    instead give a fixed points table (25, 18, 15...), or mix both.
+    """
+    ch = RULES.load(rules)["championship"]
+    table, pod = ch.get("points_table") or [], ch.get("podium_bonus") or []
+    return (ch.get("per_pilot_beaten", 0) * (field - place) + (table[place - 1] if place <= len(table) else 0)
+            + (pod[place - 1] if place <= len(pod) else 0))
 
 
-def counted(finals):
+def counted(finals, rules=None):
     """How many finals count for each pilot in a season of `finals` finals."""
-    return min(finals, finals // 2 + 1, MAX_COUNTED)
+    ch = RULES.load(rules)["championship"]
+    n = finals if ch.get("counted") == "all" else finals // 2 + 1 if ch.get("counted") == "half_plus_one" else int(ch["counted"])
+    return min(finals, n, ch.get("max_counted") or finals)
 
 
-def season(finals, visitors=(), podium=PODIUM):
+def season(finals, visitors=(), rules=None, place_points=place_points):
     """The season table, best first.
 
     finals: in date order, each {"order": [pilot, ...] (winner first),
-    "fastest": pilot or None}. Returns [{"pilot", "points", "finals",
+    "fastest": pilot or None}. place_points: swap in your own scoring
+    (place, field size, rules) -> points. Returns [{"pilot", "points", "finals",
     "wins", "podiums", "results": [points per final or None]}], with dropped
     results shown as negative numbers.
     """
+    rules = RULES.load(rules)
+    ch = rules["championship"]
     visitors = set(visitors)
-    finals = [f for f in finals if len(dict.fromkeys(f["order"])) >= MIN_FIELD]
+    finals = [f for f in finals if len(dict.fromkeys(f["order"])) >= ch["min_field"]]
     at, places = {}, {}
     for i, f in enumerate(finals):
         full = list(dict.fromkeys(f["order"]))
@@ -52,13 +62,13 @@ def season(finals, visitors=(), podium=PODIUM):
             if p in visitors:
                 continue
             place = full.index(p) + 1
-            pts = place_points(place, len(full), podium) + (1 if f.get("fastest") == p else 0)
+            pts = place_points(place, len(full), rules) + (ch.get("fastest_lap_point", 0) if f.get("fastest") == p else 0)
             at.setdefault(p, {})[i] = pts
             places.setdefault(p, [0] * len(full))
             if len(places[p]) < place:
                 places[p] += [0] * (place - len(places[p]))
             places[p][place - 1] += 1
-    keep = counted(len(finals))
+    keep = counted(len(finals), rules)
     rows = {}
     for p, mine in at.items():
         best = set(sorted(mine, key=lambda i: (-mine[i], i))[:keep])
@@ -80,3 +90,11 @@ def season(finals, visitors=(), podium=PODIUM):
                 order[j], order[j + 1] = b, a
         j += len(g)
     return [rows[p] for p in order]
+
+
+def finals_from_events(events, year, cls=None, practice=False):
+    """The finals of one season (a year, and a class when events have them), in date order, for season()."""
+    return [{"order": [p for p, _ in sorted(e["finish"], key=lambda x: x[1])], "fastest": e.get("fastest")}
+            for e in sorted(events, key=lambda e: e["date"])
+            if e["date"].startswith(year) and e.get("finish") and (cls is None or e.get("class", "") == cls)
+            and (practice or not e.get("practice"))]

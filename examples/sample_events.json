@@ -1,5 +1,5 @@
 {
- "about": "Made-up races: invented pilots and results, for trying the method.",
+ "about": "Made-up races: invented pilots and results, for trying the method. Nico Varga is a visitor from another community.",
  "events": [
   {
    "date": "2022-01-15",
@@ -63,7 +63,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2022-02-05",
@@ -119,7 +120,8 @@
      6
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2022-02-26",
@@ -183,7 +185,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-03-12",
@@ -247,7 +250,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-03-26",
@@ -295,7 +299,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-04-09",
@@ -359,7 +364,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2022-05-07",
@@ -423,7 +429,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-06-04",
@@ -479,7 +486,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-06-18",
@@ -543,7 +551,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-07-09",
@@ -607,7 +616,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-08-06",
@@ -655,7 +665,8 @@
      5
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2022-09-03",
@@ -711,7 +722,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-10-01",
@@ -775,7 +787,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-10-22",
@@ -823,7 +836,8 @@
      5
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2022-11-05",
@@ -887,7 +901,8 @@
      7
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2022-11-19",
@@ -951,7 +966,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2022-12-17",
@@ -1015,7 +1031,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2022-12-31",
@@ -1079,7 +1096,8 @@
      7
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2023-01-21",
@@ -1143,7 +1161,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2023-02-18",
@@ -1199,7 +1218,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-03-04",
@@ -1263,7 +1283,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-03-18",
@@ -1319,7 +1340,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-04-01",
@@ -1367,7 +1389,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-04-15",
@@ -1431,7 +1454,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2023-05-13",
@@ -1487,7 +1511,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-06-10",
@@ -1535,7 +1560,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-07-08",
@@ -1591,7 +1617,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-07-22",
@@ -1655,7 +1682,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-08-19",
@@ -1711,7 +1739,8 @@
      6
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2023-09-09",
@@ -1767,7 +1796,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-10-07",
@@ -1815,7 +1845,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-10-28",
@@ -1879,7 +1910,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-11-25",
@@ -1943,7 +1975,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2023-12-09",
@@ -1991,7 +2024,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-01-06",
@@ -2047,7 +2081,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-02-03",
@@ -2095,7 +2130,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-02-17",
@@ -2159,7 +2195,8 @@
      7
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2024-03-16",
@@ -2223,7 +2260,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-04-13",
@@ -2287,7 +2325,8 @@
      7
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2024-05-04",
@@ -2343,7 +2382,8 @@
      6
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2024-06-01",
@@ -2407,7 +2447,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2024-06-29",
@@ -2455,7 +2496,8 @@
      5
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-07-13",
@@ -2511,7 +2553,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-07-27",
@@ -2567,7 +2610,8 @@
      6
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2024-08-10",
@@ -2623,7 +2667,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-08-31",
@@ -2687,7 +2732,8 @@
      7
     ]
    ],
-   "fastest": "Hugo Brenner"
+   "fastest": "Hugo Brenner",
+   "class": "Buggy"
   },
   {
    "date": "2024-09-21",
@@ -2751,7 +2797,8 @@
      7
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2024-10-12",
@@ -2807,7 +2854,8 @@
      6
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-11-02",
@@ -2855,7 +2903,8 @@
      5
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2024-11-23",
@@ -2919,7 +2968,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2024-12-21",
@@ -2967,7 +3017,8 @@
      5
     ]
    ],
-   "fastest": "Chloe Marsh"
+   "fastest": "Chloe Marsh",
+   "class": "Buggy"
   },
   {
    "date": "2025-01-18",
@@ -3047,7 +3098,8 @@
      9
     ]
    ],
-   "fastest": "Jonah Reyes"
+   "fastest": "Jonah Reyes",
+   "class": "Buggy"
   },
   {
    "date": "2025-02-15",
@@ -3119,7 +3171,8 @@
      8
     ]
    ],
-   "fastest": "Jonah Reyes"
+   "fastest": "Jonah Reyes",
+   "class": "Buggy"
   },
   {
    "date": "2025-03-15",
@@ -3191,7 +3244,8 @@
      8
     ]
    ],
-   "fastest": "Iris Calder"
+   "fastest": "Iris Calder",
+   "class": "Buggy"
   },
   {
    "date": "2025-04-12",
@@ -3201,28 +3255,32 @@
      1
     ],
     [
-     "Greta Holm",
+     "Nico Varga",
      2
     ],
     [
-     "Jonah Reyes",
+     "Greta Holm",
      3
     ],
     [
-     "Chloe Marsh",
+     "Jonah Reyes",
      4
     ],
     [
-     "Bruno Okafor",
+     "Chloe Marsh",
      5
     ],
     [
-     "Ava Lindqvist",
+     "Bruno Okafor",
      6
     ],
     [
-     "Felix Ward",
+     "Ava Lindqvist",
      7
+    ],
+    [
+     "Felix Ward",
+     8
     ]
    ],
    "finish": [
@@ -3231,31 +3289,36 @@
      1
     ],
     [
-     "Greta Holm",
+     "Nico Varga",
      2
     ],
     [
-     "Jonah Reyes",
+     "Greta Holm",
      3
     ],
     [
-     "Chloe Marsh",
+     "Jonah Reyes",
      4
     ],
     [
-     "Ava Lindqvist",
+     "Chloe Marsh",
      5
     ],
     [
-     "Bruno Okafor",
+     "Ava Lindqvist",
      6
     ],
     [
-     "Felix Ward",
+     "Bruno Okafor",
      7
+    ],
+    [
+     "Felix Ward",
+     8
     ]
    ],
-   "fastest": "Iris Calder"
+   "fastest": "Iris Calder",
+   "class": "Buggy"
   },
   {
    "date": "2025-05-03",
@@ -3319,7 +3382,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2025-05-31",
@@ -3383,7 +3447,8 @@
      7
     ]
    ],
-   "fastest": "Iris Calder"
+   "fastest": "Iris Calder",
+   "class": "Buggy"
   },
   {
    "date": "2025-06-21",
@@ -3447,7 +3512,8 @@
      7
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2025-07-19",
@@ -3511,7 +3577,8 @@
      7
     ]
    ],
-   "fastest": "Jonah Reyes"
+   "fastest": "Jonah Reyes",
+   "class": "Buggy"
   },
   {
    "date": "2025-08-09",
@@ -3521,32 +3588,36 @@
      1
     ],
     [
-     "Iris Calder",
+     "Nico Varga",
      2
     ],
     [
-     "Chloe Marsh",
+     "Iris Calder",
      3
     ],
     [
-     "Ava Lindqvist",
+     "Chloe Marsh",
      4
     ],
     [
-     "Elena Brightwater",
+     "Ava Lindqvist",
      5
     ],
     [
-     "Dario Venn",
+     "Elena Brightwater",
      6
     ],
     [
-     "Bruno Okafor",
+     "Dario Venn",
      7
     ],
     [
-     "Felix Ward",
+     "Bruno Okafor",
      8
+    ],
+    [
+     "Felix Ward",
+     9
     ]
    ],
    "finish": [
@@ -3555,35 +3626,40 @@
      1
     ],
     [
-     "Greta Holm",
+     "Nico Varga",
      2
     ],
     [
-     "Chloe Marsh",
+     "Greta Holm",
      3
     ],
     [
-     "Bruno Okafor",
+     "Chloe Marsh",
      4
     ],
     [
-     "Ava Lindqvist",
+     "Bruno Okafor",
      5
     ],
     [
-     "Elena Brightwater",
+     "Ava Lindqvist",
      6
     ],
     [
-     "Felix Ward",
+     "Elena Brightwater",
      7
     ],
     [
-     "Dario Venn",
+     "Felix Ward",
      8
+    ],
+    [
+     "Dario Venn",
+     9
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2025-08-30",
@@ -3593,36 +3669,40 @@
      1
     ],
     [
-     "Iris Calder",
+     "Nico Varga",
      2
     ],
     [
-     "Chloe Marsh",
+     "Iris Calder",
      3
     ],
     [
-     "Hugo Brenner",
+     "Chloe Marsh",
      4
     ],
     [
-     "Jonah Reyes",
+     "Hugo Brenner",
      5
     ],
     [
-     "Ava Lindqvist",
+     "Jonah Reyes",
      6
     ],
     [
-     "Elena Brightwater",
+     "Ava Lindqvist",
      7
     ],
     [
-     "Felix Ward",
+     "Elena Brightwater",
      8
     ],
     [
-     "Dario Venn",
+     "Felix Ward",
      9
+    ],
+    [
+     "Dario Venn",
+     10
     ]
    ],
    "finish": [
@@ -3631,39 +3711,44 @@
      1
     ],
     [
-     "Jonah Reyes",
+     "Nico Varga",
      2
     ],
     [
-     "Iris Calder",
+     "Jonah Reyes",
      3
     ],
     [
-     "Elena Brightwater",
+     "Iris Calder",
      4
     ],
     [
-     "Chloe Marsh",
+     "Elena Brightwater",
      5
     ],
     [
-     "Hugo Brenner",
+     "Chloe Marsh",
      6
     ],
     [
-     "Ava Lindqvist",
+     "Hugo Brenner",
      7
     ],
     [
-     "Dario Venn",
+     "Ava Lindqvist",
      8
     ],
     [
-     "Felix Ward",
+     "Dario Venn",
      9
+    ],
+    [
+     "Felix Ward",
+     10
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2025-09-27",
@@ -3735,7 +3820,8 @@
      8
     ]
    ],
-   "fastest": "Iris Calder"
+   "fastest": "Iris Calder",
+   "class": "Buggy"
   },
   {
    "date": "2025-10-25",
@@ -3799,7 +3885,8 @@
      7
     ]
    ],
-   "fastest": "Iris Calder"
+   "fastest": "Iris Calder",
+   "class": "Buggy"
   },
   {
    "date": "2025-11-15",
@@ -3879,7 +3966,8 @@
      9
     ]
    ],
-   "fastest": "Jonah Reyes"
+   "fastest": "Jonah Reyes",
+   "class": "Buggy"
   },
   {
    "date": "2025-12-06",
@@ -3951,7 +4039,8 @@
      8
     ]
    ],
-   "fastest": "Greta Holm"
+   "fastest": "Greta Holm",
+   "class": "Buggy"
   },
   {
    "date": "2025-12-27",
@@ -4031,7 +4120,11 @@
      9
     ]
    ],
-   "fastest": "Iris Calder"
+   "fastest": "Iris Calder",
+   "class": "Buggy"
   }
+ ],
+ "visitors": [
+  "Nico Varga"
  ]
 }

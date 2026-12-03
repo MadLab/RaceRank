@@ -79,3 +79,25 @@ def rated_groups(final, non_starters=(), groups=None):
     for p, pl in rows:
         out.setdefault(groups.get(p), []).append((p, pl))
     return list(out.values())
+
+
+def practice_night(laps_by_pilot, rules=None):
+    """A practice night's result: (order [(pilot, place)], left_out [pilot]).
+
+    Everyone with a timed lap is in it, by speed_order. For the rating, a pilot
+    who ran very little (under short_run_share of the laps of the night's
+    middle pilot) AND is in the bottom half of the list is left out: a slow
+    time from someone who barely ran says nothing (a test, a shakedown), while
+    a fast one still proves speed.
+    """
+    from . import rules as RULES
+    pr = RULES.load(rules)
+    order = speed_order(laps_by_pilot, pr["results"]["speed_run_laps"])
+    total = {p: sum(len(s) for s in laps_by_pilot[p]) for p, _ in order}
+    xs = sorted(total.values())
+    if not xs:
+        return order, []
+    mid = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+    n = len(order)
+    out = [p for i, (p, _) in enumerate(order, 1) if total[p] < pr["practice"]["short_run_share"] * mid and i > n / 2]
+    return [(p, pl) for p, pl in order if p not in out], out

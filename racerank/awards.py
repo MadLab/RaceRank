@@ -20,10 +20,7 @@ added, so an unbeaten season still has a finite level.
   out. Shared when the best two are under 50 points apart.
 """
 
-MIN_RACES = 6
-MIN_FIELD = 3
-ROOKIE_YEARS, ROOKIE_BEFORE, ROOKIE_SHARE, ROOKIE_MAX = 3, 24, 50, 3
-IMPROVED_SHARE, IMPROVED_MAX = 50, 2
+from . import rules as RULES
 
 
 def expected(r, ro):
@@ -49,7 +46,7 @@ def performance(games):
     return (lo + hi) / 2
 
 
-def season_awards(levels, races, champions=None):
+def season_awards(levels, races, champions=None, rules=None):
     """The awards for every year.
 
     levels: {year: {pilot: level}} (from performance()).
@@ -58,6 +55,10 @@ def season_awards(levels, races, champions=None):
     Returns {year: {"driver_of_the_year": [...], "overall_champion": [...],
     "rookie_of_the_year": [...], "most_improved": [...]}} (winners only).
     """
+    a = RULES.load(rules)["awards"]
+    MIN_RACES, MIN_FIELD = a["min_races"], a["min_field"]
+    ROOKIE_YEARS, ROOKIE_BEFORE, ROOKIE_SHARE, ROOKIE_MAX = a["rookie_years"], a["rookie_races_before"], a["rookie_share_points"], a["rookie_max_winners"]
+    IMPROVED_SHARE, IMPROVED_MAX = a["improved_share_points"], a["improved_max_winners"]
     out, rookie_won, first = {}, set(), None
     for y in sorted(levels):
         lv = levels[y]
@@ -88,3 +89,24 @@ def season_awards(levels, races, champions=None):
             res["most_improved"] = [p for p in best[:IMPROVED_MAX] if gains[best[0]] - gains[p] < IMPROVED_SHARE]
         out[y] = res
     return out
+
+
+def season_levels(events, rules=None, visitors=()):
+    """({year: {pilot: level}}, {pilot: {year: races}}) from events: every result scored against
+    each rival's rating right before it, from one replay of the whole history (no aging)."""
+    from .rating import Ranking, pair_games
+    rk = Ranking(RULES.merge(RULES.load(rules), {"rating": {"age_half_life_years": None}}), visitors)
+    games, races = {}, {}
+    for e in sorted(events, key=lambda e: e["date"]):
+        y = e["date"][:4]
+        before = {p: q.rating for p, q in rk.players.items()}
+        for order in (e.get("speed") or [], e.get("finish") or []):
+            for p, gl in pair_games([tuple(x) for x in order], 1.0).items():
+                if p not in rk.visitors:
+                    games.setdefault(y, {}).setdefault(p, []).extend(
+                        (before.get(o, rk.cfg["starting_rating"]), s, w) for o, s, w in gl)
+        for p in {x[0] for x in (e.get("finish") or e.get("speed") or [])}:
+            mine = races.setdefault(p, {})
+            mine[y] = mine.get(y, 0) + 1
+        rk.add_event(e, e["date"])
+    return {y: {p: performance(g) for p, g in ps.items()} for y, ps in games.items()}, races

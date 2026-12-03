@@ -30,24 +30,21 @@ The ranking list does not show the rating itself. It shows a cautious score:
 so a pilot needs both a high rating and enough results to rank high, and a
 pilot loses a few points for each race of the class held without them, up to
 a cap.
+
+A newcomer starts at the average rating of the pilots who raced the class in
+the last year (the starting rating only for a class's first race).
+
+Visitors (pilots from outside the community, listed by the caller) are rated
+one way: the locals are rated as if no visitor was there, and each visitor is
+rated against everyone in the field. A visitor never moves a local's rating
+or where a local newcomer starts. Visitors get their own list.
 """
 import datetime as dt
 
 from . import glicko2 as G
+from . import rules as RULES
 
-DEFAULTS = {
-    "starting_rating": 1500.0,
-    "starting_rd": 200.0,
-    "starting_volatility": 0.06,
-    "tau": 0.5,
-    "max_rd": 350.0,
-    "max_volatility": 0.15,
-    "speed_weight": 1.0,          # how much the speed order counts next to the finishing order
-    "practice_weight": 1.0,       # a practice night's weight next to a race's
-    "age_half_life_years": 4.0,   # None: results never age
-    "leaderboard_rd_multiplier": 3.0,
-    "missed_race_fade": {"points_per_race": 3.0, "max_points": 150.0},  # None: no fade
-}
+DEFAULTS = RULES.DEFAULT["rating"]  # every rating rule and its default: racerank/rulesets/default.json
 
 
 def week(date):
@@ -117,10 +114,12 @@ def safe_update(p, games, cfg):
 
 
 class Ranking:
-    """The ratings of one class, built by replaying its events in date order."""
+    """The ratings of one class (or of a whole discipline), built by replaying its events in date order."""
 
-    def __init__(self, settings=None):
-        self.cfg = {**DEFAULTS, **(settings or {})}
+    def __init__(self, rules=None, visitors=()):
+        self.rules = RULES.load(rules)
+        self.cfg = {**self.rules["rating"], "practice_weight": self.rules["practice"]["weight"]}
+        self.visitors = set(visitors)
         self.players = {}     # pilot -> glicko2.Player
         self.last_week = {}   # pilot -> rating period of their last event
         self.last_date = {}
@@ -146,31 +145,46 @@ class Ranking:
         if hl:
             age = (dt.date.fromisoformat(as_of) - dt.date.fromisoformat(ev["date"])).days / 365.25
             weight *= 0.5 ** (max(0.0, age) / hl)
+        orders = [([tuple(x) for x in ev.get("speed") or []], cfg["speed_weight"]), ([tuple(x) for x in ev.get("finish") or []], 1.0)]
+        local = lambda o: [x for x in o if x[0] not in self.visitors]  # noqa: E731
         games = {}
-        for order, ow in ((ev.get("speed") or [], cfg["speed_weight"]), (ev.get("finish") or [], 1.0)):
-            for pilot, gl in pair_games([tuple(x) for x in order], weight * ow).items():
+        for order, ow in orders:  # the locals, as if no visitor was there
+            for pilot, gl in pair_games(local(order), weight * ow).items():
                 games.setdefault(pilot, []).extend(gl)
+        for order, ow in orders:  # each visitor, against everyone in the field
+            for pilot, gl in pair_games(order, weight * ow).items():
+                if pilot in self.visitors:
+                    games.setdefault(pilot, []).extend(gl)
         self.races_held += 1
-        for pilot in games:  # bring everyone to this week: newcomers start fresh, the rest grow uncertain for weeks away
+        for pilot in games:  # bring everyone to this week: newcomers start, the rest grow uncertain for weeks away
             if pilot not in self.players:
-                self.players[pilot] = G.Player(cfg["starting_rating"], cfg["starting_rd"], cfg["starting_volatility"])
+                act = [p.rating for o, p in self.players.items() if o not in self.visitors and w - self.last_week.get(o, -10 ** 9) <= 52]
+                start = sum(act) / len(act) if act and cfg.get("newcomer_at_class_average") else cfg["starting_rating"]
+                self.players[pilot] = G.Player(start, cfg["starting_rd"], cfg["starting_volatility"])
             else:
                 for _ in range(max(0, w - self.last_week[pilot] - 1)):
                     G.idle(self.players[pilot], cfg["max_rd"])
-        before = {p: self.players[p].copy() for p in games}  # everyone is rated against the others' ratings before the event
+        before = {p: self.players[p].copy() for p in self.players}  # everyone is rated against the others' ratings before the event
         for pilot, gl in games.items():
             self.players[pilot] = safe_update(before[pilot], [(before[o].mu, before[o].phi, s, wt) for o, s, wt in gl], cfg)
             self.last_week[pilot], self.last_date[pilot] = w, ev["date"]
             self.events[pilot] = self.events.get(pilot, 0) + 1
             self.race_at[pilot] = self.races_held
 
-    def leaderboard(self, as_of):
-        """The ranking list on as_of, best score first."""
+    def on(self, pilot, date, until_week_before=False):
+        """A copy of a pilot's rating as it stands on a date: uncertainty grown for the weeks since they last raced."""
+        q = self.players[pilot].copy()
+        for _ in range(max(0, week(date) - self.last_week[pilot] - (1 if until_week_before else 0))):
+            G.idle(q, self.cfg["max_rd"])
+        return q
+
+    def leaderboard(self, as_of, visitors=False):
+        """The ranking list on as_of, best score first: the locals, or with visitors=True the visitors' own list."""
         cfg, w, rows = self.cfg, week(as_of), []
         for pilot, p in self.players.items():
-            q = p.copy()
-            for _ in range(max(0, w - self.last_week[pilot])):
-                G.idle(q, cfg["max_rd"])
+            if (pilot in self.visitors) != visitors:
+                continue
+            q = self.on(pilot, as_of)
             fade = 0.0
             mr = cfg.get("missed_race_fade")
             if mr:
@@ -180,3 +194,20 @@ class Ranking:
                          "events": self.events[pilot], "last_raced": self.last_date[pilot], "missed_race_fade": fade})
         rows.sort(key=lambda r: -r["score"])
         return rows
+
+
+def by_class(events, as_of, rules=None, visitors=()):
+    """{class: Ranking}: each class rated on its own. Events carry a "class" (none: one class)."""
+    out = {}
+    for ev in sorted(events, key=lambda e: e["date"]):
+        if ev["date"] <= as_of:
+            c = ev.get("class", "")
+            if c not in out:
+                out[c] = Ranking(rules, visitors)
+            out[c].add_event(ev, as_of)
+    return out
+
+
+def overall(events, as_of, rules=None, visitors=()):
+    """One ranking for a whole discipline: every class's results rated together, as one class."""
+    return Ranking(rules, visitors).replay(events, as_of)

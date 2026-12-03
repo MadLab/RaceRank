@@ -2,71 +2,56 @@
 
     python3 examples/demo.py
 """
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from racerank import Ranking, pair_games  # noqa: E402
-from racerank import awards, championship, predict  # noqa: E402
+from racerank import Ranking, awards, championship, forecast, predict, report  # noqa: E402
+from racerank.backtest import backtest  # noqa: E402
+from racerank.io import read_events  # noqa: E402
 
-data = json.load(open(os.path.join(os.path.dirname(__file__), "sample_events.json"), encoding="utf-8"))
-events, today = data["events"], "2025-12-31"
+data = read_events(os.path.join(os.path.dirname(__file__), "sample_events.json"))
+events, visitors, today = data["events"], data["visitors"], "2025-12-31"
 
-
-def table(head, rows):
-    w = [max(len(str(x)) for x in col) for col in zip(head, *rows)]
-    line = lambda r: "| " + " | ".join(str(x).ljust(n) for x, n in zip(r, w)) + " |"  # noqa: E731
-    print(line(head))
-    print("|" + "|".join("-" * (n + 2) for n in w) + "|")
-    for r in rows:
-        print(line(r))
-    print()
-
-
-# 1. The ranking list
-rk = Ranking().replay(events, today)
+# 1. The ranking list, and the visitors' own
+rk = Ranking(visitors=visitors).replay(events, today)
 board = rk.leaderboard(today)
-print(f"Ranking on {today}\n")
-table(["#", "Pilot", "Score", "Rating", "Uncertainty", "Races"],
-      [[i, r["pilot"], r["score"], r["rating"], r["uncertainty"], r["events"]] for i, r in enumerate(board, 1)])
+print(f"**Ranking on {today}**\n\n{report.ranking(board)}\n")
+print(f"**Visitors**\n\n{report.ranking(rk.leaderboard(today, visitors=True))}\n")
 
-# 2. A season championship
-champions = {}
-for year in sorted({e["date"][:4] for e in events}):
-    fin = [{"order": [p for p, _ in sorted(e["finish"], key=lambda x: x[1])], "fastest": e.get("fastest")}
-           for e in events if e["date"].startswith(year)]
-    rows = championship.season(fin)
-    champions[year] = [rows[0]["pilot"]]
-    if year != "2025":
-        continue
-    print(f"Championship {year}: {len(fin)} finals, best {championship.counted(len(fin))} count\n")
-    table(["#", "Pilot", "Points", "Finals", "Wins", "Podiums"],
-          [[i, r["pilot"], r["points"], r["finals"], r["wins"], r["podiums"]] for i, r in enumerate(rows, 1)])
+# 2. The championship of each year
+years = sorted({e["date"][:4] for e in events})
+seasons = {y: championship.season(championship.finals_from_events(events, y), visitors) for y in years}
+fin = championship.finals_from_events(events, "2025")
+print(f"**Championship 2025:** {len(fin)} finals, best {championship.counted(len(fin))} count\n")
+print(report.table(["#", "Pilot", "Points", "Finals", "Wins", "Podiums"],
+                   [[i, r["pilot"], r["points"], r["finals"], r["wins"], r["podiums"]] for i, r in enumerate(seasons["2025"], 1)]) + "\n")
 
-# 3. Season awards: each pilot's level per year, scored against rivals' ratings before each race
-levels, races, games = {}, {}, {}
-replay = Ranking()
-for e in sorted(events, key=lambda e: e["date"]):
-    y = e["date"][:4]
-    before = {p: replay.players[p].rating for p in replay.players}
-    for order in (e["speed"], e["finish"]):
-        for p, gl in pair_games([tuple(x) for x in order], 1.0).items():
-            games.setdefault(y, {}).setdefault(p, []).extend(
-                (before.get(o, replay.cfg["starting_rating"]), s, w) for o, s, w in gl)
-    for p, _ in e["finish"]:
-        races.setdefault(p, {})[y] = races.setdefault(p, {}).get(y, 0) + 1
-    replay.add_event(e, today)
-for y, ps in games.items():
-    levels[y] = {p: awards.performance(g) for p, g in ps.items()}
-won = awards.season_awards(levels, races, champions)
-print("Season awards\n")
-table(["Year", "Driver of the Year", "Overall Champion", "Rookie of the Year", "Most Improved"],
-      [[y, *[", ".join(won[y].get(k, [])) or "-" for k in ("driver_of_the_year", "overall_champion", "rookie_of_the_year", "most_improved")]]
-       for y in sorted(won)])
+# 3. The forecast, halfway through 2025
+half, mid = fin[:len(fin) // 2], events[[e["date"][:4] for e in events].index("2025") + len(fin) // 2 - 1]["date"]
+so_far = championship.season(half, visitors)
+ratings = {r["pilot"]: r["rating"] for r in Ranking(visitors=visitors).replay(events, mid).leaderboard(mid)}
+fc = forecast.season_forecast(so_far, ratings, len(fin) - len(half), len(half))
+print(f"**Forecast on {mid}:** {len(half)} finals run, {len(fin) - len(half)} to go\n")
+print(report.table(["#", "Pilot", "Points", "Title", "Podium", "Likely place"],
+                   [[i, r["pilot"], r["points"], f"{fc[r['pilot']]['title'] * 100:.0f} %", f"{fc[r['pilot']]['podium'] * 100:.0f} %",
+                     fc[r["pilot"]]["likely_place"]] for i, r in enumerate(so_far, 1)]) + "\n")
 
-# 4. Head to head
+# 4. Season awards
+levels, races = awards.season_levels(events, visitors=visitors)
+won = awards.season_awards(levels, races, {y: [s[0]["pilot"]] for y, s in seasons.items() if s})
+keys = ("driver_of_the_year", "overall_champion", "rookie_of_the_year", "most_improved")
+print("**Season awards**\n")
+print(report.table(["Year", "Driver of the Year", "Overall Champion", "Rookie of the Year", "Most Improved"],
+                   [[y, *[", ".join(won[y].get(k, [])) or None for k in keys]] for y in sorted(won)]) + "\n")
+
+# 5. Head to head
 a, b = board[0], board[1]
 p = predict.win_chance(a["rating"], a["uncertainty"], b["rating"], b["uncertainty"])
-print(f"Next race: {a['pilot']} finishes ahead of {b['pilot']}: {predict.shown(p)} %")
+print(f"**Next race:** {a['pilot']} finishes ahead of {b['pilot']}: {predict.shown(p)} %\n")
+
+# 6. How well the ratings predict
+t = backtest(events, visitors=visitors)
+print(f"**Prediction test:** {t['pairs']} head-to-heads, favourite ahead {t['right_calls'] * 100:.0f} % of the time, "
+      f"log loss {t['log_loss']:.3f} (a coin flip is 0.693)")

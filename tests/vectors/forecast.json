@@ -1,0 +1,232 @@
+{
+ "input": {
+  "standings": [
+   {
+    "pilot": "Iris Calder",
+    "points": 100,
+    "finals": 6,
+    "wins": 3,
+    "podiums": 5,
+    "results": [
+     28,
+     16,
+     28,
+     28,
+     null,
+     -4,
+     -15
+    ]
+   },
+   {
+    "pilot": "Jonah Reyes",
+    "points": 98,
+    "finals": 7,
+    "wins": 3,
+    "podiums": 5,
+    "results": [
+     18,
+     28,
+     -4,
+     -4,
+     -15,
+     26,
+     26
+    ]
+   },
+   {
+    "pilot": "Greta Holm",
+    "points": 62,
+    "finals": 4,
+    "wins": 1,
+    "podiums": 4,
+    "results": [
+     null,
+     null,
+     null,
+     10,
+     27,
+     15,
+     10
+    ]
+   },
+   {
+    "pilot": "Chloe Marsh",
+    "points": 40,
+    "finals": 7,
+    "wins": 0,
+    "podiums": 3,
+    "results": [
+     11,
+     4,
+     16,
+     -3,
+     -2,
+     9,
+     -3
+    ]
+   },
+   {
+    "pilot": "Bruno Okafor",
+    "points": 24,
+    "finals": 6,
+    "wins": 0,
+    "podiums": 2,
+    "results": [
+     2,
+     10,
+     3,
+     -1,
+     9,
+     null,
+     -2
+    ]
+   },
+   {
+    "pilot": "Hugo Brenner",
+    "points": 17,
+    "finals": 3,
+    "wins": 0,
+    "podiums": 1,
+    "results": [
+     5,
+     2,
+     10,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "pilot": "Ava Lindqvist",
+    "points": 10,
+    "finals": 5,
+    "wins": 0,
+    "podiums": 0,
+    "results": [
+     4,
+     3,
+     null,
+     2,
+     1,
+     -1,
+     null
+    ]
+   },
+   {
+    "pilot": "Elena Brightwater",
+    "points": 9,
+    "finals": 5,
+    "wins": 0,
+    "podiums": 0,
+    "results": [
+     3,
+     1,
+     2,
+     null,
+     3,
+     null,
+     -1
+    ]
+   },
+   {
+    "pilot": "Felix Ward",
+    "points": 2,
+    "finals": 4,
+    "wins": 0,
+    "podiums": 0,
+    "results": [
+     0,
+     null,
+     0,
+     0,
+     null,
+     2,
+     null
+    ]
+   },
+   {
+    "pilot": "Dario Venn",
+    "points": 2,
+    "finals": 6,
+    "wins": 0,
+    "podiums": 0,
+    "results": [
+     1,
+     0,
+     1,
+     null,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "ratings": {
+   "Greta Holm": 2011.0,
+   "Iris Calder": 1905.6,
+   "Jonah Reyes": 1916.9,
+   "Hugo Brenner": 1725.0,
+   "Chloe Marsh": 1682.2,
+   "Ava Lindqvist": 1530.3,
+   "Elena Brightwater": 1391.2,
+   "Bruno Okafor": 1330.6,
+   "Dario Venn": 1047.0,
+   "Felix Ward": 981.9
+  },
+  "races_left": 8,
+  "races_held": 7
+ },
+ "output": {
+  "Iris Calder": {
+   "title": 0.402,
+   "podium": 1.0,
+   "likely_place": 2
+  },
+  "Jonah Reyes": {
+   "title": 0.5673333333333334,
+   "podium": 1.0,
+   "likely_place": 1
+  },
+  "Greta Holm": {
+   "title": 0.030666666666666665,
+   "podium": 0.902,
+   "likely_place": 3
+  },
+  "Chloe Marsh": {
+   "title": 0.0,
+   "podium": 0.096,
+   "likely_place": 4
+  },
+  "Bruno Okafor": {
+   "title": 0.0,
+   "podium": 0.0,
+   "likely_place": 6
+  },
+  "Hugo Brenner": {
+   "title": 0.0,
+   "podium": 0.0013333333333333333,
+   "likely_place": 5
+  },
+  "Ava Lindqvist": {
+   "title": 0.0,
+   "podium": 0.0006666666666666666,
+   "likely_place": 7
+  },
+  "Elena Brightwater": {
+   "title": 0.0,
+   "podium": 0.0,
+   "likely_place": 8
+  },
+  "Felix Ward": {
+   "title": 0.0,
+   "podium": 0.0,
+   "likely_place": 10
+  },
+  "Dario Venn": {
+   "title": 0.0,
+   "podium": 0.0,
+   "likely_place": 9
+  }
+ }
+}
