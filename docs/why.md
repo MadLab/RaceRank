@@ -58,4 +58,4 @@ Read this before changing a rule. Each number in `racerank/rulesets/default.json
 
 ---
 
-RaceRank is open source by [MadLab](https://madlab.com).
+RaceRank is open source, made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com).

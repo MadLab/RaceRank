@@ -2,6 +2,12 @@
 
 Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
 
+## ▶️ [**Try it in your browser: the RaceRank playground**](https://madlab.github.io/RaceRank/)
+
+**[Open the playground](https://madlab.github.io/RaceRank/)**, press one button, and see every ranking, championship table, season award and share image for a made-up club. Then copy the example spreadsheet, put in your own club's results and see yours. Nothing is uploaded and nothing to install.
+
+[![The RaceRank playground](docs/img/playground.png)](https://madlab.github.io/RaceRank/)
+
 ## Give your club its own rankings site: [RacingRank](https://racingrank.com)
 
 **Your club's rankings, championships, title races and season awards, on a site of its own, with no code.** Paste your results, link your spreadsheet or import from your timing system, and [RacingRank](https://racingrank.com) builds your club a full site like RaceRank CR below:
@@ -23,15 +29,11 @@ Free at yourclub.racingrank.com, or on your club's own domain. RC cars, karting,
 
 [RaceRank CR](https://racerankcr.com) is built on RaceRank: rankings, championships with title forecasts, season awards, a page for every racer, head-to-head rivalries and share images, for RC cars, sim racing and FPV drones in Costa Rica, with races back to 2005. It shows what a full site can do with RaceRank.
 
-### [Try it in your browser: the RaceRank playground](https://madlab.github.io/RaceRank/)
-
-Copy the example spreadsheet (a tab per season and class), clear it for your club, open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
-
-Made by [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
+Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
 
 ## What it works out
 
-It's one JavaScript file with no dependencies (`js/racerank.js`, on npm as `@madlab/racerank`). An older Python version (`racerank/`) gives the same results on shared test cases.
+It's one JavaScript file with no dependencies (`js/racerank.js`, installable as `@madlab/racerank`). An older Python version (`racerank/`) gives the same results on shared test cases.
 
 | Module | What it does |
 |---|---|
@@ -122,7 +124,7 @@ It's one JavaScript file with no dependencies (`js/racerank.js`, on npm as `@mad
 **In your own code.** RaceRank is one small JavaScript file with no dependencies. It runs in browsers, Node, Deno and Cloudflare Workers. It only does the maths: you give it races, it gives back rankings, championships and awards. Reading spreadsheets is up to you (the playground's `web/sheets.js` is one way).
 
 ```bash
-npm install @madlab/racerank
+npm install github:MadLab/RaceRank
 ```
 
 ```js
@@ -139,7 +141,7 @@ Or straight from a web page, with no install:
 
 ```html
 <script type="module">
-  import { compute } from "https://cdn.jsdelivr.net/npm/@madlab/racerank/js/racerank.js";
+  import { compute } from "https://cdn.jsdelivr.net/gh/MadLab/RaceRank/js/racerank.js";
 </script>
 ```
 

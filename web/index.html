@@ -28,6 +28,7 @@ a{color:var(--accent)}
 .sheet .stabs{display:flex;gap:2px;padding:4px;background:var(--soft);overflow:hidden;white-space:nowrap}
 .sheet .stabs span{padding:2px 8px;border-radius:4px;color:var(--muted)}.sheet .stabs .on{background:var(--card);color:var(--ink);font-weight:600}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
+.promo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 18px;margin:0 0 18px}.promo p{margin:0;max-width:70ch}.promo b{font-size:17px}.promo .btn{white-space:nowrap}
 .btn{display:inline-block;font-weight:600;border-radius:6px;padding:9px 16px;background:var(--accent);color:#fff;text-decoration:none}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:400;text-decoration:underline;cursor:pointer}
 .readbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px}.readbox .ok{margin:0}
@@ -79,9 +80,10 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 <body>
 <main>
 <header>
-  <h1><a id="home" href="./" title="Start over">Race<span>Rank</span> Playground</a> <small>by <a href="https://madlab.com">MadLab</a></small></h1>
+  <h1><a id="home" href="./" title="Start over">Race<span>Rank</span> Playground</a> <small>by <a href="https://github.com/robertgentel">Robert Gentel</a> at <a href="https://madlab.com">MadLab</a></small></h1>
   <a href="https://github.com/MadLab/RaceRank">Code and docs on GitHub</a>
 </header>
+<div class="promo"><p><b>Want this as your club's own website?</b> <a href="https://racingrank.com" style="color:inherit">RacingRank</a> builds it from your results and keeps it updated after every race: rankings, championships with title chances, awards, a page for every racer, rivalries and images to share. No code, free to start.</p><a class="btn" href="https://racingrank.com">Get your club's site</a></div>
 <div class="hero"><div><p class="lead">Rankings, championships, season awards and images to share, for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing. Keep your results in a spreadsheet, open it here, and download the answers. Everything runs in your browser: nothing is uploaded.</p>
   <p><button id="seeex">Work out the example</button> <span class="note">Shown here: a made-up club's results spreadsheet, as it goes in. Press the button to see the rankings, championships, awards and share images it gives.</span></p></div>
   <div class="sheet" id="sheetprev" aria-label="The example spreadsheet"></div></div>
@@ -106,6 +108,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 
 <section class="card" id="out" hidden>
   <div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 id="outtitle" style="margin:0"></h2><div class="row" style="margin:0"><button class="ghost" id="reload" hidden>Read the sheet again</button><button id="dlxlsx">Download all results (Excel)</button></div></div>
+  <p class="exnote"><b>Like it?</b> <a href="https://racingrank.com">RacingRank</a> turns these results into a website for your club, updated after every race, with a page for every racer. <a href="https://racingrank.com"><b>Get your club's site →</b></a></p>
   <div class="readbox"><div class="ok" id="summary"></div><div id="checks"></div><div class="note" id="site"></div></div>
   <p class="exnote" id="exnote" hidden><b>This is the made-up example.</b> Open your own workbook above to see your club here instead.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -123,7 +126,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 </section>
 
 <p class="note" style="margin-top:28px"><b>Want all this as a website for your club?</b> <a href="https://racingrank.com"><b>RacingRank</b></a> gives your club its own site: rankings after every race, championship standings with title chances, season awards, a page for every racer, rivalries and images to share. No code, free to start. <a href="https://racingrank.com">Get your club's site</a>.</p>
-<footer>RaceRank is free and open source (Apache 2.0), made by <a href="https://madlab.com">MadLab</a>. Ratings use Glicko-2. <a href="https://github.com/MadLab/RaceRank/blob/main/docs/format.md">Input format</a> · <a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">Why each rule</a><br>If you share these results online, please link to RaceRank and MadLab, so more people can find it, use it and help improve it.</footer>
+<footer>RaceRank is free and open source (Apache 2.0), made by <a href="https://github.com/robertgentel">Robert Gentel</a> at <a href="https://madlab.com">MadLab</a>. Ratings use Glicko-2. <a href="https://github.com/MadLab/RaceRank/blob/main/docs/format.md">Input format</a> · <a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">Why each rule</a><br>If you share these results online, please link to RaceRank and MadLab, so more people can find it, use it and help improve it.</footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>

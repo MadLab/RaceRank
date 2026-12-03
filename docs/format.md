@@ -59,4 +59,4 @@ date,class,result,place,pilot
 
 ---
 
-RaceRank is open source by [MadLab](https://madlab.com).
+RaceRank is open source, made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com).
