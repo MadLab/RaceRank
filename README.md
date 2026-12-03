@@ -186,6 +186,83 @@ Keep the rule set with the lower log loss. [docs/why.md](docs/why.md) explains w
 
 Full detail and the reasons: [docs/why.md](docs/why.md). Input format: [docs/format.md](docs/format.md).
 
+## The maths in full
+
+Every number below is a setting in [`racerank/rulesets/default.json`](racerank/rulesets/default.json); the values shown are the defaults. The rating update itself is standard Glicko-2, written out step by step in [the Glicko-2 library](https://github.com/MadLab/glicko2#the-maths-in-full). This section covers what RaceRank adds around it.
+
+### 1. A race becomes weighted games
+
+A race gives up to two orders: the speed order (best 3 laps in a row, ties broken by the best single lap) and the finishing order. In an order of $n$ pilots, every pilot plays every other pilot once, scoring 1 for finishing ahead, 0 behind and ½ for a tie. Each of those games has the weight
+
+$$w = \frac{a \cdot k}{\sqrt{n - 1}}, \qquad a = 0.5^{\,t / 4}$$
+
+where $t$ is the result's age in years on the ranking date, and $k$ is 1 for the finishing order and the speed order alike (both settings). So each pilot's games in one order add up to $a\sqrt{n-1}$ games, and a result loses half its weight every 4 years. Practice nights count with weight 1; in a practice night, a pilot in the slower half who drove fewer than a quarter of the median pilot's laps is left out.
+
+### 2. Rating periods
+
+One rating period is one week, starting on Monday. All of a week's games are rated together, against every opponent's rating from before that race. For every week a pilot doesn't race, their uncertainty grows as in Glicko-2:
+
+$$\phi \leftarrow \min\!\left(\sqrt{\phi^2 + \sigma^2},\ \phi_{\max}\right), \qquad \phi_{\max} = 350/173.7178$$
+
+The weights enter Glicko-2's sums for $v$ and $\Delta$ (each game's term multiplied by $w$), exactly as in the library's weighted games. Two guards keep a rating from blowing up: volatility is capped at $\sigma \le 0.15$, and a week whose games carry no information (a $v^{-1}$ of almost 0) counts as a week with no race.
+
+### 3. Newcomers
+
+A new pilot starts at the average rating of the class's pilots who raced in the last 52 weeks (1500 if there are none), with uncertainty 200 and volatility 0.06.
+
+### 4. Visitors
+
+A visitor's games are rated as usual for the visitor, but the locals' games are worked out with the visitors taken out of the order. So a visitor never moves a local's rating, and visitors get their own list.
+
+### 5. The ranking score
+
+$$\text{score} = r - 3\,\mathrm{RD} - \min(150,\ 3m)$$
+
+where $r$ and $\mathrm{RD}$ are the rating and uncertainty on the ranking date (uncertainty grown for each week since the pilot last raced), and $m$ is the number of the class's races held since the pilot's last one.
+
+### 6. Championship points
+
+In a final of $n$ pilots, place $p$ earns
+
+$$\text{points} = (n - p) + b_p + f$$
+
+where $b_p$ is 20, 10 or 5 for the podium (0 otherwise) and $f$ is 1 for the fastest lap. A finals table such as 25, 18, 15... can be added on top. Finals with fewer than 3 pilots don't count. Of a season's $N$ finals, each pilot keeps their best $\min(N,\ \lfloor N/2 \rfloor + 1,\ 10)$. Ties go to the most wins, then the most second places and so on; then the better dropped results; and for two pilots still level, the one ahead in more of the finals they both raced.
+
+### 7. The chance one pilot finishes ahead of another
+
+With ratings $r_A, r_B$ and uncertainties $\mathrm{RD}_A, \mathrm{RD}_B$:
+
+$$q = \frac{\ln 10}{400}, \qquad g = \frac{1}{\sqrt{1 + 3q^2(\mathrm{RD}_A^2 + \mathrm{RD}_B^2)/\pi^2}}, \qquad p_0 = \frac{1}{1 + 10^{-g(r_A - r_B)/400}}$$
+
+Raw chances ran overconfident when tested on past races, so they're pulled toward 50 %, more so when either pilot is uncertain:
+
+$$s = 1.1 + 0.6 \cdot \frac{\max(0,\ \max(\mathrm{RD}_A, \mathrm{RD}_B) - 60)}{100}, \qquad p = \frac{1}{1 + e^{-\operatorname{logit}(p_0)/s}}$$
+
+The chance shown is $p$ as a whole percent, rounded toward 50 and kept between 10 % and 90 %.
+
+### 8. The title forecast
+
+The rest of the season is played out 1,500 times (with a fixed random seed, so every run gives the same numbers). In each remaining final, each pilot turns up with the share of the season's finals they've raced so far (at least 5 %). Each pilot who turns up gets a race performance of
+
+$$r - 173.7178 \cdot \ln(-\ln U), \qquad U \sim \text{Uniform}(0,1)$$
+
+that is, their rating plus Gumbel noise, which makes the chance of finishing ahead match a logistic curve. Places follow the performances, points follow section 6, and the best finals are kept as in the real table. The title chance is the share of runs a pilot wins; the podium chance is the share they finish in the top 3; the likely place is their median place.
+
+### 9. Season awards
+
+Each pilot's level for a year is a performance rating: the rating $L$ that makes their expected score equal their real score over all their games that year,
+
+$$\sum_j w_j\, E(L, r_j) + E(L, \bar r) \cdot 1 = \sum_j w_j\, s_j + \tfrac12, \qquad E(L, r) = \frac{1}{1 + 10^{(r - L)/400}}$$
+
+where $r_j$ is each rival's rating right before that race (from one replay of the whole history, with no aging), and the extra draw against the average rival $\bar r$ keeps a perfect season finite. $L$ is found by bisection.
+
+- **Driver of the Year:** the highest level among pilots with at least 6 races that year (needs at least 3 such pilots).
+- **Overall Champion:** the highest level among that year's class champions.
+- **Rookie of the Year:** the highest level among pilots in their first 3 years and with fewer than 24 races before that year, who haven't won it before. Anyone within 50 points of the best also shares it, up to 3 winners.
+- **Most Improved:** the biggest rise from the pilot's best earlier level (from a year with at least 6 races), not counting that year's Driver of the Year or rookies. Anyone within 50 points of the biggest rise shares it, up to 2 winners.
+
+Ties go to the pilot with more races that year.
+
 ## Tests
 
 ```bash
