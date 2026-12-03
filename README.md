@@ -1,6 +1,6 @@
 # RaceRank
 
-Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [our Glicko-2 library](https://github.com/MadLab/glicko2), in 13 languages.
+Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built with the [Glicko-2 library](https://github.com/MadLab/glicko2).
 
 ## ▶️ [**Try it in your browser: the RaceRank playground**](https://madlab.github.io/RaceRank/)
 
