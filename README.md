@@ -194,7 +194,7 @@ Every number below is a setting in [`racerank/rulesets/default.json`](racerank/r
 
 A race gives up to two orders: the speed order (best 3 laps in a row, ties broken by the best single lap) and the finishing order. In an order of $n$ pilots, every pilot plays every other pilot once, scoring 1 for finishing ahead, 0 behind and ½ for a tie. Each of those games has the weight
 
-$$w = \frac{a \cdot k}{\sqrt{n - 1}}, \qquad a = 0.5^{\,t / 4}$$
+$$w = \frac{a \cdot k}{\sqrt{n - 1}}, \qquad a = 0.5^{\ t / 4}$$
 
 where $t$ is the result's age in years on the ranking date, and $k$ is 1 for the finishing order and the speed order alike (both settings). So each pilot's games in one order add up to $a\sqrt{n-1}$ games, and a result loses half its weight every 4 years. Practice nights count with weight 1; in a practice night, a pilot in the slower half who drove fewer than a quarter of the median pilot's laps is left out.
 
@@ -202,7 +202,7 @@ where $t$ is the result's age in years on the ranking date, and $k$ is 1 for the
 
 One rating period is one week, starting on Monday. All of a week's games are rated together, against every opponent's rating from before that race. For every week a pilot doesn't race, their uncertainty grows as in Glicko-2:
 
-$$\phi \leftarrow \min\!\left(\sqrt{\phi^2 + \sigma^2},\ \phi_{\max}\right), \qquad \phi_{\max} = 350/173.7178$$
+$$\phi \leftarrow \min\left(\sqrt{\phi^2 + \sigma^2},\ \phi_{\max}\right), \qquad \phi_{\max} = 350/173.7178$$
 
 The weights enter Glicko-2's sums for $v$ and $\Delta$ (each game's term multiplied by $w$), exactly as in the library's weighted games. Two guards keep a rating from blowing up: volatility is capped at $\sigma \le 0.15$, and a week whose games carry no information (a $v^{-1}$ of almost 0) counts as a week with no race.
 
@@ -216,7 +216,7 @@ A visitor's games are rated as usual for the visitor, but the locals' games are 
 
 ### 5. The ranking score
 
-$$\text{score} = r - 3\,\mathrm{RD} - \min(150,\ 3m)$$
+$$\text{score} = r - 3\ \mathrm{RD} - \min(150,\ 3m)$$
 
 where $r$ and $\mathrm{RD}$ are the rating and uncertainty on the ranking date (uncertainty grown for each week since the pilot last raced), and $m$ is the number of the class's races held since the pilot's last one.
 
@@ -236,7 +236,7 @@ $$q = \frac{\ln 10}{400}, \qquad g = \frac{1}{\sqrt{1 + 3q^2(\mathrm{RD}_A^2 + \
 
 Raw chances ran overconfident when tested on past races, so they're pulled toward 50 %, more so when either pilot is uncertain:
 
-$$s = 1.1 + 0.6 \cdot \frac{\max(0,\ \max(\mathrm{RD}_A, \mathrm{RD}_B) - 60)}{100}, \qquad p = \frac{1}{1 + e^{-\operatorname{logit}(p_0)/s}}$$
+$$s = 1.1 + 0.6 \cdot \frac{\max(0,\ \max(\mathrm{RD}_A, \mathrm{RD}_B) - 60)}{100}, \qquad p = \frac{1}{1 + e^{-\mathrm{logit}(p_0)/s}}$$
 
 The chance shown is $p$ as a whole percent, rounded toward 50 and kept between 10 % and 90 %.
 
@@ -252,7 +252,7 @@ that is, their rating plus Gumbel noise, which makes the chance of finishing ahe
 
 Each pilot's level for a year is a performance rating: the rating $L$ that makes their expected score equal their real score over all their games that year,
 
-$$\sum_j w_j\, E(L, r_j) + E(L, \bar r) \cdot 1 = \sum_j w_j\, s_j + \tfrac12, \qquad E(L, r) = \frac{1}{1 + 10^{(r - L)/400}}$$
+$$\sum_j w_j\  E(L, r_j) + E(L, \bar r) \cdot 1 = \sum_j w_j\  s_j + \tfrac12, \qquad E(L, r) = \frac{1}{1 + 10^{(r - L)/400}}$$
 
 where $r_j$ is each rival's rating right before that race (from one replay of the whole history, with no aging), and the extra draw against the average rival $\bar r$ keeps a perfect season finite. $L$ is found by bisection.
 
