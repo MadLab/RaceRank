@@ -1,0 +1,1013 @@
+{
+ "about": "Made-up races: invented pilots and results, for trying the method.",
+ "events": [
+  {
+   "date": "2025-01-11",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot B",
+     1
+    ],
+    [
+     "Pilot G",
+     2
+    ],
+    [
+     "Pilot D",
+     3
+    ],
+    [
+     "Pilot A",
+     4
+    ],
+    [
+     "Pilot E",
+     5
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot B",
+     2
+    ],
+    [
+     "Pilot A",
+     3
+    ],
+    [
+     "Pilot D",
+     4
+    ],
+    [
+     "Pilot E",
+     5
+    ]
+   ]
+  },
+  {
+   "date": "2025-01-25",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot G",
+     2
+    ],
+    [
+     "Pilot B",
+     3
+    ],
+    [
+     "Pilot D",
+     4
+    ],
+    [
+     "Pilot C",
+     5
+    ],
+    [
+     "Pilot J",
+     6
+    ],
+    [
+     "Pilot A",
+     7
+    ],
+    [
+     "Pilot F",
+     8
+    ],
+    [
+     "Pilot E",
+     9
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot B",
+     2
+    ],
+    [
+     "Pilot G",
+     3
+    ],
+    [
+     "Pilot J",
+     4
+    ],
+    [
+     "Pilot A",
+     5
+    ],
+    [
+     "Pilot D",
+     6
+    ],
+    [
+     "Pilot E",
+     7
+    ],
+    [
+     "Pilot C",
+     8
+    ],
+    [
+     "Pilot F",
+     9
+    ]
+   ]
+  },
+  {
+   "date": "2025-02-01",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot C",
+     3
+    ],
+    [
+     "Pilot H",
+     4
+    ],
+    [
+     "Pilot J",
+     5
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot H",
+     4
+    ],
+    [
+     "Pilot C",
+     5
+    ]
+   ]
+  },
+  {
+   "date": "2025-02-22",
+   "practice": true,
+   "speed": [
+    [
+     "Pilot B",
+     1
+    ],
+    [
+     "Pilot G",
+     2
+    ],
+    [
+     "Pilot F",
+     3
+    ],
+    [
+     "Pilot H",
+     4
+    ],
+    [
+     "Pilot E",
+     5
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot B",
+     2
+    ],
+    [
+     "Pilot E",
+     3
+    ],
+    [
+     "Pilot H",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ]
+   ]
+  },
+  {
+   "date": "2025-03-08",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot B",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot A",
+     4
+    ],
+    [
+     "Pilot C",
+     5
+    ],
+    [
+     "Pilot H",
+     6
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot H",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot C",
+     3
+    ],
+    [
+     "Pilot B",
+     4
+    ],
+    [
+     "Pilot J",
+     5
+    ],
+    [
+     "Pilot A",
+     6
+    ]
+   ]
+  },
+  {
+   "date": "2025-03-22",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot B",
+     2
+    ],
+    [
+     "Pilot H",
+     3
+    ],
+    [
+     "Pilot F",
+     4
+    ],
+    [
+     "Pilot C",
+     5
+    ],
+    [
+     "Pilot A",
+     6
+    ],
+    [
+     "Pilot D",
+     7
+    ],
+    [
+     "Pilot E",
+     8
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot F",
+     2
+    ],
+    [
+     "Pilot H",
+     3
+    ],
+    [
+     "Pilot B",
+     4
+    ],
+    [
+     "Pilot E",
+     5
+    ],
+    [
+     "Pilot D",
+     6
+    ],
+    [
+     "Pilot C",
+     7
+    ],
+    [
+     "Pilot A",
+     8
+    ]
+   ]
+  },
+  {
+   "date": "2025-04-12",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot B",
+     3
+    ],
+    [
+     "Pilot J",
+     4
+    ],
+    [
+     "Pilot D",
+     5
+    ],
+    [
+     "Pilot A",
+     6
+    ],
+    [
+     "Pilot F",
+     7
+    ],
+    [
+     "Pilot E",
+     8
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot B",
+     2
+    ],
+    [
+     "Pilot G",
+     3
+    ],
+    [
+     "Pilot J",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ],
+    [
+     "Pilot E",
+     6
+    ],
+    [
+     "Pilot A",
+     7
+    ],
+    [
+     "Pilot D",
+     8
+    ]
+   ]
+  },
+  {
+   "date": "2025-04-19",
+   "practice": true,
+   "speed": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot H",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot D",
+     4
+    ],
+    [
+     "Pilot C",
+     5
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot J",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot H",
+     3
+    ],
+    [
+     "Pilot C",
+     4
+    ],
+    [
+     "Pilot D",
+     5
+    ]
+   ]
+  },
+  {
+   "date": "2025-04-26",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot G",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot A",
+     4
+    ],
+    [
+     "Pilot B",
+     5
+    ],
+    [
+     "Pilot C",
+     6
+    ],
+    [
+     "Pilot H",
+     7
+    ],
+    [
+     "Pilot F",
+     8
+    ],
+    [
+     "Pilot E",
+     9
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot F",
+     3
+    ],
+    [
+     "Pilot H",
+     4
+    ],
+    [
+     "Pilot B",
+     5
+    ],
+    [
+     "Pilot E",
+     6
+    ],
+    [
+     "Pilot A",
+     7
+    ],
+    [
+     "Pilot C",
+     8
+    ],
+    [
+     "Pilot J",
+     9
+    ]
+   ]
+  },
+  {
+   "date": "2025-05-10",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot J",
+     2
+    ],
+    [
+     "Pilot B",
+     3
+    ],
+    [
+     "Pilot D",
+     4
+    ],
+    [
+     "Pilot I",
+     5
+    ],
+    [
+     "Pilot H",
+     6
+    ],
+    [
+     "Pilot C",
+     7
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot H",
+     1
+    ],
+    [
+     "Pilot G",
+     2
+    ],
+    [
+     "Pilot B",
+     3
+    ],
+    [
+     "Pilot C",
+     4
+    ],
+    [
+     "Pilot I",
+     5
+    ],
+    [
+     "Pilot D",
+     6
+    ],
+    [
+     "Pilot J",
+     7
+    ]
+   ]
+  },
+  {
+   "date": "2025-05-24",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot A",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot H",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot J",
+     1
+    ],
+    [
+     "Pilot H",
+     2
+    ],
+    [
+     "Pilot F",
+     3
+    ],
+    [
+     "Pilot G",
+     4
+    ],
+    [
+     "Pilot A",
+     5
+    ]
+   ]
+  },
+  {
+   "date": "2025-06-07",
+   "practice": true,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot A",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot I",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ],
+    [
+     "Pilot C",
+     6
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot J",
+     3
+    ],
+    [
+     "Pilot A",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ],
+    [
+     "Pilot C",
+     6
+    ]
+   ]
+  },
+  {
+   "date": "2025-06-21",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot H",
+     2
+    ],
+    [
+     "Pilot G",
+     3
+    ],
+    [
+     "Pilot F",
+     4
+    ],
+    [
+     "Pilot E",
+     5
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot G",
+     2
+    ],
+    [
+     "Pilot H",
+     3
+    ],
+    [
+     "Pilot E",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ]
+   ]
+  },
+  {
+   "date": "2025-06-28",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot F",
+     2
+    ],
+    [
+     "Pilot I",
+     3
+    ],
+    [
+     "Pilot J",
+     4
+    ],
+    [
+     "Pilot D",
+     5
+    ],
+    [
+     "Pilot H",
+     6
+    ],
+    [
+     "Pilot A",
+     7
+    ],
+    [
+     "Pilot C",
+     8
+    ],
+    [
+     "Pilot E",
+     9
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot D",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot E",
+     3
+    ],
+    [
+     "Pilot G",
+     4
+    ],
+    [
+     "Pilot J",
+     5
+    ],
+    [
+     "Pilot A",
+     6
+    ],
+    [
+     "Pilot H",
+     7
+    ],
+    [
+     "Pilot F",
+     8
+    ],
+    [
+     "Pilot C",
+     9
+    ]
+   ]
+  },
+  {
+   "date": "2025-07-12",
+   "practice": false,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot J",
+     2
+    ],
+    [
+     "Pilot A",
+     3
+    ],
+    [
+     "Pilot B",
+     4
+    ],
+    [
+     "Pilot H",
+     5
+    ],
+    [
+     "Pilot C",
+     6
+    ],
+    [
+     "Pilot E",
+     7
+    ],
+    [
+     "Pilot F",
+     8
+    ],
+    [
+     "Pilot D",
+     9
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot H",
+     2
+    ],
+    [
+     "Pilot C",
+     3
+    ],
+    [
+     "Pilot J",
+     4
+    ],
+    [
+     "Pilot D",
+     5
+    ],
+    [
+     "Pilot B",
+     6
+    ],
+    [
+     "Pilot A",
+     7
+    ],
+    [
+     "Pilot F",
+     8
+    ],
+    [
+     "Pilot E",
+     9
+    ]
+   ]
+  },
+  {
+   "date": "2025-08-02",
+   "practice": true,
+   "speed": [
+    [
+     "Pilot G",
+     1
+    ],
+    [
+     "Pilot I",
+     2
+    ],
+    [
+     "Pilot H",
+     3
+    ],
+    [
+     "Pilot B",
+     4
+    ],
+    [
+     "Pilot J",
+     5
+    ],
+    [
+     "Pilot F",
+     6
+    ],
+    [
+     "Pilot A",
+     7
+    ],
+    [
+     "Pilot C",
+     8
+    ],
+    [
+     "Pilot E",
+     9
+    ]
+   ],
+   "finish": [
+    [
+     "Pilot I",
+     1
+    ],
+    [
+     "Pilot H",
+     2
+    ],
+    [
+     "Pilot G",
+     3
+    ],
+    [
+     "Pilot B",
+     4
+    ],
+    [
+     "Pilot F",
+     5
+    ],
+    [
+     "Pilot J",
+     6
+    ],
+    [
+     "Pilot C",
+     7
+    ],
+    [
+     "Pilot E",
+     8
+    ],
+    [
+     "Pilot A",
+     9
+    ]
+   ]
+  }
+ ]
+}
