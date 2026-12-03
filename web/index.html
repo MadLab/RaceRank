@@ -18,9 +18,14 @@ h1 small{font-size:14px;font-weight:500;color:var(--muted)}
 h2{font-size:17px;margin:0 0 6px}
 a{color:var(--accent)}
 .lead{color:var(--muted);margin:0 0 16px;max-width:75ch}
-.hero{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center;margin-bottom:20px}
-.heroimg img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);transform:rotate(2deg)}
-@media (max-width:700px){.hero{grid-template-columns:1fr}.heroimg img{max-width:180px;transform:none}}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;margin-bottom:20px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{border:1px solid var(--line);padding:3px 6px;text-align:left;white-space:nowrap}
+.sheet th{background:var(--soft);font-weight:600}
+.sheet .stabs{display:flex;gap:2px;padding:4px;background:var(--soft);overflow:hidden;white-space:nowrap}
+.sheet .stabs span{padding:2px 8px;border-radius:4px;color:var(--muted)}.sheet .stabs .on{background:var(--card);color:var(--ink);font-weight:600}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
 .exnote{background:var(--soft);border-radius:6px;padding:10px 14px;margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
@@ -66,13 +71,13 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
   <a href="https://github.com/MadLab/RaceRank">Code and docs on GitHub</a>
 </header>
 <div class="hero"><div><p class="lead">Rankings, championships, season awards and images to share, for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing. Keep your results in a spreadsheet, open it here, and download the answers. Everything runs in your browser: nothing is uploaded.</p>
-  <p><button id="seeex">See what you get</button> <span class="note">A made-up club's three seasons, worked out below.</span></p></div>
-  <a href="#out" id="heroimg" class="heroimg" aria-label="See the example's results"><img id="preview" alt="A share image from the example: a class ranking" hidden></a></div>
+  <p><button id="seeex">Work out the example</button> <span class="note">Shown here: a made-up club's results spreadsheet, as it goes in. Press the button to see the rankings, championships, awards and share images it gives.</span></p></div>
+  <div class="sheet" id="sheetprev" aria-label="The example spreadsheet"></div></div>
 
 <section class="card">
   <div class="steps">
     <div class="step"><b>1. Keep your results in the template</b>
-      <span class="note">A tab per season and class, one row per racer per race. <a href="./examples/racerank-template.xlsx" download>Download the empty template</a> or <a href="./examples/racerank-example.xlsx" download>a filled-in example</a> for Excel, Numbers or LibreOffice, or <a href="https://docs.google.com/spreadsheets/d/1jJUYJNVxa3RGGEKiD0IC25j6Ird1oIEOxgDyidd6PZM/copy" target="_blank" rel="noopener">copy the example into Google Sheets</a>.</span></div>
+      <span class="note">A tab per season and class, one row per racer per race. <a href="./examples/racerank-template.xlsx" download>Download the empty template</a> or <a href="./examples/racerank-example.xlsx" download>a filled-in example</a> for Excel, Numbers or LibreOffice, or <a href="https://docs.google.com/spreadsheets/d/1Dt1sCRwRtJXn-10CaKUbunk0-j_dSpEdPxyAEfFIYEU/copy" target="_blank" rel="noopener">copy the example into Google Sheets</a>.</span></div>
     <div class="step"><b>2. Open it here</b>
       <span class="note">Open the file, or paste a Google Sheet's link (shared as "anyone with the link can view").</span>
       <div class="row" style="margin-top:8px"><button id="open">Open your workbook</button><button class="ghost" id="example">See the example</button></div>
@@ -144,9 +149,16 @@ async function openFile(f) {
     use(R.readTabs(tabsFromWorkbook(await f.arrayBuffer())), f.name);
   } catch (e) { fail("Couldn't read that file: " + e.message); }
 }
-async function loadExample() {
-  const buf = await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer();
-  use(R.readTabs(tabsFromWorkbook(buf)), "the example workbook", true);
+let EXAMPLE = null;  // the example workbook's tabs, read once
+const exampleTabs = async () => EXAMPLE ||= tabsFromWorkbook(await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer());
+async function loadExample() { use(R.readTabs(await exampleTabs()), "the example workbook", true); }
+// the example as it goes in: a season tab's first rows, nothing worked out yet
+async function previewExample() {
+  const tabs = await exampleTabs(), names = Object.keys(tabs), first = names.find(n => /^(19|20)\d\d\s/.test(n));
+  const rows = tabs[first].filter(r => r.some(c => c !== "")).slice(0, 9);
+  const cell = c => typeof c === "number" && c > 30000 ? R.isoDate(c) : c;
+  $("sheetprev").innerHTML = `<div class="stabs">${names.map(n => `<span class="${n === first ? "on" : ""}">${esc(n)}</span>`).join("")}</div>
+    <table>${rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(cell(c))}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
 }
 async function showExample() {
   if ($("exnote").hidden) await loadExample();
@@ -216,7 +228,7 @@ function show(name) {
   $("panel").querySelectorAll("select,input").forEach(el => el.onchange = el.oninput = () => { keep[el.id] = el.value; show(name); });
   $("copytab").hidden = $("csvtab").hidden = !$("panel").querySelector("table");
   $("share").hidden = !v.card;
-  if (v.card) { drawCard(v.card); if ($("preview").hidden) { $("preview").src = $("card").toDataURL("image/png"); $("preview").hidden = false; } }
+  if (v.card) drawCard(v.card);
 }
 const pickClass = list => list.includes(keep.cls) ? keep.cls : list[0];
 const champClasses = () => Object.keys(S.out.championships);
@@ -377,7 +389,6 @@ $("open").onclick = () => $("file").click();
 $("file").onchange = e => e.target.files[0] && openFile(e.target.files[0]);
 $("example").onclick = showExample;
 $("seeex").onclick = showExample;
-$("heroimg").onclick = e => { e.preventDefault(); showExample(); };
 $("loadsheet").onclick = loadSheet;
 $("dlxlsx").onclick = () => XLSX.writeFile(workbook(), `${fileBase()}-results-${S.asOf}.xlsx`);
 $("savecard").onclick = () => $("card").toBlob(b => save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.png`, b));
@@ -391,7 +402,7 @@ $("csvtab").onclick = () => {
   const rows = tableRows(); if (!rows) return;
   save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.csv`, new Blob([rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n")], {type: "text/csv"}));
 };
-loadExample();
+previewExample();
 </script>
 </body>
 </html>
