@@ -1,9 +1,9 @@
-"""Writes the spreadsheet templates people download from the playground page.
+"""Writes the one spreadsheet people start from: a made-up club's three seasons, with a Read me that says how to
+clear it and make it their own (from examples/club_results.csv).
 
     python3 tools/make_template.py
 
-examples/racerank-template.xlsx: empty, ready to fill in.
-examples/racerank-example.xlsx: the same, filled with a made-up club's three seasons (from examples/club_results.csv).
+examples/racerank-example.xlsx; its Google Sheets copy is linked from the playground page.
 """
 import csv
 import datetime
@@ -23,6 +23,12 @@ README = [
     ("RaceRank results workbook", None),
     ("Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, "
      "sim racing, running, cycling, swimming, rowing, or anything where several people race at once.", None),
+    ("", None),
+    ("Make it yours", "bold"),
+    ("This copy is filled with a made-up club, so you can see how it works. To use it for your club:", None),
+    ("1. Delete the example season tabs except one, and rename it to your season and class, such as \"2026 Open\".", None),
+    ("2. On that tab, delete the example rows. Keep the first row (date, racer, finish...).", None),
+    ("3. On the Racers tab, delete the example rows too, and on the Settings tab put your club's name.", None),
     ("", None),
     ("How to use it", "bold"),
     ("1. Put each season and class on its own tab, named like \"2026 Open\". Add a tab whenever a new season or class starts.", None),
@@ -126,5 +132,4 @@ if __name__ == "__main__":
     rows[slip][2] = "G. Holm"
     book(rows, {"name": "Riverside Racing Club", "sport": "RC cars", "language": "English", "colour": "#2a7de1",
                 "web address": "riverside"}).save(os.path.join(ROOT, "examples", "racerank-example.xlsx"))
-    book([], {}).save(os.path.join(ROOT, "examples", "racerank-template.xlsx"))
-    print("examples/racerank-example.xlsx and examples/racerank-template.xlsx written")
+    print("examples/racerank-example.xlsx written")

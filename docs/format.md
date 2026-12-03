@@ -2,7 +2,7 @@
 
 ## Workbook (Excel or Google Sheets)
 
-The easiest way. Start from `examples/racerank-template.xlsx` (empty) or `examples/racerank-example.xlsx` (filled in with a made-up club).
+The easiest way. Start from `examples/racerank-example.xlsx`, filled in with a made-up club; its Read me tab says how to clear it for your own club.
 
 - **One tab per season and class**, named like `2026 Open`. The class is the tab's name without the year. Columns: `date`, `racer`, `finish`, and optionally `qualifying` and `fastest lap` (an `x`). One row per racer per race; blank rows are fine. The racer column can also be called `pilot`, `driver`, `rider`, `runner`, `athlete` or `name`.
 - **Racers** tab (optional): `racer`, `visitor` (an `x` for racers from outside the club), `also written as` (other spellings of the name, comma-separated).

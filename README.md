@@ -4,7 +4,7 @@ Ratings, rankings, championships and season awards for any kind of race: RC cars
 
 ### [Try it in your browser: the RaceRank playground](https://madlab.github.io/RaceRank/)
 
-Keep your results in the spreadsheet template (a tab per season and class), open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
+Copy the example spreadsheet (a tab per season and class), clear it for your club, open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
 
 **Want a website for your club, with no code?** [RacingRank](https://racingrank.com) (coming soon) gives any racing club its own rankings, championships and awards site, made from its results spreadsheet, built on RaceRank.
 
@@ -98,7 +98,7 @@ It comes in two versions that give the same results: Python (`racerank/`) and Ja
 
 ## How to use it
 
-**With a spreadsheet, no code.** Download the template from [the playground page](https://madlab.github.io/RaceRank/), fill it in, and open it there.
+**With a spreadsheet, no code.** Copy the example spreadsheet from [the playground page](https://madlab.github.io/RaceRank/), clear the made-up results as its Read me says, fill in your own, and open it there.
 
 **By hand, from the command line.** Put your results in a CSV file (one row per pilot per result; see [docs/format.md](docs/format.md)) and run:
 

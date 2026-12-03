@@ -27,6 +27,14 @@ a{color:var(--accent)}
 .sheet .stabs{display:flex;gap:2px;padding:4px;background:var(--soft);overflow:hidden;white-space:nowrap}
 .sheet .stabs span{padding:2px 8px;border-radius:4px;color:var(--muted)}.sheet .stabs .on{background:var(--card);color:var(--ink);font-weight:600}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
+.btn{display:inline-block;font-weight:600;border-radius:6px;padding:9px 16px;background:var(--accent);color:#fff;text-decoration:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:400;text-decoration:underline;cursor:pointer}
+.readbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px}.readbox .ok{margin:0}
+.checks{margin:10px 0 0;padding:0;list-style:none;font-size:14px}.checks li{padding:4px 0 4px 22px;position:relative}
+.checks li:before{position:absolute;left:0;top:4px;font-weight:800}
+.checks .error:before{content:"!";color:var(--accent)}.checks .warn:before{content:"?";color:#b7791f}
+.checkhead{margin:10px 0 0;font-weight:600;font-size:14px}.checkhead.good{color:var(--good)}
+button[disabled]{opacity:.6;cursor:wait}
 .exnote{background:var(--soft);border-radius:6px;padding:10px 14px;margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
@@ -38,7 +46,9 @@ textarea{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:1
 button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 16px;background:var(--accent);color:#fff;cursor:pointer}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.err{color:var(--accent);font-weight:600;margin-top:10px;white-space:pre-wrap}
+.err{color:var(--accent);font-weight:600;margin-top:8px;white-space:pre-wrap}.err:empty{display:none}
+.status{margin-top:8px;font-size:14px;font-weight:600;color:var(--good)}.status:empty{display:none}.status a{color:inherit}
+@keyframes flash{from{box-shadow:0 0 0 4px var(--good)}to{box-shadow:0 0 0 0 transparent}}.flash{animation:flash 1.6s ease-out}
 .ok{margin-top:12px;font-size:14px}
 .note{color:var(--muted);font-size:13px}
 details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:14px}
@@ -77,23 +87,25 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 
 <section class="card">
   <div class="steps">
-    <div class="step"><b>1. Keep your results in the template</b>
-      <span class="note">A tab per season and class, one row per racer per race. <a href="./examples/racerank-template.xlsx" download>Download the empty template</a> or <a href="./examples/racerank-example.xlsx" download>a filled-in example</a> for Excel, Numbers or LibreOffice, or <a href="https://docs.google.com/spreadsheets/d/1Dt1sCRwRtJXn-10CaKUbunk0-j_dSpEdPxyAEfFIYEU/copy" target="_blank" rel="noopener">copy the example into Google Sheets</a>.</span></div>
-    <div class="step"><b>2. Open it here</b>
-      <span class="note">Open the file, or paste a Google Sheet's link (shared as "anyone with the link can view").</span>
-      <div class="row" style="margin-top:8px"><button id="open">Open your workbook</button><button class="ghost" id="example">See the example</button></div>
+    <div class="step"><b>1. Copy the example into Google Sheets</b>
+      <span class="note">A made-up club's results, a tab per season and class. Its Read me tab says how to clear it for your club.</span>
+      <div class="row" style="margin-top:8px"><a class="btn" href="https://docs.google.com/spreadsheets/d/1YuX_l47tTLWKrUDB6k1DELeg0xu99mffR0kPFEYMCKs/copy" target="_blank" rel="noopener">Copy it into Google Sheets</a></div>
+      <span class="note">For Excel, Numbers or LibreOffice: <a href="./examples/racerank-example.xlsx" download>download it</a>.</span></div>
+    <div class="step"><b>2. Paste its link here</b>
+      <span class="note">In Google Sheets, click Share and set General access to "Anyone with the link". Then paste the sheet's link.</span>
+      <div class="row" style="margin-top:8px"><input id="sheet" placeholder="https://docs.google.com/spreadsheets/d/..." style="flex:1;min-width:180px"><button id="loadsheet">Work it out</button></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <span class="note">Or <button class="linkbtn" id="open">open a file</button> · <button class="linkbtn" id="example">see the example</button></span>
       <input id="file" type="file" accept=".xlsx,.xls,.ods" hidden></div>
-    <div class="step"><b>3. Download the answers</b>
-      <span class="note">Every table as one Excel file, and an image of each to share.</span></div>
+    <div class="step"><b>3. Take the answers</b>
+      <span class="note">Every table as one Excel file, tables to copy into your sheet, and an image of each to share. After each race, come back and press Work it out again: this device remembers your link.</span></div>
   </div>
-  <div class="row"><input id="sheet" placeholder="Or paste a Google Sheet link" style="flex:1;min-width:240px"><button class="ghost" id="loadsheet">Load the sheet</button></div>
-  <div class="ok" id="summary"></div>
-  <div class="err" id="err"></div>
-  <div class="note" id="site"></div>
 </section>
 
 <section class="card" id="out" hidden>
-  <div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 id="outtitle" style="margin:0"></h2><button id="dlxlsx">Download all results (Excel)</button></div>
+  <div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 id="outtitle" style="margin:0"></h2><div class="row" style="margin:0"><button class="ghost" id="reload" hidden>Read the sheet again</button><button id="dlxlsx">Download all results (Excel)</button></div></div>
+  <div class="readbox"><div class="ok" id="summary"></div><div id="checks"></div><div class="note" id="site"></div></div>
   <p class="exnote" id="exnote" hidden><b>This is the made-up example.</b> Open your own workbook above to see your club here instead.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panel"></div>
@@ -125,7 +137,7 @@ const pct = x => `${Math.round(x * 100)} %`;
 const select = (id, label, opts, val) => `<div><label for="${id}">${label}</label><select id="${id}">${
   opts.map(o => `<option value="${esc(o)}"${o === val ? " selected" : ""}>${esc(label === "Class" ? classLabel(o) : o)}</option>`).join("")}</select></div>`;
 const classLabel = c => c === "overall" ? "All classes together" : c || "(no class)";
-const fail = m => { $("err").textContent = m; };
+const fail = m => { $("err").textContent = m; $("status").textContent = ""; };
 
 
 // ---------- reading ----------
@@ -134,20 +146,40 @@ function tabsFromWorkbook(buf) {
   const wb = XLSX.read(buf, {type: "array"});
   return Object.fromEntries(wb.SheetNames.map(n => [n, XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1, raw: true, defval: ""})]));
 }
-function use(d, source, example = false) {
+let FROM_SHEET = false;
+function use(d, source, example = false, raw = null) {
   $("exnote").hidden = !example;
   $("err").textContent = "";
-  if (!d.events.length) return fail("No results found. Each season tab needs a header row with date, racer and finish.");
+  const issues = raw ? checkTabs(raw) : [];
+  if (!d.events.length) return fail("No results found. " + (issues.filter(x => x.level === "error").slice(0, 3).map(x => x.where + ": " + x.text).join("\n") ||
+    "Each season tab needs a header row with date, racer and finish, such as a tab named \"2026 Open\"."));
   D = d;
+  FROM_SHEET = /Google Sheet/.test(source);
+  $("reload").hidden = !FROM_SHEET;
+  showChecks(issues, example);
   showSite(d.site);
   const tabs = (d.tabs || []).filter(t => t.races);
   $("summary").innerHTML = `Read ${esc(source)}: ${d.events.length} races` + (tabs.length ? ` from ${tabs.length} ${tabs.length === 1 ? "tab" : "tabs"} (${tabs.map(t => `${esc(t.name)}: ${t.races}`).join(", ")})` : "") +
     (d.visitors.length ? `. Visitors: ${esc(d.visitors.join(", "))}` : "") + ".";
   run();
+  if ($("out").hidden) return;
+  const t = new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}), e = issues.filter(x => x.level === "error").length;
+  $("status").innerHTML = example ? "" : `Read at ${t}: ${d.events.length} races${e ? `, ${e} ${e === 1 ? "problem" : "problems"} to fix` : ""}. <a href="#out">See the results</a>`;
+  const box = document.querySelector(".readbox"); box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+  $("out").scrollIntoView({behavior: "smooth", block: "start"});
+}
+function showChecks(issues, example) {
+  if (example) return $("checks").innerHTML = "";
+  const e = issues.filter(x => x.level === "error"), w = issues.filter(x => x.level === "warn");
+  $("checks").innerHTML = !issues.length ? `<p class="checkhead good">No problems found in your results.</p>` :
+    `<p class="checkhead">${[e.length ? `${e.length} ${e.length === 1 ? "problem" : "problems"} to fix` : "", w.length ? `${w.length} ${w.length === 1 ? "thing" : "things"} to check` : ""].filter(Boolean).join(", ")}. Fix them in your sheet, then read it again.</p>
+    <ul class="checks">${issues.slice(0, 40).map(x => `<li class="${x.level}"><b>${esc(x.where)}:</b> ${esc(x.text)}</li>`).join("")}</ul>` +
+    (issues.length > 40 ? `<p class="note">And ${issues.length - 40} more.</p>` : "");
 }
 async function openFile(f) {
   try {
-    use(R.readTabs(tabsFromWorkbook(await f.arrayBuffer())), f.name);
+    const tabs = tabsFromWorkbook(await f.arrayBuffer());
+    use(R.readTabs(tabs), f.name, false, tabs);
   } catch (e) { fail("Couldn't read that file: " + e.message); }
 }
 let EXAMPLE = null;  // the example workbook's tabs, read once
@@ -195,19 +227,95 @@ async function showExample() {
   if ($("exnote").hidden) await loadExample();
   $("out").scrollIntoView({behavior: "smooth", block: "start"});
 }
+const NOT_SHARED = "Couldn't read that sheet. Most often it isn't shared yet: in Google Sheets, click Share, set General access to \"Anyone with the link\" (Viewer), then press Work it out again.";
 async function loadSheet() {
-  const url = $("sheet").value.trim(), id = (url.match(/\/spreadsheets\/d\/([\w-]+)/) || [])[1];
-  if (!id) return fail("That doesn't look like a Google Sheet link.");
+  const url = $("sheet").value.trim();
+  $("err").textContent = "";
+  if (!url) return fail("Paste your Google Sheet's link first: copy it from your browser's address bar while the sheet is open.");
+  if (/\/spreadsheets\/d\/e\//.test(url)) return fail("That's a \"Publish to web\" link. Use the sheet's normal link instead: copy it from the address bar while the sheet is open.");
+  const id = (url.match(/\/spreadsheets\/d\/([\w-]{20,})/) || url.match(/^([\w-]{30,})$/) || [])[1];
+  if (!id) return fail(/docs\.google\.com\/(document|presentation|forms)/.test(url) ? "That's a Google Doc, Slides or Form link, not a Google Sheet." :
+    "That doesn't look like a Google Sheet link. It should start with https://docs.google.com/spreadsheets/d/");
+  try { localStorage.setItem("racerank-sheet", url); } catch (e) {}
+  const b = $("loadsheet"), r2 = $("reload"), label = b.textContent;
+  b.disabled = r2.disabled = true; b.textContent = r2.textContent = "Reading your sheet...";
   try {
-    const r = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`);
-    if (!r.ok) throw new Error(r.status);
+    let r;
+    try { r = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`, {cache: "no-store"}); }
+    catch (e) { return fail(navigator.onLine === false ? "You seem to be offline. Connect and try again." : NOT_SHARED); }
+    if (r.status === 404) return fail("No sheet found at that link. Check that you copied the whole link.");
+    if (!r.ok) return fail(NOT_SHARED);
     const buf = await r.arrayBuffer();
-    if (new Uint8Array(buf.slice(0, 2)).join() !== "80,75") throw new Error("not shared");
-    use(R.readTabs(tabsFromWorkbook(buf)), "the Google Sheet");
-  } catch (e) {
-    fail("Couldn't read that sheet. In Google Sheets, click Share and set General access to \"Anyone with the link\". " +
-      "If it still fails, use File > Download > Microsoft Excel in Google Sheets and open that file here.");
+    if (new Uint8Array(buf.slice(0, 2)).join() !== "80,75") return fail(NOT_SHARED);
+    const tabs = tabsFromWorkbook(buf);
+    use(R.readTabs(tabs), "your Google Sheet", false, tabs);
+  } catch (e) { fail("Couldn't read that sheet: " + e.message); }
+  finally { b.disabled = r2.disabled = false; b.textContent = label; r2.textContent = "Read the sheet again"; }
+}
+
+// ---------- checks: problems a club can fix in its sheet, by tab and row ----------
+function checkTabs(tabs) {
+  const out = [], low = x => String(x ?? "").trim().toLowerCase(), yes = x => x === true || /^(x|yes|y|1|true)$/i.test(String(x ?? "").trim());
+  const add = (level, where, text) => out.push({level, where, text: text[0].toUpperCase() + text.slice(1)});
+  const WHO = ["racer", "pilot", "driver", "rider", "runner", "athlete", "name"], who = h => WHO.map(n => h.indexOf(n)).find(i => i >= 0) ?? -1;
+  const OTHER = /^(read me|readme|settings|racers|pilots|drivers|riders|runners|athletes)$/i;
+  const alias = {}, pt = Object.keys(tabs).find(t => /^(racers|pilots|drivers|riders|runners|athletes)$/i.test(t.trim()));
+  if (pt && tabs[pt].length) {
+    const h = tabs[pt][0].map(low), ca = h.indexOf("also written as");
+    for (const r of tabs[pt].slice(1)) { const p = String(r[who(h)] ?? "").trim(); if (p && ca >= 0) String(r[ca] ?? "").split(",").map(x => x.trim()).filter(Boolean).forEach(a => alias[a.toLowerCase()] = p); }
   }
+  const spell = new Map(), today = new Date().toISOString().slice(0, 10);
+  let seasonTabs = 0;
+  for (const [name, rows] of Object.entries(tabs)) {
+    if (OTHER.test(name.trim())) continue;
+    const filled = rows.filter(r => r && r.some(c => String(c ?? "").trim() !== ""));
+    if (!filled.length) continue;
+    const hi = rows.findIndex(r => r && r.some(x => low(x) === "date") && who(r.map(low)) >= 0);
+    if (hi < 0) { add("warn", name, "this tab was skipped: it has no header row with date and racer"); continue; }
+    const h = rows[hi].map(low), c = (...n) => n.map(x => h.indexOf(x)).find(i => i >= 0) ?? -1;
+    const cD = c("date"), cP = who(h), cF = c("finish"), cQ = c("qualifying", "speed"), cL = c("fastest lap", "fastest"), cC = c("class"), cE = c("event");
+    if (cF < 0 && cQ < 0) { add("warn", name, "this tab was skipped: it needs a finish column (or qualifying)"); continue; }
+    seasonTabs++;
+    if (cC < 0 && !/(^|\s)(19|20)\d\d(\s|$)/.test(name)) add("warn", name, "the tab's name has no year: name it with the year and class, such as \"2026 Open\"");
+    const races = new Map();
+    rows.slice(hi + 1).forEach((r, i) => {
+      const at = `${name}, row ${hi + i + 2}`;
+      if (!r || !r.some(x => String(x ?? "").trim() !== "")) return;
+      const raw = r[cD], date = R.isoDate(raw);
+      let p = String(r[cP] ?? "").trim();
+      if (!String(raw ?? "").trim() && !p) return;
+      if (!/^\d{4}-\d\d-\d\d$/.test(date)) return add("error", at, `the date "${raw}" isn't a date. Write it like 2026-03-14.`);
+      if (!p) return add("error", at, "there's no racer name");
+      p = alias[p.toLowerCase()] || p;
+      if (date > today) add("warn", at, `the date ${date} is in the future`);
+      const num = (ci, what) => { const v = ci >= 0 ? String(r[ci] ?? "").trim() : ""; if (!v) return null;
+        const n = Number(v); if (!Number.isInteger(n) || n < 1) { add("error", at, `the ${what} "${v}" isn't a place (1, 2, 3...), so it doesn't count. Leave it empty for someone who didn't finish.`); return NaN; } return n; };
+      const f = num(cF, "finish"), q = num(cQ, "qualifying");
+      if (f === null && q === null) add("warn", at, `${p} has no finish or qualifying place, so this row doesn't count`);
+      const key = [date, cC >= 0 ? String(r[cC] ?? "").trim() : "", cE >= 0 ? String(r[cE] ?? "").trim() : ""].join("|");
+      const race = races.get(key) || {date, who: new Set(), f: [], fast: [], at};
+      races.set(key, race);
+      if (race.who.has(p.toLowerCase())) add("warn", at, `${p} is listed twice in the race on ${date}; both rows count`);
+      race.who.add(p.toLowerCase());
+      if (Number.isInteger(f)) race.f.push(f);
+      if (cL >= 0 && yes(r[cL])) race.fast.push(p);
+      const k = p.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
+      (spell.get(k) || spell.set(k, new Set()).get(k)).add(p);
+    });
+    for (const race of races.values()) {
+      const where = `${name}, race on ${race.date}`, fs = [...race.f].sort((a, b) => a - b);
+      if (race.who.size === 1) add("warn", where, "only one racer, so it doesn't change any rating");
+      if (race.fast.length > 1) add("warn", where, `the fastest lap is marked for ${race.fast.length} racers (${race.fast.join(", ")}); mark only one`);
+      if (fs.length && fs[0] !== 1) add("warn", where, `the finishing places start at ${fs[0]}, not 1`);
+      const dup = fs.filter((x, i) => i && x === fs[i - 1]);
+      if (dup.length) add("warn", where, `place ${dup[0]} is shared, so it counts as a tie`);
+      const gap = fs.find((x, i) => i && x > fs[i - 1] + 1 && !(x === fs[i - 1] + 2 && fs[i - 1] === fs[i - 2]));
+      if (gap) add("warn", where, `the places skip a number before ${gap}`);
+    }
+  }
+  for (const names of spell.values()) if (names.size > 1) add("warn", "Names", `${[...names].map(n => `"${n}"`).join(" and ")} look like the same racer. Use one spelling, or list the others on the Racers tab under "also written as".`);
+  if (!seasonTabs) add("error", "Your file", "no season tabs found. Name each tab with the year and class, such as \"2026 Open\", with a header row: date, racer, finish.");
+  return out;
 }
 
 // ---------- club site settings (the same Settings tab the club site generator reads) ----------
@@ -224,8 +332,7 @@ function showSite(site) {
   const shown = Object.keys(SITE_LABELS).filter(k => site[k]).map(k => `${SITE_LABELS[k]}: ${esc(site[k])}`);
   const bad = Object.entries(SITE_CHECKS).filter(([k, ok]) => site[k] && ok(site[k]) !== true)
     .map(([k, ok]) => `The ${SITE_LABELS[k]} "${esc(site[k])}" should be ${ok(site[k])}.`);
-  $("site").innerHTML = (shown.length ? `Club site settings: ${shown.join(" · ")}.` : "No club site settings yet: fill in the Settings tab.") +
-    ` These come from the Settings tab, the same one a RaceRank club site reads.` + (bad.length ? `<br><b>${bad.join(" ")}</b>` : "");
+  $("site").innerHTML = (shown.length ? `Club site settings (from the Settings tab, the same one a club site reads): ${shown.join(" · ")}.` : "") + (bad.length ? `<br><b>${bad.join(" ")}</b>` : "");
   logo = null;
   if (site.logo && SITE_CHECKS.logo(site.logo) === true) {
     const im = new Image(); im.crossOrigin = "anonymous";
@@ -421,6 +528,7 @@ $("file").onchange = e => e.target.files[0] && openFile(e.target.files[0]);
 $("example").onclick = showExample;
 $("seeex").onclick = showExample;
 $("loadsheet").onclick = loadSheet;
+$("reload").onclick = loadSheet;
 $("dlxlsx").onclick = () => XLSX.writeFile(workbook(), `${fileBase()}-results-${S.asOf}.xlsx`);
 $("savecard").onclick = () => $("card").toBlob(b => save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.png`, b));
 $("copytab").onclick = async () => {
@@ -434,6 +542,8 @@ $("csvtab").onclick = () => {
   save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.csv`, new Blob([rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n")], {type: "text/csv"}));
 };
 previewExample();
+try { const u = localStorage.getItem("racerank-sheet"); if (u) $("sheet").value = u; } catch (e) {}
+$("sheet").onkeydown = e => { if (e.key === "Enter") loadSheet(); };
 </script>
 </body>
 </html>
