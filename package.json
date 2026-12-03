@@ -4,12 +4,48 @@
   "description": "Ratings, rankings, championships and season awards for racing, from race results: the maths, with every rule a setting. Runs in browsers, Node, Deno and Cloudflare Workers; no dependencies.",
   "type": "module",
   "main": "./js/racerank.js",
-  "exports": { ".": "./js/racerank.js" },
-  "files": ["js/racerank.js", "js/rulesets.js", "README.md", "LICENSE"],
-  "scripts": { "test": "node js/test.mjs" },
-  "keywords": ["racing", "rating", "ranking", "glicko", "glicko-2", "championship", "rc", "karting", "esports"],
+  "exports": {
+    ".": "./js/racerank.js"
+  },
+  "bin": {
+    "racerank": "./bin/racerank.mjs"
+  },
+  "files": [
+    "js/racerank.js",
+    "js/rulesets.js",
+    "bin/racerank.mjs",
+    "bin/io.mjs",
+    "rulesets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/demo.mjs",
+    "sync": "node tools/sync.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "racing",
+    "rating",
+    "ranking",
+    "glicko",
+    "glicko-2",
+    "championship",
+    "rc",
+    "karting",
+    "esports"
+  ],
   "homepage": "https://madlab.github.io/RaceRank/",
-  "repository": { "type": "git", "url": "git+https://github.com/MadLab/RaceRank.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MadLab/RaceRank.git"
+  },
   "author": "MadLab (https://madlab.com)",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "exceljs": "4.4.0"
+  }
 }

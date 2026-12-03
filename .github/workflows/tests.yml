@@ -5,19 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ["3.10", "3.13"]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s tests -t .
-      - run: python examples/demo.py
-  javascript:
-    runs-on: ubuntu-latest
+        node: ["20", "22"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - run: node js/test.mjs
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - run: node tools/sync.mjs --check
+      - run: node examples/demo.mjs

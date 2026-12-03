@@ -1,6 +1,6 @@
 # Why each rule is the way it is
 
-Read this before changing a rule. Each number in `racerank/rulesets/default.json` is here for a reason. To change one, run the prediction test (`python3 -m racerank.backtest`) with both rule sets and keep the one that predicts better.
+Read this before changing a rule. Each number in `rulesets/default.json` is here for a reason. To change one, run the prediction test (`node bin/racerank.mjs backtest`, or `npx racerank backtest` where RaceRank is installed) with both rule sets and keep the one that predicts better.
 
 ## Results
 

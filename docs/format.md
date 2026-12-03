@@ -40,7 +40,7 @@ The playground reads it (`readTabs` in `web/sheets.js`); the RaceRank package it
 | `class` | no | The category. Events with no class are one class. |
 | `practice` | no | `true` for a practice night. |
 | `fastest` | no | The pilot with the race's fastest lap, for the championship point. |
-| `rules` | no | A rule set's name or file, or a dict of changes. |
+| `rules` | no | A rule set's name or file, or an object of changes. A file is looked for from the current folder, then next to the events file. |
 | `visitors` | no | Pilots from outside the community. They're rated one way and never score championship points. |
 
 Spell each pilot's name the same way every time: the name is the pilot.
@@ -55,7 +55,16 @@ date,class,result,place,pilot
 2025-01-11,Buggy,finish,1,Bruno Okafor
 ```
 
-`result` is `finish` or `speed`, or `fastest` for the pilot with the race's fastest lap (leave `place` blank). Optional columns: `event` (to tell apart two events of one class on the same day) and `practice` (`yes`/`no`). See `examples/sample_results.csv`.
+`result` is `finish` or `speed`, or `fastest` for the pilot with the race's fastest lap (leave `place` blank). `class` can be left blank, or left out, for a single class. Optional columns: `event` (to tell apart two events of one class on the same day) and `practice` (`yes`/`no`). A name with a comma in it goes in quotes: `"Smith, Ana"`. See `examples/sample_results.csv`.
+
+The command line reads both files:
+
+```bash
+node bin/racerank.mjs rank examples/sample_results.csv --as-of 2025-12-31
+node bin/racerank.mjs compute examples/sample_events.json --as-of 2025-12-31 > results.json
+```
+
+It says which line or event is wrong when a file can't be read.
 
 ---
 

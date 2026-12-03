@@ -30,8 +30,13 @@ export function isoDate(v) {
 /**
  * Events from a workbook: {tab name: rows (arrays of cells)}. See docs/format.md.
  * - Results tabs have a header row with date, pilot and finish (or qualifying); optional: fastest lap, class, division,
- *   subclass, car, race (or event), practice. See read_tabs in racerank/io.py for what each means; divisions named in
- *   the "separate divisions" setting are ranked as their own class.
+ *   subclass, car, race (or event), practice.
+ *   - class: what is ranked together, such as a vehicle type (Buggy, Mini-Z).
+ *   - division: a skill or age group (Pro, Novice, Masters). Ranked with its class; championships also get a table per
+ *     division. Divisions named in the "separate divisions" setting are ranked as their own class.
+ *   - subclass: a separate result inside a class on the same day (nitro and electric buggy), ranked with its class.
+ *   - car: what the racer drove that day (free text).
+ *   - race: tells apart two races of one class on the same day.
  *   The class is the tab's name without its year ("2026 Buggy" is Buggy) unless the tab has a class column.
  * - The racer column may be called racer, pilot, driver, rider, runner, athlete or name.
  * - A "Racers" tab (or Pilots, Drivers, Riders, Runners, Athletes): racer, visitor (x), also written as (other spellings, comma-separated).

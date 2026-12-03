@@ -1,5 +1,5 @@
-// RaceRank, JavaScript version: ratings, rankings, championships and season awards for racing, built on Glicko-2.
-// The same method as the Python version (racerank/), checked against the same test cases (tests/vectors/).
+// RaceRank: ratings, rankings, championships and season awards for racing, built on Glicko-2.
+// Checked against fixed expected results (tests/vectors/) and unit tests (tests/).
 // Runs in browsers, Node, Deno and Cloudflare Workers; no dependencies. Explanations of each rule: docs/why.md.
 // Made by MadLab (https://madlab.com). Apache 2.0.
 
@@ -21,7 +21,7 @@ export function loadRules(rules, changes) {
   let out;
   if (isObj(rules) && rules.rating && rules.championship && rules.awards) out = clone(rules);
   else if (typeof rules === "string") {
-    if (!RULESETS[rules]) throw new Error(`No rule set named ${rules}`);
+    if (!Object.hasOwn(RULESETS, rules)) throw new Error(`No rule set named "${rules}". The rule sets are: ${availableRules().join(", ")}`);
     out = merge(RULESETS.default, RULESETS[rules]);
   } else out = merge(RULESETS.default, rules);
   return merge(out, changes);
@@ -116,16 +116,20 @@ export class Ranking {
     for (const [o, ow] of orders) for (const [p, gl] of Object.entries(pairGames(o.filter(x => !this.visitors.has(x[0])), weight * ow))) add(p, gl);
     for (const [o, ow] of orders) for (const [p, gl] of Object.entries(pairGames(o, weight * ow))) if (this.visitors.has(p)) add(p, gl);
     this.racesHeld++;
+    const newcomer = () => {  // a new pilot starts at the average of the class's locals who raced in the last 52 weeks
+      const act = [...this.players].filter(([o]) => !this.visitors.has(o) && w - (this.lastWeek.get(o) ?? -1e9) <= 52).map(([, q]) => q.rating);
+      const start = act.length && cfg.newcomer_at_class_average ? act.reduce((s, x) => s + x, 0) / act.length : cfg.starting_rating;
+      return new Player(start, cfg.starting_rd, cfg.starting_volatility);
+    };
     for (const p of Object.keys(games)) {
-      if (!this.players.has(p)) {
-        const act = [...this.players].filter(([o]) => !this.visitors.has(o) && w - (this.lastWeek.get(o) ?? -1e9) <= 52).map(([, q]) => q.rating);
-        const start = act.length && cfg.newcomer_at_class_average ? act.reduce((s, x) => s + x, 0) / act.length : cfg.starting_rating;
-        this.players.set(p, new Player(start, cfg.starting_rd, cfg.starting_volatility));
-      } else for (let k = 0; k < Math.max(0, w - this.lastWeek.get(p) - 1); k++) idle(this.players.get(p), cfg.max_rd);
+      if (!this.players.has(p)) this.players.set(p, newcomer());
+      else for (let k = 0; k < Math.max(0, w - this.lastWeek.get(p) - 1); k++) idle(this.players.get(p), cfg.max_rd);
     }
     const before = new Map([...this.players].map(([p, q]) => [p, q.copy()]));
+    // A local with no rating yet who raced only visitors gets no games, so isn't rated; their visitors play them as a newcomer.
+    const fresh = newcomer(), rival = o => before.get(o) ?? fresh;
     for (const [p, gl] of Object.entries(games)) {
-      this.players.set(p, safeUpdate(before.get(p), gl.map(([o, s, wt]) => [before.get(o).mu, before.get(o).phi, s, wt]), cfg));
+      this.players.set(p, safeUpdate(before.get(p), gl.map(([o, s, wt]) => { const q = rival(o); return [q.mu, q.phi, s, wt]; }), cfg));
       this.lastWeek.set(p, w); this.lastDate.set(p, ev.date); this.events.set(p, (this.events.get(p) || 0) + 1); this.raceAt.set(p, this.racesHeld);
     }
   }
@@ -264,6 +268,36 @@ export function shown(p, rules) {
   return Math.min(pr.shown_max, Math.max(pr.shown_min, v >= 50 ? Math.floor(v) : Math.ceil(v)));
 }
 
+// ---------- the prediction test ----------
+
+/**
+ * How well the ratings predict races they haven't seen. Every event is replayed in date order; before each one,
+ * every pair of pilots in its finishing order gets a win chance from the ratings as they stood, checked against
+ * what happened. Only pairs where both pilots already had a result count.
+ * Returns {pairs, log_loss, brier, right_calls}: log loss is the main score (lower is better), the Brier score is
+ * the average squared miss (lower is better), right calls is how often the favourite finished ahead (0 to 1).
+ */
+export function backtest(events, rules, visitors = []) {
+  rules = loadRules(rules);
+  events = [...events].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  const last = events.length ? events[events.length - 1].date : "2000-01-01", byCls = {};
+  let n = 0, ll = 0, brier = 0, right = 0;
+  for (const ev of events) {
+    const rk = byCls[ev.class || ""] ||= new Ranking(rules, visitors);
+    const order = [...(ev.finish || [])].sort((a, b) => a[1] - b[1]), now = new Map();
+    for (const [p] of order) if (rk.players.has(p)) now.set(p, rk.on(p, ev.date, true));
+    for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) {
+      const [a, pa] = order[i], [b, pb] = order[j];
+      if (!now.has(a) || !now.has(b) || pa === pb) continue;
+      const A = now.get(a), B = now.get(b);
+      const p = Math.min(Math.max(winChance(A.rating, A.rd, B.rating, B.rd, rk.rules), 1e-6), 1 - 1e-6);
+      n++; ll -= Math.log(p); brier += (1 - p) ** 2; if (p > 0.5) right++;
+    }
+    rk.addEvent(ev, last);
+  }
+  return {pairs: n, log_loss: n ? ll / n : null, brier: n ? brier / n : null, right_calls: n ? right / n : null};
+}
+
 // ---------- forecast ----------
 
 /** {pilot: {title, podium, likely_place}} from season() rows so far, ratings {pilot: rating}, finals left and held. */
@@ -351,7 +385,7 @@ export function seasonAwards(levels, races, champions = {}, rules) {
 
 // ---------- everything at once ----------
 
-/** Everything at once: rankings, visitors' lists, championships and awards (the same as python3 -m racerank.compute). */
+/** Everything at once: rankings, visitors' lists, championships and awards (the same as the racerank compute command). */
 export function compute(events, asOf, rules, visitors = []) {
   rules = loadRules(rules); events = events.filter(e => e.date <= asOf);
   const classes = [...new Set(events.map(e => e.class || ""))].sort(), out = {as_of: asOf, rules, rankings: {}, visitors: {}, championships: {}, awards: {}};

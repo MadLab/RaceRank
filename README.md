@@ -31,25 +31,26 @@ Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://mad
 
 ## What it works out
 
-It's one JavaScript file with no dependencies (`js/racerank.js`, installable as `@madlab/racerank`). An older Python version (`racerank/`) gives the same results on shared test cases.
+It's one JavaScript file with no dependencies (`js/racerank.js`, installable as `@madlab/racerank`), plus a command line for Node.
 
-| Module | What it does |
+| Function or file | What it does |
 |---|---|
-| `rating.py` | Ratings and ranking lists: per class, or one overall list for a whole discipline; visitors rated one way |
-| `results.py` | Turning timing into results: the speed order, the finishing order, practice nights |
-| `championship.py` | Season championships: points, dropped results, tie-breaks |
-| `forecast.py` | Each pilot's chance of the title and the podium, mid-season |
-| `awards.py` | Driver of the Year, Overall Champion, Rookie of the Year, Most Improved |
-| `predict.py` | The chance that one pilot finishes ahead of another |
-| `backtest.py` | The prediction test: how well the ratings predict races they haven't seen |
-| `compute.py` | Everything at once, JSON in and JSON out |
-| `io.py`, `report.py` | Reading JSON or CSV results; printing tables |
-| `rules.py`, `rulesets/` | Every number RaceRank uses, in one file |
-| `glicko2.py` | Standard Glicko-2, checked against the worked example in Glickman's paper (also as [its own library in 13 languages](https://github.com/MadLab/glicko2)) |
+| `Ranking`, `byClass`, `overall` | Ratings and ranking lists: per class, or one overall list for a whole discipline; visitors rated one way |
+| `speedOrder`, `finishingOrder`, `practiceNight` | Turning timing into results: the speed order, the finishing order, practice nights |
+| `season`, `finalsFromEvents`, `placePoints`, `counted` | Season championships: points, dropped results, tie-breaks |
+| `seasonForecast` | Each pilot's chance of the title and the podium, mid-season |
+| `seasonLevels`, `seasonAwards` | Driver of the Year, Overall Champion, Rookie of the Year, Most Improved |
+| `winChance`, `shown` | The chance that one pilot finishes ahead of another |
+| `backtest` | The prediction test: how well the ratings predict races they haven't seen |
+| `compute` | Everything at once, JSON in and JSON out |
+| `loadRules`, `rulesets/` | Every number RaceRank uses, in one file |
+| `Player`, `update` | Standard Glicko-2, checked against the worked example in Glickman's paper (also as [its own library in 13 languages](https://github.com/MadLab/glicko2)) |
+| `bin/racerank.mjs` | The command line: ranking lists, JSON out and the prediction test, from a JSON or CSV file |
+| `tools/` | Making the rule sets file, a made-up club's results and the example spreadsheet |
 
 ## Example
 
-`python3 examples/demo.py` runs everything on made-up races between invented pilots (`examples/sample_events.json`) and prints:
+`node examples/demo.mjs` runs everything on made-up races between invented pilots (`examples/sample_events.json`) and prints:
 
 **Ranking on 2025-12-31**
 
@@ -91,10 +92,10 @@ It's one JavaScript file with no dependencies (`js/racerank.js`, installable as 
 
 | #  | Pilot             | Points | Title | Podium | Likely place |
 |----|-------------------|--------|-------|--------|--------------|
-| 1  | Iris Calder       | 100    | 44 %  | 100 %  | 2            |
-| 2  | Jonah Reyes       | 98     | 53 %  | 100 %  | 1            |
-| 3  | Greta Holm        | 62     | 3 %   | 83 %   | 3            |
-| 4  | Chloe Marsh       | 40     | 0 %   | 17 %   | 4            |
+| 1  | Iris Calder       | 100    | 45 %  | 100 %  | 2            |
+| 2  | Jonah Reyes       | 98     | 52 %  | 100 %  | 1            |
+| 3  | Greta Holm        | 62     | 4 %   | 86 %   | 3            |
+| 4  | Chloe Marsh       | 40     | 0 %   | 14 %   | 4            |
 | 5  | Bruno Okafor      | 24     | 0 %   | 0 %    | 6            |
 | 6  | Hugo Brenner      | 17     | 0 %   | 0 %    | 5            |
 | 7  | Ava Lindqvist     | 10     | 0 %   | 0 %    | 8            |
@@ -107,7 +108,7 @@ It's one JavaScript file with no dependencies (`js/racerank.js`, installable as 
 | Year | Driver of the Year | Overall Champion | Rookie of the Year       | Most Improved               |
 |------|--------------------|------------------|--------------------------|-----------------------------|
 | 2022 | Greta Holm         | Chloe Marsh      | -                        | -                           |
-| 2023 | Greta Holm         | Greta Holm       | Greta Holm               | Hugo Brenner                |
+| 2023 | Greta Holm         | Greta Holm       | -                        | Hugo Brenner                |
 | 2024 | Greta Holm         | Greta Holm       | -                        | Hugo Brenner, Ava Lindqvist |
 | 2025 | Greta Holm         | Iris Calder      | Iris Calder, Jonah Reyes | Ava Lindqvist               |
 
@@ -145,25 +146,33 @@ Or straight from a web page, with no install:
 
 The races format is in [docs/format.md](docs/format.md). Every rule is a setting (see Changing the rules below). The pieces can also be used one by one: `Ranking`, `season`, `seasonForecast`, `winChance` and the rest.
 
-**The Python version** (`racerank/`) gives the same results and is checked against the same test cases. It stays while older sites still use it and will be retired after that: new work goes into the JavaScript version.
+**On the command line.** With Node 20 or newer, RaceRank reads a results file (the events JSON or a CSV, see [docs/format.md](docs/format.md)) and prints ranking lists as tables, everything as JSON, or the prediction test:
+
+```bash
+npx racerank rank my_results.csv --as-of 2025-12-31
+npx racerank compute my_events.json --as-of 2025-12-31 > results.json
+npx racerank backtest my_results.csv
+```
+
+`compute` writes one JSON document with the ranking lists, every season's championship table, the season awards and the rules used, so a site in any language can run it and read its output. Use `-` in place of the file name to read from standard input. `npx racerank --help` lists every option. In a copy of this repository, use `node bin/racerank.mjs` in place of `npx racerank`.
 
 ## Changing the rules
 
-Every number lives in [`racerank/rulesets/default.json`](racerank/rulesets/default.json): rating settings, championship points, award thresholds, prediction settings. A rule set of your own lists only what it changes:
+Every number lives in [`rulesets/default.json`](rulesets/default.json): rating settings, championship points, award thresholds, prediction settings. A rule set of your own lists only what it changes:
 
 ```json
 {"name": "My club", "championship": {"podium_bonus": [10, 6, 3], "max_counted": 8}}
 ```
 
-Use it with `--rules my-club.json`, or `"rules": "my-club.json"` in the events file. `classic-points` (25, 18, 15...) comes included.
+Use it with `--rules my-club.json`, or `"rules": "my-club.json"` in the events file. In code, pass the object itself: `compute(races, "2026-12-31", {championship: {max_counted: 8}})`. `classic-points` (25, 18, 15...) comes included.
 
-For a rule that's more than a number, pass your own function. For example, `championship.season(finals, place_points=my_points)` scores with your own points.
+For a rule that's more than a number, pass your own function. For example, `season(finals, visitors, rules, myPoints)` scores with your own points: `myPoints(place, field, rules)` gives the points for a place.
 
 **Check a change before you keep it.** The prediction test replays every race and measures how well the ratings predicted each one:
 
 ```bash
-python3 -m racerank.backtest my_results.csv
-python3 -m racerank.backtest my_results.csv --rules my-club.json
+npx racerank backtest my_results.csv
+npx racerank backtest my_results.csv --rules my-club.json
 ```
 
 Keep the rule set with the lower log loss. [docs/why.md](docs/why.md) explains why each rule is set the way it is.
@@ -188,7 +197,7 @@ Full detail and the reasons: [docs/why.md](docs/why.md). Input format: [docs/for
 
 ## The maths in full
 
-Every number below is a setting in [`racerank/rulesets/default.json`](racerank/rulesets/default.json); the values shown are the defaults. The rating update itself is standard Glicko-2, written out step by step in [the Glicko-2 library](https://github.com/MadLab/glicko2#the-maths-in-full). This section covers what RaceRank adds around it.
+Every number below is a setting in [`rulesets/default.json`](rulesets/default.json); the values shown are the defaults. The rating update itself is standard Glicko-2, written out step by step in [the Glicko-2 library](https://github.com/MadLab/glicko2#the-maths-in-full). This section covers what RaceRank adds around it.
 
 ### 1. A race becomes weighted games
 
@@ -266,16 +275,22 @@ Ties go to the pilot with more races that year.
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -t .
-node js/test.mjs
+npm install
+npm test
 ```
 
-They run on every push. `node js/test.mjs` checks that the JavaScript version gives the Python version's results on the cases in `tests/vectors/`. After changing a rule set or the Python code, run `python3 tools/sync.py` to rewrite `js/rulesets.js` and those cases, then make the JavaScript match.
+They run on every push, on Node 20 and 22. They cover the maths, the command line, the tools and edge cases such as no results, one racer and ties.
+
+`tests/vectors/` holds fixed expected results that the tests check (`node js/test.mjs` checks just those). They were written by an older Python version of RaceRank, now retired, so they can't be made again. If a deliberate change to the maths changes a result, update the file by hand and say why.
+
+The rule sets live in `rulesets/*.json`. After changing one, run `node tools/sync.mjs` to rewrite `js/rulesets.js`; a test fails while it is out of date.
+
+`node tools/make_club.mjs my_club.csv` makes up a club's results, and `node tools/make_template.mjs my_club.csv my_club.xlsx` turns them into a spreadsheet like the example (it needs `npm install` first). With no seed given, `make_club` gives the same rows as `examples/club_results.csv`. Don't write over that file or `examples/racerank-example.xlsx`: the tables above, the test cases and the playground use them.
 
 To try the playground page locally:
 
 ```bash
-mkdir -p _site && cp web/* _site/ && cp -r js examples _site/ && python3 -m http.server -d _site
+mkdir -p _site && cp web/* _site/ && cp -r js examples _site/ && npx http-server _site
 ```
 
 ## Please link back

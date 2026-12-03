@@ -1,4 +1,4 @@
-// Written by tools/sync.py from racerank/rulesets/*.json: edit those files, not this one.
+// Written by tools/sync.mjs from rulesets/*.json: edit those files, not this one.
 export const RULESETS = {
  "classic-points": {
   "name": "Classic points (25-18-15...)",
@@ -30,7 +30,7 @@ export const RULESETS = {
    "tau": 0.5,
    "max_rd": 350,
    "max_volatility": 0.15,
-   "speed_weight": 1.0,
+   "speed_weight": 1,
    "age_half_life_years": 4,
    "newcomer_at_class_average": true,
    "leaderboard_rd_multiplier": 3,
@@ -43,7 +43,7 @@ export const RULESETS = {
    "speed_run_laps": 3
   },
   "practice": {
-   "weight": 1.0,
+   "weight": 1,
    "short_run_share": 0.25
   },
   "championship": {
