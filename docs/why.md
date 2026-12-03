@@ -44,7 +44,7 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 
 **Things to check** (`reading.checks`). Each check says what we did, what we suggest and what else an organizer can answer; nothing is guessed silently and nothing is merged.
 
-- A row named like a shop, club or track isn't a racer: one business word (`business_words`: hobby, shop, raceway...), two weaker ones (`weak_words`: club, team, racing...), a weaker one with a word of the track's or organizer's name, a stand-in like "Car 12" (`stand_in`), or the track's or organizer's own name (`same_as_track_min_letters`). Timing sites list the shop's own transponder as a racer.
+- A row named like a shop, club or track isn't a racer: one business word (`business_words`: hobby, shop, raceway...), two weaker ones (`weak_words`: club, team, racing...), a weaker one with a word of the track's or organizer's name, a stand-in like "Car 12" (`stand_in`), or the track's or organizer's own name: the whole name at any length, or one inside the other only when the shorter has at least `same_as_track_min_letters` letters (6), so a track called "RC" doesn't flag "Marc Rivera". Timing sites list the shop's own transponder as a racer.
 - Two names on one day that look like one racer: only accents differ, only spaces, the same words in another order, a short first name, one extra word (not Jr, Sr...: `family_words`), or 1 letter different (names of 6+ letters) or 2 (12+), never in an initial ("Alex M." and "Alex V." are two people). Suggested "same", unless both ran in one race.
 
 ## Ratings

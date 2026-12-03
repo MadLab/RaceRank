@@ -336,6 +336,22 @@ test("names: rows named like a shop or club, a stand-in, or the track are flagge
   assert.equal(notARacer("Ana Lind", {track: "Riverbend Raceway"}), null);
 });
 
+test("names: a short track or organizer name only flags a racer with exactly that name", () => {
+  for (const n of ["Marc Rivera", "Arcadio Reyes", "Ana Lind"]) {
+    assert.equal(notARacer(n, {track: "RC"}), null, n);
+    assert.equal(notARacer(n, {organizer: "T"}), null, n);
+  }
+  assert.equal(notARacer("Marc Rivera", {source: "https://rc.example.com/results"}), null);
+  assert.deepEqual(notARacer("RC", {track: "RC"}), {why: "track", words: ["rc"]});        // the whole name, however short
+  assert.deepEqual(notARacer("r.c.", {organizer: "RC"}), {why: "track", words: ["r c"]});
+  assert.deepEqual(notARacer("Riverside Raceway", {track: "Riverside Raceway"})?.why, "words");   // "raceway" is a business word
+  assert.deepEqual(notARacer("Riverside Speedpark", {track: "Riverside Speedpark"}), {why: "track", words: ["riverside speedpark"]});
+  assert.deepEqual(notARacer("Riverbend", {track: "Riverbend Raceway"}), {why: "track", words: ["riverbend"]});   // inside the track's name, 6+ letters
+  assert.deepEqual(notARacer("Millbrook Speedpark East", {organizer: "Millbrook"}), {why: "track", words: ["millbrook speedpark east"]});   // contains it, 6+ letters
+  assert.equal(notARacer("Al Bo", {track: "Albo Park"}), null);                               // a short name inside a long one
+  assert.deepEqual(notARacer("Al Bo", {organizer: "Albo"}), {why: "track", words: ["al bo"]});   // but the whole name
+});
+
 test("names: two names on one day that look like one racer are flagged, never merged", () => {
   const out = readRaceDay(day([
     race("Buggy (Heat 1/2)", [["Ana Núñez", laps(6, 20)], ["Leo Park Not", laps(6, 21)], ["Mac Donald", laps(6, 22)], ["Alex M.", laps(6, 23)]]),

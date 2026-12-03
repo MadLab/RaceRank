@@ -367,8 +367,11 @@ export function notARacer(name, day = {}, rules) {
   const own = new Set(places.flatMap(s => plainName(s).split(" ")).filter(w => w.length >= N.own_word_min_letters && !N.weak_words.includes(w)));
   const ownWords = [...new Set(words.filter(w => own.has(w)))];
   if (weak.length >= N.weak_needed || (weak.length && ownWords.length)) return {why: "words", words: [...ownWords, ...weak]};
-  const s = squash(name);
-  if (s.length >= N.same_as_track_min_letters && places.some(x => squash(x).includes(s) || s.includes(squash(x)))) return {why: "track", words: [p]};
+  // the track's or organizer's own name: the whole name at any length ("RC" at "RC"), or one inside the other only when
+  // the shorter has same_as_track_min_letters (so a track called "RC" doesn't flag "Marc Rivera")
+  const s = squash(name), min = N.same_as_track_min_letters;
+  const sameAs = x => { const t = squash(x); return !!t && (t === s || (s.length >= min && t.includes(s)) || (t.length >= min && s.includes(t))); };
+  if (places.some(sameAs)) return {why: "track", words: [p]};
   return null;
 }
 /** How two names look like one person, or null: {how, n, word?}. how: accents, spacing, order, short_first, extra_word, letters. */
