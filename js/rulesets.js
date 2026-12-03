@@ -95,9 +95,10 @@ export const RULESETS = {
     "bumped_up_no_start": "higher_main",
     "points_page_order": "page",
     "points": "flag",
-    "points_lower_better": true,
+    "points_lower_better": "auto",
     "untimed_main": "grid",
     "final_results_page": true,
+    "main_and_knockout": "main_first",
     "did_not_qualify": "non_starters",
     "did_not_qualify_order": [
      "site_ranking",
@@ -144,6 +145,77 @@ export const RULESETS = {
     "steady_laps": 2,
     "field_match": 0.25,
     "min_other_racers": 2
+   },
+   "checks": {
+    "names_in_message": 5,
+    "not_a_racer": {
+     "business_words": [
+      "hobby",
+      "hobbies",
+      "hobbyshop",
+      "shop",
+      "store",
+      "tienda",
+      "raceway",
+      "speedway",
+      "rental",
+      "rentals",
+      "alquiler",
+      "transponder",
+      "transponders",
+      "unknown",
+      "desconocido",
+      "guest",
+      "invitado",
+      "demo",
+      "ltd",
+      "inc",
+      "llc"
+     ],
+     "weak_words": [
+      "club",
+      "track",
+      "pista",
+      "team",
+      "equipo",
+      "racing",
+      "rc",
+      "house",
+      "casa",
+      "test",
+      "prueba",
+      "school",
+      "escuela"
+     ],
+     "weak_needed": 2,
+     "stand_in": "^(car|driver|racer|piloto|carro|auto|kart|transponder|tx|#)\\s*\\d+$|^\\d+$",
+     "own_word_min_letters": 4,
+     "same_as_track_min_letters": 6
+    },
+    "same_racer": {
+     "ways": [
+      "accents",
+      "spacing",
+      "order",
+      "short_first",
+      "extra_word",
+      "letters"
+     ],
+     "family_words": [
+      "jr",
+      "sr",
+      "ii",
+      "iii",
+      "hijo",
+      "padre",
+      "junior",
+      "senior"
+     ],
+     "short_first_min": 3,
+     "one_letter_min": 6,
+     "two_letters_min": 12,
+     "letters_min_word": 3
+    }
    }
   }
  }

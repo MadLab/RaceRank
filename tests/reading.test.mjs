@@ -1,7 +1,7 @@
 // readRaceDay and the lap helpers, on small hand-made race days (the shape: docs/format.md, "Race day").
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readRaceDay, raceResult, clock, ownPace, fieldTypical, realLaps, bestRun, missedLoops, loadRules } from "../js/racerank.js";
+import { readRaceDay, raceResult, clock, ownPace, fieldTypical, realLaps, bestRun, missedLoops, loadRules, checkMessage, notARacer, lookAlike } from "../js/racerank.js";
 
 // ----- building race days -----
 const sum = v => Math.round(v.reduce((s, x) => s + x, 0) * 1000) / 1000;
@@ -17,7 +17,8 @@ const laps = (n, t, first = t + 1) => [first, ...Array(n - 1).fill(t)];  // n la
 const cls = (out, name = "Buggy") => out.classes.find(c => c.class === name);
 const finish = c => c.finish.filter(r => r.started).map(r => r.racer);
 const speed = c => c.speed.map(r => r.racer);
-const kinds = out => out.problems.map(p => p.kind);
+const kinds = out => out.checks.map(c => c.type);
+const check = (out, type) => out.checks.find(c => c.type === type);
 
 // ----- small helpers -----
 test("raceResult and clock read the timing site's results", () => {
@@ -114,6 +115,9 @@ test("a points page whose order contradicts its points: flagged, or re-sorted wi
   const out = readRaceDay(d);
   assert.deepEqual(finish(cls(out)), ["Cy", "Ana", "Ben"]);
   assert.deepEqual(kinds(out), ["points_contradict_order"]);
+  const q = check(out, "points_contradict_order");
+  assert.deepEqual([q.class, q.main, q.racers, q.details.against, q.suggested, q.applied], ["Buggy", "A", ["Cy", "Ana", "Ben"], [["Cy", "Ana"], ["Cy", "Ben"], ["Ana", "Ben"]], "page", "page"]);
+  assert.equal(q.message, "Buggy: A-Main: the points page's order goes against its points for 3 pairs of racers (Cy above Ana; Cy above Ben; Ana above Ben).");
   assert.deepEqual(finish(cls(readRaceDay(d, {reading: {finish: {points: "resort"}}}))), ["Ben", "Ana", "Cy"]);
 });
 
@@ -150,7 +154,7 @@ test("racers who did not start the main: after the starters, by their starting s
     race("Buggy A-Main", [["Ana", laps(10, 20)], ["Ben", laps(10, 21)], ["Dee", []], ["Cy", []]], [1, 2, 4, 3]),
   ]));
   const c = cls(out);
-  assert.deepEqual(c.finish.map(r => [r.racer, r.started]), [["Ana", true], ["Ben", true], ["Cy", false], ["Dee", false]]);
+  assert.deepEqual(c.finish.map(r => [r.racer, r.started, r.place]), [["Ana", true, 1], ["Ben", true, 2], ["Cy", false, null], ["Dee", false, null]]);
   assert.deepEqual(out.events[0].finish, [["Ana", 1], ["Ben", 2]]);
   const none = readRaceDay(day([race("Buggy A-Main", [["Ana", laps(10, 20)], ["Ben", laps(10, 21)], ["Cy", []]])]), {reading: {finish: {non_starters: "left_out"}}});
   assert.equal(cls(none).finish.length, 2);
@@ -169,6 +173,7 @@ test("racers who ran the heats but made no main: with the non-starters by defaul
   ]);
   const c = cls(readRaceDay(d));
   assert.deepEqual(c.finish.map(r => [r.racer, r.started]), [["Ana", true], ["Ben", true], ["Cy", false]]);
+  assert.deepEqual(check(readRaceDay(d), "racers_made_no_main").details, {source: "heats", counted: false, from: null, to: null});
   assert.deepEqual(finish(cls(readRaceDay(d, {reading: {finish: {did_not_qualify: "after_mains"}}}))), ["Ana", "Ben", "Cy"]);
   assert.deepEqual(cls(readRaceDay(d, {reading: {finish: {did_not_qualify: "left_out"}}})).finish.map(r => r.racer), ["Ana", "Ben"]);
 });
@@ -189,6 +194,9 @@ test("racers who made no main, on the Final Results page: after the mains as fin
   // the page's order (Cy before Dee), though Dee was faster; Eve has no laps: not placed
   assert.deepEqual(c.finish.map(r => [r.racer, r.started, r.laps]), [["Ana", true, 10], ["Ben", true, 10], ["Cy", true, 5], ["Dee", true, 5]]);
   assert.ok(c.notes.some(n => /Final Results page lists them: Cy, Dee/.test(n)));
+  const q = check(readRaceDay(d), "racers_made_no_main");
+  assert.deepEqual([q.class, q.racers, q.details, q.suggested, q.applied], ["Buggy", ["Cy", "Dee"], {source: "final_results_page", counted: true, from: 3, to: 4}, "after_mains", "after_mains"]);
+  assert.equal(q.message, "Buggy: 2 racers made no main (Cy, Dee): placed after the mains, in the finishing order, in the order of the timing site's Final Results page.");
   // off: the heats' racers go with the non-starters, by speed
   const off = cls(readRaceDay(d, {reading: {finish: {final_results_page: false}}}));
   assert.deepEqual(off.finish.map(r => [r.racer, r.started]), [["Ana", true], ["Ben", true], ["Dee", false], ["Cy", false]]);
@@ -229,14 +237,19 @@ test("knockout rounds: the final's order, then each earlier round's racers by la
 test("a night with no mains: ranked by the site's best laps in a row, else by our own best run", () => {
   const rounds = [race("Buggy (Heat 1/2)", [["Ana", laps(6, 21)], ["Ben", laps(6, 20)]]), race("Buggy (Heat 2/2)", [["Ana", laps(6, 20.5)], ["Ben", laps(6, 20.2)]])];
   rounds[0].rows[0].top3 = "61.0"; rounds[0].rows[1].top3 = "62.0";
-  assert.deepEqual(finish(cls(readRaceDay(day(rounds)))), ["Ana", "Ben"]);
+  const out = readRaceDay(day(rounds));
+  assert.deepEqual(finish(cls(out)), ["Ana", "Ben"]);
+  assert.deepEqual(check(out, "no_mains"), {type: "no_mains", class: "Buggy", main: null, run: null, racers: ["Ana", "Ben"],
+    details: {by: "site_best_run", day_has_mains: false, run_laps: 3}, options: ["finish", "speed_only"], suggested: "finish", applied: "finish",
+    message: "Buggy: no main: ranked by the timing site's best 3 laps in a row."});
   assert.deepEqual(finish(cls(readRaceDay(day(rounds), {reading: {finish: {no_mains: "own_best_run"}}}))), ["Ben", "Ana"]);
 });
 
 test("a night with no mains and no lap times: listed by laps, and flagged", () => {
   const out = readRaceDay(day([race("Buggy (Heat 1/2)", [["Ana", 9, "5:00"], ["Ben", 10, "5:00"]])]));
   assert.deepEqual(finish(cls(out)), ["Ben", "Ana"]);
-  assert.deepEqual(kinds(out), ["no_positions"]);
+  assert.deepEqual(kinds(out), ["no_mains"]);
+  assert.equal(check(out, "no_mains").details.by, "laps");
 });
 
 test("min_racers: a class with one racer gives no order", () => {
@@ -255,6 +268,99 @@ test("a main shared by two classes: each class keeps only its own racers", () =>
   assert.deepEqual(finish(cls(readRaceDay(d, {reading: {shared_races: "race_class"}}))), ["Ana", "Cy", "Ben", "Dee"]);
 });
 
+test("a points page: a tie on the legs' points is no contradiction, whatever its points column shows", () => {
+  const legs = [["Ana", "2", ["2nd (2pts) : 28/10:14.5", "2nd (2pts) : 28/10:16.1"]], ["Ben", "3", ["3rd (3pts) : 25/9:15.6", "1st (1pts) : 28/10:01.8"]],
+                ["Cy", "1", ["1st (1pts) : 28/10:04.8", "3rd (3pts) : 22/10:17.2"]]];
+  const d = day([
+    race("Buggy A1-Main", [["Cy", laps(10, 20)], ["Ana", laps(10, 21)], ["Ben", laps(9, 21)]]),
+    race("Buggy A2-Main", [["Ben", laps(10, 20)], ["Ana", laps(10, 21)], ["Cy", laps(8, 21)]]),
+  ], {finals: [{class: "Buggy", main: "A", rows: legs.map(([racer, points, mains]) => ({racer, points, mains}))}]});
+  assert.deepEqual(kinds(readRaceDay(d)), []);   // 2+2, 3+1, 1+3: all 4, the order is a tie-break
+  d.finals[0].rows.forEach(r => delete r.mains);  // the column alone (2, 3, 1) goes against the order
+  assert.deepEqual(kinds(readRaceDay(d)), ["points_contradict_order"]);
+});
+
+test("a points page where more points is better: told by its legs (1st gets the most)", () => {
+  const rows = [["Ana", "256", ["1st (128pts) : 10/10:04.4", "1st (128pts) : 10/10:10.2"]], ["Ben", "236", ["2nd (118pts) : 10/10:06.4", "2nd (118pts) : 10/10:20.5"]],
+                ["Cy", "227", ["3rd (115pts) : 10/10:40.0", "4th (112pts) : 9/10:05.0"]]].map(([racer, points, mains]) => ({racer, points, mains}));
+  const d = day([race("Buggy A1-Main", [["Ana", laps(10, 20)], ["Ben", laps(10, 21)], ["Cy", laps(10, 22)]]), race("Buggy A2-Main", [["Ana", laps(10, 20)], ["Ben", laps(10, 21)], ["Cy", laps(9, 22)]])],
+    {finals: [{class: "Buggy", main: "A", rows}]});
+  assert.deepEqual(kinds(readRaceDay(d)), []);
+  assert.deepEqual(kinds(readRaceDay(d, {reading: {finish: {points_lower_better: true}}})), ["points_contradict_order"]);
+});
+
+// a class with an A-Main and knockout rounds
+const both = more => day([
+  race("Buggy A-Main", [["Ana", laps(10, 20)], ["Ben", laps(9, 21)]]),
+  race("Buggy 1/2 (Odd)", [["Cy", laps(20, 20)], ["Fay", laps(18, 22)]]),
+  race("Buggy 1/2 (Even)", [["Dee", laps(20, 20)], ["Eve", laps(19, 21)]]),
+  race("Buggy 1/1 Final", [["Dee", laps(40, 20)], ["Cy", laps(39, 20)]]),
+], more);
+const fr = (racer, place, result, r) => ({place: String(place), racer, result, race: r, class: "Buggy"});
+
+test("a main and knockout rounds: the main first by default, the knockout first with main_and_knockout, flagged", () => {
+  const out = readRaceDay(both());
+  assert.deepEqual(finish(cls(out)), ["Ana", "Ben", "Dee", "Cy", "Eve", "Fay"]);
+  const q = check(out, "main_and_knockout");
+  assert.deepEqual([q.main, q.run, q.racers, q.options, q.suggested, q.applied], ["A", "Buggy 1/1 Final", ["Ana", "Ben"], ["main_first", "knockout_first"], "knockout_first", "main_first"]);
+  assert.deepEqual(q.details, {mains: ["A"], main_racers: 2, main_minutes: 3.35, final_racers: 2, final_minutes: 13.35, final_results_page: "none"});
+  assert.deepEqual(finish(cls(readRaceDay(both(), {reading: {finish: {main_and_knockout: "knockout_first"}}}))), ["Dee", "Cy", "Eve", "Fay", "Ana", "Ben"]);
+});
+
+test("a main and knockout rounds: the Final Results page's order when it matches the race pages, else not used at all", () => {
+  const page = [fr("Dee", 1, "[1] 40/13:21.000", "Final"), fr("Cy", 2, "[2] 39/13:01.000", "Final"), fr("Ana", 3, "[1] 10/3:21.000", "A Main"),
+                fr("Ben", 4, "[2] 9/3:10.000", "A Main"), fr("Eve", 5, "19/6:21.000", "1/2 (Even)"), fr("Fay", 6, "18/6:17.000", "1/2 (Even)")];
+  const c = cls(readRaceDay(both({final_results: page})));
+  assert.deepEqual(c.finish.map(r => [r.racer, r.main]), [["Dee", "Final"], ["Cy", "Final"], ["Ana", "A"], ["Ben", "A"], ["Eve", "1/2"], ["Fay", "1/2"]]);
+  assert.equal(check(readRaceDay(both({final_results: page})), "main_and_knockout").applied, "final_results_page");
+  // a page that places someone who never ran the final, or the final in another order: not used, and nobody added from it
+  const wrong = [fr("Zed", 1, "[1] 21/23.986", "Final"), ...page.slice(1)];
+  const out = readRaceDay(both({final_results: wrong}));
+  assert.deepEqual(finish(cls(out)), ["Ana", "Ben", "Dee", "Cy", "Eve", "Fay"]);
+  assert.equal(check(out, "main_and_knockout").details.final_results_page, "does_not_match");
+  assert.match(check(out, "main_and_knockout").message, /Final Results page was not used/);
+  const swapped = [page[1], page[0], ...page.slice(2)];
+  assert.equal(check(readRaceDay(both({final_results: swapped})), "main_and_knockout").details.final_results_page, "does_not_match");
+});
+
+// ----- names -----
+test("names: rows named like a shop or club, a stand-in, or the track are flagged, and still read", () => {
+  const out = readRaceDay(day([race("Buggy A-Main", [["Ana Lind", laps(10, 20)], ["Millbrook Hobby Shop", laps(10, 21)], ["Car 12", laps(9, 21)],
+    ["Riverbend", laps(9, 22)], ["Team Rocket Racing", laps(8, 22)]])], {track: "Riverbend Raceway"}));
+  const q = out.checks.filter(c => c.type === "looks_like_not_a_racer");
+  assert.deepEqual(q.map(c => [c.racers[0], c.details.why, c.details.words]), [["Millbrook Hobby Shop", "words", ["hobby", "shop"]], ["Car 12", "stand_in", ["car 12"]],
+    ["Riverbend", "track", ["riverbend"]], ["Team Rocket Racing", "words", ["team", "racing"]]]);
+  assert.deepEqual([q[0].class, q[0].options, q[0].suggested, q[0].applied], [null, ["leave_out", "racer"], "leave_out", "racer"]);
+  assert.equal(finish(cls(out)).length, 5);
+  assert.equal(notARacer("Riverside RC Club", {source: "https://riverside.example.com/results"})?.why, "words");   // the organizer's word and a weak one
+  assert.equal(notARacer("Ana Lind", {track: "Riverbend Raceway"}), null);
+});
+
+test("names: two names on one day that look like one racer are flagged, never merged", () => {
+  const out = readRaceDay(day([
+    race("Buggy (Heat 1/2)", [["Ana Núñez", laps(6, 20)], ["Leo Park Not", laps(6, 21)], ["Mac Donald", laps(6, 22)], ["Alex M.", laps(6, 23)]]),
+    race("Buggy (Heat 2/2)", [["ANA NUNEZ", laps(6, 20.5)], ["Leo Park", laps(6, 21)], ["Leo Park Not", laps(6, 21.5)], ["MacDonald", laps(6, 22)], ["Alex V.", laps(6, 23)]]),
+  ]));
+  const q = out.checks.filter(c => c.type === "same_racer_twice").map(c => [[...c.racers].sort().join(" / "), c.details.how, c.details.same_race, c.suggested, c.applied]).sort();
+  assert.deepEqual(q, [["ANA NUNEZ / Ana Núñez", "accents", false, "same", "different"], ["Leo Park / Leo Park Not", "extra_word", true, "different", "different"],
+                       ["Mac Donald / MacDonald", "spacing", false, "same", "different"]]);
+  assert.equal(cls(out).speed.length, 8);   // nobody merged
+  assert.deepEqual(lookAlike("Bo Lind Jr", "Bo Lind"), null);                   // a family word: father and son
+  assert.deepEqual(lookAlike("Juan Perez", "Juan Peres"), {how: "letters", n: 1});
+  assert.equal(lookAlike("Juan Perez", "Juan Peres", {reading: {checks: {same_racer: {ways: ["accents"]}}}}), null);
+});
+
+test("checks: every one has the same fields, and its message is made from them", () => {
+  const out = readRaceDay(both({final_results: [fr("Zed", 1, "[1] 21/23.986", "Final")]}));
+  for (const c of out.checks) {
+    assert.deepEqual(Object.keys(c), ["type", "class", "main", "run", "racers", "details", "options", "suggested", "applied", "message"]);
+    assert.equal(c.message, checkMessage(c));
+    assert.ok(c.options.includes(c.suggested) && c.options.includes(c.applied));
+  }
+  const q = check(out, "main_and_knockout");
+  assert.match(checkMessage({...q, class: "Truck", applied: "knockout_first"}), /^Truck: .*The knockout's racers are placed first/);
+});
+
 // ----- speed orders -----
 test("speed: best three laps in a row from every race of the day, bad laps left out", () => {
   const out = readRaceDay(day([
@@ -269,7 +375,7 @@ test("speed: best three laps in a row from every race of the day, bad laps left 
 
 test("speed: racers with fewer than three laps in a row come after, by their best lap (or not at all)", () => {
   const d = day([race("Buggy A-Main", [["Ana", laps(8, 20)], ["Ben", laps(8, 21)], ["Cy", [22, 19]]])]);
-  assert.deepEqual(cls(readRaceDay(d)).speed.map(s => [s.racer, s.time, s.lap]), [["Ana", 60, null], ["Ben", 63, null], ["Cy", null, 19]]);
+  assert.deepEqual(cls(readRaceDay(d)).speed.map(s => [s.racer, s.time, s.lap_times, s.lap]), [["Ana", 60, [20, 20, 20], null], ["Ben", 63, [21, 21, 21], null], ["Cy", null, null, 19]]);
   assert.deepEqual(speed(cls(readRaceDay(d, {reading: {speed: {single_lap_fallback: false}}}))), ["Ana", "Ben"]);
 });
 

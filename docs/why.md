@@ -30,16 +30,22 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 **The finishing order** (`reading.finish`).
 
 - Mains connected by bump-ups are one order: A-Main, then B-Main (`mains`). A racer bumped up is placed by the higher main. One who was bumped up but didn't start it is placed last there with the laps of their lower main (`bumped_up_no_start`): they earned the spot.
-- A main run in legs follows its points page (`legs`, `points_page_order`). A page whose order contradicts its own points is flagged for a person (`points`); nothing is guessed. With no points page, the order is the total of places over the legs, a missed leg counting as the field plus one (`missed_leg_extra`), ties by laps (`legs_tie`).
+- A main run in legs follows its points page (`legs`, `points_page_order`). A page whose order contradicts its own points is flagged for a person (`points`); nothing is guessed. A pair of racers counts against the page only when every reading of its points agrees: the points column and, when the page shows each leg's points, their total. On LiveRC the column isn't always the total: on some pages it is the first leg's points only, on others the best legs after dropping the worst. A tie on points is no contradiction: the order between tied racers is the tie-break. Whether fewer points is better is read from the legs, where 1st place's points show it (`points_lower_better: "auto"`): some clubs give the winner the most. With no points page, the order is the total of places over the legs, a missed leg counting as the field plus one (`missed_leg_extra`), ties by laps (`legs_tie`).
 - A main uploaded twice: a mostly empty copy is a false start and is left out; two full copies are flagged.
 - A main with no laps at all wasn't timed: its racers go by their starting spot, which the heats set (`untimed_main`). A lower main with no laps under a timed one wasn't run.
 - Knockout rounds: the final's order, then each earlier round's racers who went no further, by laps and time.
+- A class with both a main and knockout rounds is flagged: the two don't say how they go together. The timing site's Final Results page is followed when it matches the race pages (everyone it places in a race ran in it, in that race's order). Otherwise the main comes first, as before, or the knockout (`main_and_knockout`). A Final Results page that doesn't match isn't used for that class at all: it once listed racers who ran in no race of the day.
 - Laps scored by hand (laps with no time) are placed by laps within their main.
 - Racers who made no main, when the timing site's Final Results page lists them with laps, come right after the mains as finishers, in that page's order (`final_results_page`): the site placed them from the day's qualifying, so they raced, and its order is the event's own.
 - Other racers who ran the heats but made no main, and racers who didn't start the main, come after the starters (`did_not_qualify`, `non_starters`): by their best starting spot, then their speed, then the timing site's ranking, then their fastest lap (`non_starter_order`). They don't go into the events' finishing order (see Results above). A racer with no laps all day is left out.
 - A night of timed rounds with no mains: ranked by the timing site's best 3 laps in a row (`no_mains`), or by our own best 3 when the site has none, or by laps when there are no times (flagged).
 - A main shared by two classes: each class's order holds only its own racers (`shared_races`).
 - A class with fewer than 2 racers gives no order (`min_racers`).
+
+**Things to check** (`reading.checks`). Each check says what we did, what we suggest and what else an organizer can answer; nothing is guessed silently and nothing is merged.
+
+- A row named like a shop, club or track isn't a racer: one business word (`business_words`: hobby, shop, raceway...), two weaker ones (`weak_words`: club, team, racing...), a weaker one with a word of the track's or organizer's name, a stand-in like "Car 12" (`stand_in`), or the track's or organizer's own name (`same_as_track_min_letters`). Timing sites list the shop's own transponder as a racer.
+- Two names on one day that look like one racer: only accents differ, only spaces, the same words in another order, a short first name, one extra word (not Jr, Sr...: `family_words`), or 1 letter different (names of 6+ letters) or 2 (12+), never in an initial ("Alex M." and "Alex V." are two people). Suggested "same", unless both ran in one race.
 
 ## Ratings
 

@@ -47,7 +47,7 @@ Spell each pilot's name the same way every time: the name is the pilot.
 
 ## Race day (JSON, for `readRaceDay`)
 
-Everything a timing site shows of one race day: every heat, main, leg and lap. `readRaceDay(day, rules)` turns it into each class's finishing order and speed order, ready for the events file above, plus a list of problems for an organizer to look at. It is the shape RacingRank's importer (`everything()`) reads off a timing site's pages.
+Everything a timing site shows of one race day: every heat, main, leg and lap. `readRaceDay(day, rules)` turns it into each class's finishing order and speed order, ready for the events file above, plus a list of things for an organizer to check. It is the shape RacingRank's importer (`everything()`) reads off a timing site's pages.
 
 ```json
 {
@@ -87,11 +87,65 @@ Everything a timing site shows of one race day: every heat, main, leg and lap. `
 | `date` | no | `YYYY-MM-DD`; copied to the events. |
 | `practice` | no | `true` for a practice night: a speed order only. |
 | `entries` | no | Who entered which class. With it, a main shared by two classes is split by class, and a heat's racers are matched to their class. |
-| `finals` | no | A points page for a main run in legs: `class`, `main` (the letter) and `rows` (`racer`, `points`) in the page's order. |
+| `finals` | no | A points page for a main run in legs: `class`, `main` (the letter) and `rows` (`racer`, `points`, and `mains`, each leg's result as the page shows it: `"2nd (2pts) : 28/10:14.513"`) in the page's order. |
 | `final_results` | no | The timing site's own final results of the day, per class, in its order: `racer`, `place`, `result`, `class`, and `race`, the race that placed them (`A Main`, `Final`, or `Qualified 9th` for a racer who made no main). Used to place racers who made no main (`reading.finish.final_results_page`). |
 | `fastest_laps_ranking` | no | The timing site's own ranking of the class (`racer`, `result`, `class`), in its order: used only when a class has no lap times, and for racers who didn't start the main. |
+| `organizer` | no | The organizer's name, besides `track` and the host name in `source`: a row named like them is not a racer. |
 
 Other fields are ignored. Every number and choice in the reading is in the rule set's `reading` section; `docs/why.md` says why each one is there.
+
+### What comes out
+
+```json
+{
+  "date": "2025-01-11", "name": "Club race 1", "track": "Example raceway",
+  "classes": [{
+    "class": "Buggy",
+    "finish": [{"racer": "Ava Lindqvist", "place": 1, "main": "A", "laps": 17, "time": 302.1, "started": true},
+               {"racer": "Bruno Okafor", "place": null, "main": "A", "laps": 0, "time": null, "started": false}],
+    "speed": [{"racer": "Ava Lindqvist", "place": 1, "time": 52.31, "lap_times": [17.41, 17.45, 17.45], "lap": null, "race": "Buggy A-Main"}],
+    "notes": ["did not start the final, placed after its starters: 1 by grid"]
+  }],
+  "events": [{"date": "2025-01-11", "class": "Buggy", "finish": [["Ava Lindqvist", 1]], "speed": [["Ava Lindqvist", 1]]}],
+  "checks": [{"type": "same_racer_twice", "class": null, "main": null, "run": null, "racers": ["Ava Lindqvist", "AVA LINDQVIST NOT"],
+              "details": {"how": "extra_word", "n": 3, "word": "not", "same_race": false, "classes": [["Buggy"], ["Buggy"]]},
+              "options": ["same", "different"], "suggested": "same", "applied": "different",
+              "message": "\"Ava Lindqvist\" and \"AVA LINDQVIST NOT\" may be one racer: one name has an extra word (\"not\")."}]
+}
+```
+
+- `finish`: best first. `main` is the main's letter, `"Final"` or `"1/2"` for knockout rounds, or `null` for a racer who made no main. `laps` is how many laps; `time` in seconds (on a night with no mains, `laps` is null and `time` is the best laps in a row). Racers who didn't start come last with `started: false` and `place: null`: they aren't in the finishing order.
+- `speed`: `time` is the best run of laps in a row and `lap_times` those laps; racers with no such run come after with only `lap`, their best lap. `short_run: true` marks a short run on a practice night.
+- `notes`: what the reading did, in words, for each class.
+- `checks`: what a person should check. Nothing is changed because of them, except as `applied` says.
+
+| Check field | What it is |
+|---|---|
+| `type` | What it is about (below). Stable: a page can ask its own question for each type. |
+| `class` | The class, or `null` for a check about names. |
+| `main` | The main's letter (or `"Final"`), when it is about one main. |
+| `run` | The race's name, when it is about one race. |
+| `racers` | The racers it is about, as the timing site writes them. |
+| `details` | The facts behind it, per type (below). |
+| `options` | Every answer an organizer can give. |
+| `suggested` | The answer we think is right. |
+| `applied` | The answer the orders already follow. When the organizer's answer is another, the page changes the order (most answers match a rule setting, so reading again with that setting gives the order). |
+| `message` | One plain English sentence made from the fields above (`checkMessage(check)` makes it again, so a page can write its own in any language). |
+
+| `type` | `options` | `details` |
+|---|---|---|
+| `racers_made_no_main` | `after_mains`, `with_non_starters`, `leave_out` (`reading.finish.did_not_qualify`) | `source`: `final_results_page` or `heats`; `counted`: in the finishing order or not; `from`, `to`: their places (`null` when not counted) |
+| `no_mains` | `finish`, `speed_only` | `by`: `site_best_run`, `own_best_run` or `laps` (no positions or lap times); `day_has_mains`; `run_laps` |
+| `looks_like_not_a_racer` | `leave_out`, `racer` | `why`: `words` (shop or club words), `stand_in` (`Car 12`) or `track` (the track's or organizer's name); `words`; `classes` |
+| `same_racer_twice` | `same`, `different` (never merged: `applied` is always `different`) | `how`: `accents`, `spacing`, `order`, `short_first`, `extra_word` (with `word`) or `letters`; `n`, letters different; `same_race`: both ran in one race (suggested `different`); `classes`: each name's classes |
+| `points_contradict_order` | `page`, `points` (`reading.finish.points`) | `lower_better`; `against`: the pairs `[above, below]` placed against their points; `rows`: each racer's `points`, `legs` (each leg's points) and `leg_total` |
+| `main_and_knockout` | `final_results_page` (only when it matches the race pages), `main_first`, `knockout_first` (`reading.finish.main_and_knockout`) | `mains`; `main_racers`, `main_minutes` (the first main); `final_racers`, `final_minutes` (the knockout final); `final_results_page`: `followed`, `does_not_match` or `none` |
+| `main_twice` | `as_read`, `fix_by_hand` | `pages` |
+| `legs_by_places` | `as_read`, `fix_by_hand` | `legs` |
+| `main_no_laps`, `main_not_timed`, `untimed_main_no_qualifying` | `as_read`, `fix_by_hand` | `grid` (`main_not_timed`: whether it had a starting grid) |
+| `listed_twice` | `as_read`, `fix_by_hand` | |
+
+The word lists and limits behind the name checks are in `reading.checks`.
 
 ## Spreadsheet (CSV)
 

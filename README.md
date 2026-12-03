@@ -37,7 +37,7 @@ It's one JavaScript file with no dependencies (`js/racerank.js`, installable as 
 |---|---|
 | `Ranking`, `byClass`, `overall` | Ratings and ranking lists: per class, or one overall list for a whole discipline; visitors rated one way |
 | `speedOrder`, `finishingOrder`, `practiceNight` | Turning timing into results: the speed order, the finishing order, practice nights |
-| `readRaceDay`, `realLaps`, `missedLoops` | Reading a whole race day (every heat, main, leg and lap) into each class's results, with the problems for an organizer to look at |
+| `readRaceDay`, `realLaps`, `missedLoops`, `checkMessage` | Reading a whole race day (every heat, main, leg and lap) into each class's results, with the things an organizer should check, each with a suggested answer |
 | `season`, `finalsFromEvents`, `placePoints`, `counted` | Season championships: points, dropped results, tie-breaks |
 | `seasonForecast` | Each pilot's chance of the title and the podium, mid-season |
 | `seasonLevels`, `seasonAwards` | Driver of the Year, Overall Champion, Rookie of the Year, Most Improved |
