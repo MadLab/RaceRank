@@ -1,8 +1,8 @@
 # RaceRank
 
-Ratings, rankings, championships and season awards for racing: RC cars, FPV drones, sim racing, or any sport where many people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
+Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
 
-**Try it in your browser:** [madlab.github.io/RaceRank](https://madlab.github.io/RaceRank/). Paste results, get rankings, championships and awards. Nothing is uploaded.
+**Try it in your browser:** [madlab.github.io/RaceRank](https://madlab.github.io/RaceRank/). Keep your results in the spreadsheet template (a tab per season and class), open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
 
 Made by [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
 
@@ -94,7 +94,9 @@ It comes in two versions that give the same results: Python (`racerank/`) and Ja
 
 ## How to use it
 
-**By hand, with a spreadsheet.** Put your results in a CSV file (one row per pilot per result; see [docs/format.md](docs/format.md)) and run:
+**With a spreadsheet, no code.** Download the template from [the playground page](https://madlab.github.io/RaceRank/), fill it in, and open it there.
+
+**By hand, from the command line.** Put your results in a CSV file (one row per pilot per result; see [docs/format.md](docs/format.md)) and run:
 
 ```bash
 python3 -m racerank my_results.csv --as-of 2025-12-31
@@ -183,6 +185,14 @@ To try the playground page locally:
 ```bash
 mkdir -p _site && cp web/* _site/ && cp -r js examples _site/ && python3 -m http.server -d _site
 ```
+
+## See it in use
+
+[RaceRank CR](https://racerankcr.com) is built on RaceRank: rankings, championships with title forecasts, season awards, a page for every racer, head-to-head rivalries and share images, for RC cars, sim racing and FPV drones in Costa Rica. It shows what a full site can do with RaceRank.
+
+## Please link back
+
+If you use RaceRank on a site or in an app, please keep a link to [madlab.com](https://madlab.com) and to [this repository](https://github.com/MadLab/RaceRank), for example in the footer: "Rankings by RaceRank, made by MadLab". It isn't required, but it helps more people find RaceRank, use it and help improve it.
 
 ## Licence
 

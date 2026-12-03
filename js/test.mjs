@@ -20,6 +20,8 @@ for (const n of ["compute_default", "compute_classic"]) {
 { const {input: i, output: o} = V("forecast");
   const js = R.seasonForecast(i.standings, i.ratings, i.races_left, i.races_held);
   for (const p of Object.keys(o)) { close(js[p].title, o[p].title, `forecast.${p}.title`, 0.06); close(js[p].podium, o[p].podium, `forecast.${p}.podium`, 0.06); } }
+{ const {input: i, output: o} = V("workbook"), js = R.readTabs(i);
+  close({events: js.events, visitors: js.visitors, rules: js.rules, as_of: js.asOf ?? null, site: js.site, tabs: js.tabs}, o, "workbook", 0); }
 { const {input: i, output: o} = V("win_chance");
   i.forEach((p, k) => { close(R.winChance(...p), o[k][0], `win_chance[${k}]`, 1e-9); close(R.shown(R.winChance(...p)), o[k][1], `shown[${k}]`, 0); }); }
 console.log(fails ? `${fails} differences` : "JavaScript matches Python on every shared test case");

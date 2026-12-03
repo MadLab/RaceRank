@@ -12,8 +12,10 @@ added, so an unbeaten season still has a finite level.
   year, the best level. A title, so the fastest pilot who skipped the finals
   doesn't win it. Never shared.
 - Rookie of the Year: the best level among pilots in their first 3 years
-  with fewer than 24 races before that season. Nobody wins it twice. Rookies
-  less than 50 points behind the best share it, up to 3.
+  with fewer than 24 races before that season. Pilots already racing in the
+  first year of the records can't win it: nobody can tell when they
+  started. Nobody wins it twice. Rookies less than 50 points behind the
+  best share it, up to 3.
 - Most Improved: this year's level minus the pilot's best earlier full
   season (6+ races), so only a level never reached before counts, not a
   rebound. That year's Driver of the Year and Rookie of the Year are left
@@ -60,6 +62,7 @@ def season_awards(levels, races, champions=None, rules=None):
     ROOKIE_YEARS, ROOKIE_BEFORE, ROOKIE_SHARE, ROOKIE_MAX = a["rookie_years"], a["rookie_races_before"], a["rookie_share_points"], a["rookie_max_winners"]
     IMPROVED_SHARE, IMPROVED_MAX = a["improved_share_points"], a["improved_max_winners"]
     out, rookie_won, first = {}, set(), None
+    start = min((min(ys) for ys in races.values() if ys), default=None)  # the first year of the records
     for y in sorted(levels):
         lv = levels[y]
         cands = [p for p in lv if races[p].get(y, 0) >= MIN_RACES]
@@ -73,7 +76,7 @@ def season_awards(levels, races, champions=None, rules=None):
             first = first or y
         before = {p: sum(n for yy, n in races[p].items() if yy < y) for p in cands}
         rk = [p for p in cands if p not in rookie_won and before[p] < ROOKIE_BEFORE
-              and int(y) - int(min(races[p])) < ROOKIE_YEARS]
+              and int(y) - int(min(races[p])) < ROOKIE_YEARS and min(races[p]) != start]
         if first and y > first and rk:  # from the year after the first Driver of the Year: before that, nobody can tell who is new
             ro = order(rk)
             res["rookie_of_the_year"] = [p for p in ro if round(lv[ro[0]]) - round(lv[p]) < ROOKIE_SHARE][:ROOKIE_MAX]

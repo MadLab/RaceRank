@@ -41,6 +41,11 @@ def vectors():
                          "output": season_forecast(so_far, ratings, 8, 7)}
     pairs = [(1900, 60, 1700, 80), (1500, 200, 1500, 200), (1600, 120, 1800, 70)]
     cases["win_chance"] = {"input": pairs, "output": [[predict.win_chance(*p), predict.shown(predict.win_chance(*p))] for p in pairs]}
+    import openpyxl
+    from racerank.io import read_tabs, iso_date
+    wb = openpyxl.load_workbook(os.path.join(ROOT, "examples", "racerank-example.xlsx"), data_only=True)
+    tabs = {ws.title: [[iso_date(x) if hasattr(x, "year") else x for x in r] for r in ws.iter_rows(values_only=True)] for ws in wb.worksheets}
+    cases["workbook"] = {"input": tabs, "output": read_tabs(tabs)}
     for name, c in cases.items():
         with open(os.path.join(ROOT, "tests", "vectors", name + ".json"), "w", encoding="utf-8") as f:
             json.dump(c, f, indent=1, ensure_ascii=False)

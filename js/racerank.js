@@ -319,6 +319,7 @@ export function seasonLevels(events, rules, visitors = []) {
 /** Driver of the Year, Overall Champion, Rookie of the Year and Most Improved for every year (winners only). */
 export function seasonAwards(levels, races, champions = {}, rules) {
   const a = loadRules(rules).awards, out = {}, rookieWon = new Set(), rnd = Math.round; let first = null;
+  const firstYear = p => Object.keys(races[p]).sort()[0], start = Object.keys(races).map(firstYear).filter(Boolean).sort()[0];
   for (const y of Object.keys(levels).sort()) {
     const lv = levels[y], cands = Object.keys(lv).filter(p => (races[p][y] || 0) >= a.min_races), res = {};
     const order = ps => [...ps].sort((p, q) => rnd(lv[q]) - rnd(lv[p]) || races[q][y] - races[p][y] || (p < q ? -1 : p > q ? 1 : 0));
@@ -328,7 +329,7 @@ export function seasonAwards(levels, races, champions = {}, rules) {
       first ||= y;
     }
     const before = Object.fromEntries(cands.map(p => [p, Object.entries(races[p]).filter(([yy]) => yy < y).reduce((s, [, n]) => s + n, 0)]));
-    const rk = cands.filter(p => !rookieWon.has(p) && before[p] < a.rookie_races_before && +y - +Object.keys(races[p]).sort()[0] < a.rookie_years);
+    const rk = cands.filter(p => !rookieWon.has(p) && before[p] < a.rookie_races_before && +y - +firstYear(p) < a.rookie_years && firstYear(p) !== start);
     if (first && y > first && rk.length) {
       const ro = order(rk); res.rookie_of_the_year = ro.filter(p => rnd(lv[ro[0]]) - rnd(lv[p]) < a.rookie_share_points).slice(0, a.rookie_max_winners);
       res.rookie_of_the_year.forEach(p => rookieWon.add(p));
@@ -378,4 +379,83 @@ export function compute(events, asOf, rules, visitors = []) {
   const [levels, races] = seasonLevels(events, rules, visitors);
   out.awards = seasonAwards(levels, races, champs, rules);
   return out;
+}
+
+// ---------- workbooks ----------
+
+/** A spreadsheet date (text, Date, or a serial day number) as YYYY-MM-DD. */
+export function isoDate(v) {
+  if (v instanceof Date) return `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, "0")}-${String(v.getDate()).padStart(2, "0")}`;
+  if (typeof v === "number" && v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 864e5)).toISOString().slice(0, 10);
+  const s = String(v ?? "").trim(), m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : s;
+}
+
+/**
+ * Events from a workbook: {tab name: rows (arrays of cells)}. See docs/format.md.
+ * - Results tabs have a header row with date, pilot and finish (or qualifying); optional: fastest lap, class, event.
+ *   The class is the tab's name without its year ("2026 Buggy" is Buggy) unless the tab has a class column.
+ * - The racer column may be called racer, pilot, driver, rider, runner, athlete or name.
+ * - A "Racers" tab (or Pilots, Drivers, Riders, Runners, Athletes): racer, visitor (x), also written as (other spellings, comma-separated).
+ * - A "Settings" tab: setting, value. "rule set", "as of", any rule such as championship.max_counted, and the
+ *   club site's details (SITE_SETTINGS): club name, sport, language, colour, logo, web address.
+ * Returns {events, visitors, rules, asOf, site: {name, sport, language, colour, logo, address}, tabs: [{name, class, races, rows}]}.
+ */
+export const SITE_SETTINGS = {"club name": "name", sport: "sport", language: "language", colour: "colour", color: "colour", logo: "logo", "web address": "address"};
+
+export function readTabs(tabs) {
+  const low = x => String(x ?? "").trim().toLowerCase(), yes = x => x === true || /^(x|yes|y|1|true)$/i.test(String(x ?? "").trim());
+  const names = Object.keys(tabs), find = (...n) => names.find(t => n.includes(low(t)));
+  const WHO = ["racer", "pilot", "driver", "rider", "runner", "athlete", "name"], who = h => WHO.map(n => h.indexOf(n)).find(i => i >= 0) ?? -1;
+  const alias = {}, visitors = new Set(), settings = {rules: "default", changes: {}, site: {}};
+  const pt = find("racers", "pilots", "drivers", "riders", "runners", "athletes");
+  if (pt) {
+    const [h, ...rows] = tabs[pt], c = n => h.map(low).indexOf(n);
+    for (const r of rows) {
+      const p = String(r[who(h.map(low))] ?? "").trim(); if (!p) continue;
+      if (c("visitor") >= 0 && yes(r[c("visitor")])) visitors.add(p);
+      if (c("also written as") >= 0) String(r[c("also written as")] ?? "").split(",").map(s => s.trim()).filter(Boolean).forEach(a => alias[a.toLowerCase()] = p);
+    }
+  }
+  const st = find("settings");
+  if (st) for (const [k0, v] of tabs[st].slice(1)) {
+    const k = low(k0); if (!k || k.startsWith("#") || v === "" || v == null) continue;
+    if (k === "rule set") settings.rules = String(v).trim();
+    else if (k === "as of") settings.asOf = isoDate(v);
+    else if (SITE_SETTINGS[k]) settings.site[SITE_SETTINGS[k]] = String(v).trim();
+    else if (k.includes(".")) {
+      let val = v; if (typeof v === "string" && /^[\[{]/.test(v.trim())) val = JSON.parse(v);
+      const path = k.split("."); let o = settings.changes;
+      path.slice(0, -1).forEach(p => o = o[p] ||= {}); o[path.at(-1)] = val;
+    }
+  }
+  const events = new Map(), read = [];
+  for (const name of names) {
+    const rows = tabs[name] || [], hi = rows.findIndex(r => r && r.some(x => low(x) === "date") && who(r.map(low)) >= 0);
+    if (hi < 0) continue;
+    const h = rows[hi].map(low), c = (...n) => n.map(x => h.indexOf(x)).find(i => i >= 0) ?? -1;
+    const cD = c("date"), cP = who(h), cF = c("finish"), cQ = c("qualifying", "speed"), cL = c("fastest lap", "fastest"), cC = c("class"), cE = c("event"), cV = c("visitor");
+    if (cF < 0 && cQ < 0) continue;
+    const tabClass = String(name).replace(/(^|\s)(19|20)\d\d(\s|$)/, " ").trim();
+    const info = {name, class: tabClass, races: new Set(), rows: 0};
+    for (const r of rows.slice(hi + 1)) {
+      if (!r) continue;
+      const date = isoDate(r[cD]); let pilot = String(r[cP] ?? "").trim();
+      if (!/^\d{4}-\d\d-\d\d$/.test(date) || !pilot) continue;
+      pilot = alias[pilot.toLowerCase()] || pilot;
+      const cls = cC >= 0 && String(r[cC] ?? "").trim() ? String(r[cC]).trim() : tabClass, ev = cE >= 0 ? String(r[cE] ?? "").trim() : "";
+      const key = [date, cls, ev].join("\u0000");
+      if (!events.has(key)) events.set(key, {date, ...(cls ? {class: cls} : {}), ...(ev ? {event: ev} : {})});
+      const e = events.get(key), f = parseInt(r[cF], 10), q = parseInt(r[cQ], 10);
+      if (!isNaN(f)) (e.finish ||= []).push([pilot, f]);
+      if (!isNaN(q)) (e.speed ||= []).push([pilot, q]);
+      if (cL >= 0 && yes(r[cL])) e.fastest = pilot;
+      if (cV >= 0 && yes(r[cV])) visitors.add(pilot);
+      info.races.add(key); info.rows++;
+    }
+    read.push({...info, races: info.races.size});
+  }
+  for (const e of events.values()) for (const k of ["finish", "speed"]) if (e[k]) e[k].sort((a, b) => a[1] - b[1]);
+  const list = [...events.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(x => x[1]);
+  return {events: list, visitors: [...visitors], rules: merge(loadRules(settings.rules), settings.changes), asOf: settings.asOf, site: settings.site, tabs: read};
 }

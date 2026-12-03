@@ -1,0 +1,9999 @@
+{
+ "input": {
+  "Read me": [
+   [
+    "RaceRank results workbook"
+   ],
+   [
+    "Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once."
+   ],
+   [
+    null
+   ],
+   [
+    "How to use it"
+   ],
+   [
+    "1. Put each season and class on its own tab, named like \"2026 Open\". Add a tab whenever a new season or class starts."
+   ],
+   [
+    "2. One row per racer per race: the date, the racer's name and their finishing place."
+   ],
+   [
+    "3. Open the RaceRank page, open this file (or paste its Google Sheet link), and download your rankings, championship tables and awards, with images to share."
+   ],
+   [
+    null
+   ],
+   [
+    "The columns of a season tab"
+   ],
+   [
+    "date: the race day, such as 2026-03-14. Every row of one race has the same date."
+   ],
+   [
+    "racer: the racer's name. Spell it the same way every time, or list other spellings on the Racers tab."
+   ],
+   [
+    "finish: the finishing place, 1 for the winner. Equal places are a tie. Leave it empty for someone who didn't start."
+   ],
+   [
+    "qualifying: optional. The place on pace or in qualifying, 1 for the fastest. It counts as a second result."
+   ],
+   [
+    "fastest lap: optional. An x for the racer with the race's fastest lap or time; it's worth a championship point."
+   ],
+   [
+    null
+   ],
+   [
+    "The other tabs"
+   ],
+   [
+    "Racers: optional. Mark visitors from outside your club with an x (they're rated, but don't score championship points or move your racers' ratings), and list other spellings of a name."
+   ],
+   [
+    "Settings: your club's name, sport, language, colour, logo and web address (the same settings your club's RaceRank site uses), which rules to use, and changes to single rules. All optional."
+   ],
+   [
+    null
+   ],
+   [
+    "In the example, the club, the racers and every result are made up."
+   ],
+   [
+    null
+   ],
+   [
+    "RaceRank is free and open source, made by MadLab. If you share the results online, please link to RaceRank and MadLab, so more people can find it, use it and help improve it."
+   ],
+   [
+    "https://madlab.github.io/RaceRank/"
+   ],
+   [
+    "https://github.com/MadLab/RaceRank"
+   ],
+   [
+    "https://madlab.com"
+   ]
+  ],
+  "2026 Masters": [
+   [
+    "date",
+    "racer",
+    "finish",
+    "qualifying",
+    "fastest lap"
+   ],
+   [
+    "2026-01-24",
+    "Greta Holm",
+    1,
+    3,
+    "x"
+   ],
+   [
+    "2026-01-24",
+    "Jonah Reyes",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Lena Fischer",
+    3,
+    4,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Milo Grant",
+    4,
+    7,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Kai Moreno",
+    5,
+    6,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Ava Lindqvist",
+    6,
+    2,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Nora Pike",
+    7,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Ava Lindqvist",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Milo Grant",
+    2,
+    4,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Jonah Reyes",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2026-02-14",
+    "Nora Pike",
+    4,
+    3,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Jonah Reyes",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2026-03-07",
+    "Greta Holm",
+    2,
+    4,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Kai Moreno",
+    3,
+    5,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Lena Fischer",
+    4,
+    2,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Nora Pike",
+    5,
+    3,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Jonah Reyes",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2026-04-18",
+    "Lena Fischer",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Kai Moreno",
+    3,
+    3,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Lena Fischer",
+    1,
+    3,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Nora Pike",
+    2,
+    5,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Jonah Reyes",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2026-05-09",
+    "Kai Moreno",
+    4,
+    4,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Ava Lindqvist",
+    5,
+    2,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Milo Grant",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Greta Holm",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Lena Fischer",
+    2,
+    3,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Jonah Reyes",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2026-05-30",
+    "Milo Grant",
+    4,
+    5,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Kai Moreno",
+    5,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Greta Holm",
+    1,
+    3,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Jonah Reyes",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2026-06-20",
+    "Ava Lindqvist",
+    3,
+    2,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Kai Moreno",
+    4,
+    4,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Milo Grant",
+    5,
+    5,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Nora Pike",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Ava Lindqvist",
+    1,
+    3,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Lena Fischer",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Kai Moreno",
+    3,
+    2,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Greta Holm",
+    4,
+    4,
+    "x"
+   ],
+   [
+    "2026-07-11",
+    "Milo Grant",
+    5,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Lena Fischer",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Greta Holm",
+    2,
+    3,
+    "x"
+   ],
+   [
+    "2026-08-01",
+    "Kai Moreno",
+    3,
+    4,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Jonah Reyes",
+    4,
+    1,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Ava Lindqvist",
+    1,
+    3,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Kai Moreno",
+    2,
+    5,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Lena Fischer",
+    3,
+    2,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Jonah Reyes",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2026-08-22",
+    "Milo Grant",
+    5,
+    4,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Nora Pike",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Ava Lindqvist",
+    1,
+    4,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Greta Holm",
+    2,
+    3,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Kai Moreno",
+    3,
+    6,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Jonah Reyes",
+    4,
+    1,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Lena Fischer",
+    5,
+    2,
+    "x"
+   ],
+   [
+    "2026-09-12",
+    "Milo Grant",
+    6,
+    5,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Nora Pike",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Ava Lindqvist",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Jonah Reyes",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Lena Fischer",
+    3,
+    3,
+    "x"
+   ],
+   [
+    "2026-10-03",
+    "Kai Moreno",
+    4,
+    4,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Nora Pike",
+    5,
+    6,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Milo Grant",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Jonah Reyes",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2026-10-24",
+    "Lena Fischer",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Milo Grant",
+    3,
+    3,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Nora Pike",
+    4,
+    4,
+    null
+   ]
+  ],
+  "2026 Open": [
+   [
+    "date",
+    "racer",
+    "finish",
+    "qualifying",
+    "fastest lap"
+   ],
+   [
+    "2026-01-24",
+    "Chloe Marsh",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2026-01-24",
+    "Hugo Brenner",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Bruno Okafor",
+    3,
+    7,
+    null
+   ],
+   [
+    "2026-01-24",
+    "G. Holm",
+    4,
+    5,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Iris Calder",
+    5,
+    3,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Ava Lindqvist",
+    6,
+    4,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Elena Brightwater",
+    7,
+    6,
+    null
+   ],
+   [
+    "2026-01-24",
+    "Dario Venn",
+    8,
+    8,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Hugo Brenner",
+    1,
+    3,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Iris Calder",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2026-02-14",
+    "Greta Holm",
+    3,
+    1,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Ava Lindqvist",
+    4,
+    5,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Dario Venn",
+    6,
+    8,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Bruno Okafor",
+    7,
+    6,
+    null
+   ],
+   [
+    "2026-02-14",
+    "Felix Ward",
+    8,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Greta Holm",
+    1,
+    6,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Ava Lindqvist",
+    2,
+    5,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Iris Calder",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2026-03-07",
+    "Elena Brightwater",
+    4,
+    3,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Hugo Brenner",
+    5,
+    4,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Chloe Marsh",
+    6,
+    2,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Dario Venn",
+    7,
+    8,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Felix Ward",
+    8,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Chloe Marsh",
+    1,
+    4,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Elena Brightwater",
+    2,
+    7,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Nico Varga",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2026-03-28",
+    "Greta Holm",
+    4,
+    2,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Iris Calder",
+    5,
+    3,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Ava Lindqvist",
+    6,
+    5,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Hugo Brenner",
+    7,
+    6,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Bruno Okafor",
+    8,
+    8,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Felix Ward",
+    9,
+    10,
+    null
+   ],
+   [
+    "2026-03-28",
+    "Dario Venn",
+    10,
+    9,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Hugo Brenner",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Iris Calder",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2026-04-18",
+    "Elena Brightwater",
+    3,
+    3,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Bruno Okafor",
+    4,
+    4,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Felix Ward",
+    5,
+    6,
+    null
+   ],
+   [
+    "2026-04-18",
+    "Dario Venn",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Chloe Marsh",
+    1,
+    1,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Greta Holm",
+    2,
+    3,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Iris Calder",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2026-05-09",
+    "Ava Lindqvist",
+    4,
+    4,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Bruno Okafor",
+    5,
+    5,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Felix Ward",
+    6,
+    7,
+    null
+   ],
+   [
+    "2026-05-09",
+    "Dario Venn",
+    7,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Chloe Marsh",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Greta Holm",
+    2,
+    4,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Iris Calder",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2026-05-30",
+    "Elena Brightwater",
+    4,
+    6,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Dario Venn",
+    5,
+    8,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Hugo Brenner",
+    6,
+    3,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Ava Lindqvist",
+    7,
+    5,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Felix Ward",
+    8,
+    9,
+    null
+   ],
+   [
+    "2026-05-30",
+    "Bruno Okafor",
+    9,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Nico Varga",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2026-06-20",
+    "Chloe Marsh",
+    2,
+    4,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Iris Calder",
+    3,
+    2,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Ava Lindqvist",
+    4,
+    6,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Hugo Brenner",
+    5,
+    3,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Greta Holm",
+    6,
+    5,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Dario Venn",
+    7,
+    8,
+    null
+   ],
+   [
+    "2026-06-20",
+    "Bruno Okafor",
+    8,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Ava Lindqvist",
+    1,
+    1,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Greta Holm",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2026-07-11",
+    "Hugo Brenner",
+    3,
+    3,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Bruno Okafor",
+    4,
+    4,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Dario Venn",
+    5,
+    5,
+    null
+   ],
+   [
+    "2026-07-11",
+    "Felix Ward",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Iris Calder",
+    1,
+    3,
+    "x"
+   ],
+   [
+    "2026-08-01",
+    "Ava Lindqvist",
+    2,
+    4,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Chloe Marsh",
+    3,
+    1,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Bruno Okafor",
+    4,
+    5,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Greta Holm",
+    5,
+    2,
+    null
+   ],
+   [
+    "2026-08-01",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Chloe Marsh",
+    1,
+    3,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Iris Calder",
+    2,
+    1,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Hugo Brenner",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2026-08-22",
+    "Elena Brightwater",
+    4,
+    5,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Ava Lindqvist",
+    5,
+    4,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    "2026-08-22",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Ava Lindqvist",
+    1,
+    2,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Elena Brightwater",
+    2,
+    4,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Hugo Brenner",
+    3,
+    3,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Chloe Marsh",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2026-09-12",
+    "Bruno Okafor",
+    5,
+    5,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Felix Ward",
+    6,
+    6,
+    null
+   ],
+   [
+    "2026-09-12",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Iris Calder",
+    1,
+    1,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Hugo Brenner",
+    2,
+    5,
+    "x"
+   ],
+   [
+    "2026-10-03",
+    "Ava Lindqvist",
+    3,
+    4,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Chloe Marsh",
+    4,
+    2,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Greta Holm",
+    5,
+    3,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Dario Venn",
+    6,
+    8,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Bruno Okafor",
+    7,
+    7,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Elena Brightwater",
+    8,
+    6,
+    null
+   ],
+   [
+    "2026-10-03",
+    "Felix Ward",
+    9,
+    9,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Hugo Brenner",
+    1,
+    1,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Greta Holm",
+    2,
+    2,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Ava Lindqvist",
+    3,
+    5,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Chloe Marsh",
+    4,
+    3,
+    "x"
+   ],
+   [
+    "2026-10-24",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Felix Ward",
+    6,
+    7,
+    null
+   ],
+   [
+    "2026-10-24",
+    "Bruno Okafor",
+    7,
+    6,
+    null
+   ]
+  ],
+  "2025 Masters": [
+   [
+    "date",
+    "racer",
+    "finish",
+    "qualifying",
+    "fastest lap"
+   ],
+   [
+    "2025-01-25",
+    "Jonah Reyes",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Ava Lindqvist",
+    2,
+    4,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Lena Fischer",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2025-01-25",
+    "Kai Moreno",
+    4,
+    3,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Nora Pike",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Milo Grant",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Lena Fischer",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2025-02-15",
+    "Jonah Reyes",
+    2,
+    1,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Kai Moreno",
+    4,
+    4,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Nora Pike",
+    5,
+    6,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Milo Grant",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Kai Moreno",
+    1,
+    4,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Ava Lindqvist",
+    2,
+    5,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Lena Fischer",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2025-03-08",
+    "Jonah Reyes",
+    4,
+    1,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Greta Holm",
+    5,
+    3,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Nora Pike",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Kai Moreno",
+    1,
+    4,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Jonah Reyes",
+    2,
+    2,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Milo Grant",
+    3,
+    5,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Lena Fischer",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2025-03-29",
+    "Ava Lindqvist",
+    5,
+    3,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Lena Fischer",
+    1,
+    2,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Nora Pike",
+    2,
+    6,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Kai Moreno",
+    4,
+    4,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Jonah Reyes",
+    5,
+    1,
+    "x"
+   ],
+   [
+    "2025-04-19",
+    "Milo Grant",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Ava Lindqvist",
+    1,
+    3,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Jonah Reyes",
+    2,
+    1,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Lena Fischer",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2025-05-10",
+    "Nora Pike",
+    4,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Lena Fischer",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Jonah Reyes",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2025-05-31",
+    "Nora Pike",
+    4,
+    5,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Milo Grant",
+    5,
+    6,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Kai Moreno",
+    6,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-06-21",
+    "Ava Lindqvist",
+    1,
+    2,
+    null
+   ],
+   [
+    "2025-06-21",
+    "Greta Holm",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2025-06-21",
+    "Kai Moreno",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-06-21",
+    "Milo Grant",
+    4,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Lena Fischer",
+    1,
+    3,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Greta Holm",
+    2,
+    2,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Jonah Reyes",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2025-07-12",
+    "Kai Moreno",
+    4,
+    4,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Nora Pike",
+    5,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Jonah Reyes",
+    1,
+    3,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Lena Fischer",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2025-08-02",
+    "Kai Moreno",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Greta Holm",
+    4,
+    1,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Nora Pike",
+    5,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Jonah Reyes",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Ava Lindqvist",
+    2,
+    4,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Greta Holm",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Lena Fischer",
+    4,
+    2,
+    "x"
+   ],
+   [
+    "2025-08-23",
+    "Milo Grant",
+    5,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Jonah Reyes",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2025-09-13",
+    "Lena Fischer",
+    2,
+    1,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Kai Moreno",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Milo Grant",
+    4,
+    3,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Jonah Reyes",
+    1,
+    2,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Ava Lindqvist",
+    2,
+    5,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Lena Fischer",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2025-10-04",
+    "Kai Moreno",
+    4,
+    3,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Greta Holm",
+    5,
+    4,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Nora Pike",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Lena Fischer",
+    1,
+    3,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Nora Pike",
+    2,
+    5,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Ava Lindqvist",
+    3,
+    2,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Jonah Reyes",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2025-11-15",
+    "Kai Moreno",
+    5,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Lena Fischer",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Kai Moreno",
+    2,
+    4,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Jonah Reyes",
+    4,
+    2,
+    "x"
+   ],
+   [
+    "2025-12-06",
+    "Milo Grant",
+    5,
+    5,
+    null
+   ]
+  ],
+  "2025 Open": [
+   [
+    "date",
+    "racer",
+    "finish",
+    "qualifying",
+    "fastest lap"
+   ],
+   [
+    "2025-01-25",
+    "Ava Lindqvist",
+    1,
+    4,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Bruno Okafor",
+    2,
+    6,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Chloe Marsh",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2025-01-25",
+    "Greta Holm",
+    4,
+    2,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Hugo Brenner",
+    5,
+    3,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Elena Brightwater",
+    6,
+    5,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    "2025-01-25",
+    "Felix Ward",
+    8,
+    8,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Chloe Marsh",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Greta Holm",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2025-02-15",
+    "Ava Lindqvist",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Hugo Brenner",
+    4,
+    3,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Bruno Okafor",
+    5,
+    6,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Elena Brightwater",
+    6,
+    5,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    "2025-02-15",
+    "Felix Ward",
+    8,
+    8,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Ava Lindqvist",
+    1,
+    3,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Greta Holm",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2025-03-08",
+    "Chloe Marsh",
+    3,
+    1,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Bruno Okafor",
+    4,
+    6,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Elena Brightwater",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Hugo Brenner",
+    6,
+    4,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Dario Venn",
+    7,
+    8,
+    null
+   ],
+   [
+    "2025-03-08",
+    "Felix Ward",
+    8,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Chloe Marsh",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2025-03-29",
+    "Hugo Brenner",
+    2,
+    4,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Greta Holm",
+    4,
+    1,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Elena Brightwater",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Bruno Okafor",
+    6,
+    6,
+    null
+   ],
+   [
+    "2025-03-29",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Ava Lindqvist",
+    1,
+    4,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Chloe Marsh",
+    2,
+    3,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Greta Holm",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2025-04-19",
+    "Bruno Okafor",
+    4,
+    6,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Hugo Brenner",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Elena Brightwater",
+    6,
+    1,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Felix Ward",
+    7,
+    8,
+    null
+   ],
+   [
+    "2025-04-19",
+    "Dario Venn",
+    8,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Chloe Marsh",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2025-05-10",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Hugo Brenner",
+    3,
+    2,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Dario Venn",
+    4,
+    6,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2025-05-10",
+    "Bruno Okafor",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Greta Holm",
+    1,
+    2,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Chloe Marsh",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2025-05-31",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Elena Brightwater",
+    4,
+    5,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Felix Ward",
+    5,
+    7,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Bruno Okafor",
+    6,
+    6,
+    null
+   ],
+   [
+    "2025-05-31",
+    "Hugo Brenner",
+    7,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-06-21",
+    "Ava Lindqvist",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2025-06-21",
+    "Elena Brightwater",
+    2,
+    1,
+    null
+   ],
+   [
+    "2025-06-21",
+    "Bruno Okafor",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-06-21",
+    "Felix Ward",
+    4,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Ava Lindqvist",
+    1,
+    4,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Greta Holm",
+    2,
+    2,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Elena Brightwater",
+    3,
+    3,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Chloe Marsh",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2025-07-12",
+    "Dario Venn",
+    5,
+    6,
+    null
+   ],
+   [
+    "2025-07-12",
+    "Bruno Okafor",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Chloe Marsh",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Greta Holm",
+    2,
+    3,
+    "x"
+   ],
+   [
+    "2025-08-02",
+    "Elena Brightwater",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Ava Lindqvist",
+    4,
+    2,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Bruno Okafor",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    "2025-08-02",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Chloe Marsh",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2025-08-23",
+    "Greta Holm",
+    2,
+    1,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Hugo Brenner",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Ava Lindqvist",
+    4,
+    3,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Elena Brightwater",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Bruno Okafor",
+    6,
+    6,
+    null
+   ],
+   [
+    "2025-08-23",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Chloe Marsh",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2025-09-13",
+    "Elena Brightwater",
+    2,
+    3,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Ava Lindqvist",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Bruno Okafor",
+    4,
+    5,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Hugo Brenner",
+    5,
+    2,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    "2025-09-13",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Greta Holm",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2025-10-04",
+    "Ava Lindqvist",
+    2,
+    2,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Elena Brightwater",
+    3,
+    4,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Dario Venn",
+    4,
+    6,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Chloe Marsh",
+    5,
+    3,
+    null
+   ],
+   [
+    "2025-10-04",
+    "Bruno Okafor",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-10-25",
+    "Greta Holm",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-10-25",
+    "Chloe Marsh",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2025-10-25",
+    "Bruno Okafor",
+    3,
+    5,
+    null
+   ],
+   [
+    "2025-10-25",
+    "Ava Lindqvist",
+    4,
+    3,
+    null
+   ],
+   [
+    "2025-10-25",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2025-10-25",
+    "Felix Ward",
+    6,
+    7,
+    null
+   ],
+   [
+    "2025-10-25",
+    "Dario Venn",
+    7,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Chloe Marsh",
+    1,
+    1,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Elena Brightwater",
+    2,
+    4,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Greta Holm",
+    3,
+    2,
+    "x"
+   ],
+   [
+    "2025-11-15",
+    "Hugo Brenner",
+    4,
+    3,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Bruno Okafor",
+    5,
+    5,
+    null
+   ],
+   [
+    "2025-11-15",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Greta Holm",
+    1,
+    2,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Hugo Brenner",
+    2,
+    4,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Elena Brightwater",
+    3,
+    5,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Chloe Marsh",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2025-12-06",
+    "Ava Lindqvist",
+    5,
+    3,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Bruno Okafor",
+    6,
+    6,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    "2025-12-06",
+    "Felix Ward",
+    8,
+    8,
+    null
+   ]
+  ],
+  "2024 Masters": [
+   [
+    "date",
+    "racer",
+    "finish",
+    "qualifying",
+    "fastest lap"
+   ],
+   [
+    "2024-01-20",
+    "Jonah Reyes",
+    1,
+    1,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Ava Lindqvist",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2024-01-20",
+    "Kai Moreno",
+    3,
+    3,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Milo Grant",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Nora Pike",
+    5,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Jonah Reyes",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Milo Grant",
+    3,
+    7,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Nora Pike",
+    4,
+    6,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Lena Fischer",
+    5,
+    1,
+    "x"
+   ],
+   [
+    "2024-02-10",
+    "Greta Holm",
+    6,
+    5,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Kai Moreno",
+    7,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Kai Moreno",
+    1,
+    3,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Lena Fischer",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2024-03-02",
+    "Jonah Reyes",
+    3,
+    1,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Jonah Reyes",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Lena Fischer",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2024-03-23",
+    "Kai Moreno",
+    3,
+    3,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Milo Grant",
+    4,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Jonah Reyes",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2024-04-13",
+    "Ava Lindqvist",
+    2,
+    1,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Nora Pike",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Kai Moreno",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Milo Grant",
+    5,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Ava Lindqvist",
+    1,
+    3,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Jonah Reyes",
+    2,
+    2,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Kai Moreno",
+    3,
+    4,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Lena Fischer",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2024-05-04",
+    "Milo Grant",
+    5,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Jonah Reyes",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-06-15",
+    "Nora Pike",
+    2,
+    4,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Ava Lindqvist",
+    3,
+    2,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Milo Grant",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Kai Moreno",
+    5,
+    3,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Greta Holm",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Jonah Reyes",
+    2,
+    3,
+    "x"
+   ],
+   [
+    "2024-07-06",
+    "Kai Moreno",
+    3,
+    4,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Milo Grant",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Ava Lindqvist",
+    5,
+    1,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Nora Pike",
+    1,
+    5,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Lena Fischer",
+    2,
+    1,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Jonah Reyes",
+    4,
+    2,
+    "x"
+   ],
+   [
+    "2024-07-27",
+    "Milo Grant",
+    5,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Kai Moreno",
+    1,
+    5,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Lena Fischer",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2024-08-17",
+    "Ava Lindqvist",
+    3,
+    2,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Greta Holm",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Milo Grant",
+    5,
+    6,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Jonah Reyes",
+    6,
+    4,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Lena Fischer",
+    1,
+    1,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Jonah Reyes",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2024-09-07",
+    "Greta Holm",
+    3,
+    4,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Ava Lindqvist",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Kai Moreno",
+    5,
+    6,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Milo Grant",
+    6,
+    7,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Nora Pike",
+    7,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Lena Fischer",
+    1,
+    3,
+    "x"
+   ],
+   [
+    "2024-09-28",
+    "Jonah Reyes",
+    2,
+    1,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Milo Grant",
+    3,
+    6,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Ava Lindqvist",
+    4,
+    2,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Kai Moreno",
+    5,
+    4,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Nora Pike",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Lena Fischer",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2024-10-19",
+    "Jonah Reyes",
+    2,
+    4,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Ava Lindqvist",
+    3,
+    1,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Kai Moreno",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Milo Grant",
+    5,
+    6,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Nora Pike",
+    6,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Lena Fischer",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-11-09",
+    "Kai Moreno",
+    2,
+    4,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Greta Holm",
+    3,
+    2,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Nora Pike",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Ava Lindqvist",
+    5,
+    3,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Milo Grant",
+    6,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Lena Fischer",
+    1,
+    1,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Jonah Reyes",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2024-11-30",
+    "Nora Pike",
+    3,
+    4,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Kai Moreno",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Milo Grant",
+    5,
+    5,
+    null
+   ]
+  ],
+  "2024 Open": [
+   [
+    "date",
+    "racer",
+    "finish",
+    "qualifying",
+    "fastest lap"
+   ],
+   [
+    "2024-01-20",
+    "Chloe Marsh",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-01-20",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Greta Holm",
+    3,
+    2,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Bruno Okafor",
+    4,
+    6,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Elena Brightwater",
+    5,
+    5,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Hugo Brenner",
+    6,
+    4,
+    null
+   ],
+   [
+    "2024-01-20",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Greta Holm",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-02-10",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Chloe Marsh",
+    3,
+    2,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Hugo Brenner",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Felix Ward",
+    5,
+    7,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Elena Brightwater",
+    6,
+    4,
+    null
+   ],
+   [
+    "2024-02-10",
+    "Dario Venn",
+    7,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Ava Lindqvist",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Greta Holm",
+    2,
+    1,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Hugo Brenner",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Bruno Okafor",
+    4,
+    6,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Chloe Marsh",
+    5,
+    4,
+    "x"
+   ],
+   [
+    "2024-03-02",
+    "Elena Brightwater",
+    6,
+    3,
+    null
+   ],
+   [
+    "2024-03-02",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Greta Holm",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Chloe Marsh",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2024-03-23",
+    "Bruno Okafor",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Hugo Brenner",
+    4,
+    4,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Elena Brightwater",
+    5,
+    3,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    "2024-03-23",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Greta Holm",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Chloe Marsh",
+    2,
+    1,
+    "x"
+   ],
+   [
+    "2024-04-13",
+    "Ava Lindqvist",
+    3,
+    3,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Elena Brightwater",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Hugo Brenner",
+    5,
+    4,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Bruno Okafor",
+    6,
+    6,
+    null
+   ],
+   [
+    "2024-04-13",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Chloe Marsh",
+    1,
+    2,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Elena Brightwater",
+    2,
+    5,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Greta Holm",
+    3,
+    1,
+    "x"
+   ],
+   [
+    "2024-05-04",
+    "Hugo Brenner",
+    4,
+    4,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Bruno Okafor",
+    5,
+    6,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Ava Lindqvist",
+    6,
+    3,
+    null
+   ],
+   [
+    "2024-05-04",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-05-25",
+    "Bruno Okafor",
+    1,
+    6,
+    null
+   ],
+   [
+    "2024-05-25",
+    "Greta Holm",
+    2,
+    2,
+    null
+   ],
+   [
+    "2024-05-25",
+    "Hugo Brenner",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-05-25",
+    "Chloe Marsh",
+    4,
+    1,
+    "x"
+   ],
+   [
+    "2024-05-25",
+    "Ava Lindqvist",
+    5,
+    3,
+    null
+   ],
+   [
+    "2024-05-25",
+    "Elena Brightwater",
+    6,
+    4,
+    null
+   ],
+   [
+    "2024-05-25",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Greta Holm",
+    1,
+    1,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Ava Lindqvist",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2024-06-15",
+    "Hugo Brenner",
+    3,
+    3,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Dario Venn",
+    4,
+    4,
+    null
+   ],
+   [
+    "2024-06-15",
+    "Felix Ward",
+    5,
+    5,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Greta Holm",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2024-07-06",
+    "Bruno Okafor",
+    2,
+    4,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Elena Brightwater",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Chloe Marsh",
+    4,
+    1,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Ava Lindqvist",
+    5,
+    3,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    "2024-07-06",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Chloe Marsh",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2024-07-27",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Greta Holm",
+    3,
+    1,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Hugo Brenner",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Felix Ward",
+    6,
+    7,
+    null
+   ],
+   [
+    "2024-07-27",
+    "Bruno Okafor",
+    7,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Greta Holm",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-08-17",
+    "Ava Lindqvist",
+    2,
+    2,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Bruno Okafor",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Hugo Brenner",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Dario Venn",
+    6,
+    6,
+    null
+   ],
+   [
+    "2024-08-17",
+    "Felix Ward",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Greta Holm",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-09-07",
+    "Chloe Marsh",
+    2,
+    2,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Elena Brightwater",
+    3,
+    4,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Ava Lindqvist",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Bruno Okafor",
+    5,
+    6,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Hugo Brenner",
+    6,
+    5,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    "2024-09-07",
+    "Felix Ward",
+    8,
+    8,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Ava Lindqvist",
+    1,
+    3,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Chloe Marsh",
+    2,
+    2,
+    "x"
+   ],
+   [
+    "2024-09-28",
+    "Greta Holm",
+    3,
+    1,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Hugo Brenner",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Elena Brightwater",
+    5,
+    4,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Dario Venn",
+    6,
+    7,
+    null
+   ],
+   [
+    "2024-09-28",
+    "Bruno Okafor",
+    7,
+    6,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Greta Holm",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2024-10-19",
+    "Ava Lindqvist",
+    2,
+    3,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Chloe Marsh",
+    3,
+    1,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Elena Brightwater",
+    4,
+    5,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Dario Venn",
+    5,
+    8,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Bruno Okafor",
+    6,
+    6,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Hugo Brenner",
+    7,
+    4,
+    null
+   ],
+   [
+    "2024-10-19",
+    "Felix Ward",
+    8,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Chloe Marsh",
+    1,
+    2,
+    "x"
+   ],
+   [
+    "2024-11-09",
+    "Greta Holm",
+    2,
+    1,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Hugo Brenner",
+    3,
+    5,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Ava Lindqvist",
+    4,
+    3,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Bruno Okafor",
+    5,
+    6,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Elena Brightwater",
+    6,
+    4,
+    null
+   ],
+   [
+    "2024-11-09",
+    "Dario Venn",
+    7,
+    7,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Chloe Marsh",
+    1,
+    1,
+    "x"
+   ],
+   [
+    "2024-11-30",
+    "Ava Lindqvist",
+    2,
+    2,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Hugo Brenner",
+    3,
+    4,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Felix Ward",
+    4,
+    6,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Dario Venn",
+    5,
+    5,
+    null
+   ],
+   [
+    "2024-11-30",
+    "Bruno Okafor",
+    6,
+    3,
+    null
+   ]
+  ],
+  "Racers": [
+   [
+    "racer",
+    "visitor",
+    "also written as"
+   ],
+   [
+    "Nico Varga",
+    "x",
+    null
+   ],
+   [
+    "Greta Holm",
+    null,
+    "G. Holm, Greta H"
+   ]
+  ],
+  "Settings": [
+   [
+    "setting",
+    "value",
+    "what it does"
+   ],
+   [
+    "club name",
+    "Riverside Racing Club",
+    "Your club's name, shown on every page, download and share image."
+   ],
+   [
+    "sport",
+    "RC cars",
+    "What you race, such as RC cars, karting, running or rowing. Lists your club under that sport."
+   ],
+   [
+    "language",
+    "English",
+    "English or Spanish: the language of your club's site. English if empty."
+   ],
+   [
+    "colour",
+    "#2a7de1",
+    "Your club's colour, such as #2a7de1. Used for headings and share images."
+   ],
+   [
+    "logo",
+    null,
+    "Optional: a link to your logo image (https://...), square works best."
+   ],
+   [
+    "web address",
+    "riverside",
+    "Your club site's short name: lower-case letters, numbers and hyphens, such as riverside."
+   ],
+   [
+    "rule set",
+    "default",
+    "default: 1 point per racer beaten plus a podium bonus. classic-points: 25, 18, 15, 12..."
+   ],
+   [
+    "as of",
+    null,
+    "Leave empty for the latest race, or give a date to see the tables as they were then."
+   ],
+   [
+    "championship.max_counted",
+    null,
+    "How many results count at most (default 10). Any rule in the rule set can be changed this way."
+   ],
+   [
+    "championship.podium_bonus",
+    null,
+    "Extra points for the podium, such as [20, 10, 5]."
+   ]
+  ]
+ },
+ "output": {
+  "events": [
+   {
+    "date": "2024-01-20",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Ava Lindqvist"
+   },
+   {
+    "date": "2024-01-20",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-02-10",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Milo Grant",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ],
+     [
+      "Lena Fischer",
+      5
+     ],
+     [
+      "Greta Holm",
+      6
+     ],
+     [
+      "Kai Moreno",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ],
+     [
+      "Milo Grant",
+      7
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-02-10",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2024-03-02",
+    "class": "Masters",
+    "finish": [
+     [
+      "Kai Moreno",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-03-02",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-03-23",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-03-23",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-04-13",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Nora Pike",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2024-04-13",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-05-04",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Lena Fischer",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-05-04",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2024-05-25",
+    "class": "Open",
+    "finish": [
+     [
+      "Bruno Okafor",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-06-15",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Nora Pike",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2024-06-15",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ]
+    ],
+    "fastest": "Ava Lindqvist"
+   },
+   {
+    "date": "2024-07-06",
+    "class": "Masters",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2024-07-06",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Bruno Okafor",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2024-07-27",
+    "class": "Masters",
+    "finish": [
+     [
+      "Nora Pike",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2024-07-27",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-08-17",
+    "class": "Masters",
+    "finish": [
+     [
+      "Kai Moreno",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Jonah Reyes",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-08-17",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2024-09-07",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ],
+     [
+      "Nora Pike",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Kai Moreno",
+      6
+     ],
+     [
+      "Milo Grant",
+      7
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2024-09-07",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2024-09-28",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Milo Grant",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-09-28",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-10-19",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-10-19",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Hugo Brenner",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2024-11-09",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Kai Moreno",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2024-11-09",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2024-11-30",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Nora Pike",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2024-11-30",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-01-25",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-01-25",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Bruno Okafor",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-02-15",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-02-15",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-03-08",
+    "class": "Masters",
+    "finish": [
+     [
+      "Kai Moreno",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-03-08",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-03-29",
+    "class": "Masters",
+    "finish": [
+     [
+      "Kai Moreno",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Milo Grant",
+      3
+     ],
+     [
+      "Lena Fischer",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-03-29",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-04-19",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Nora Pike",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Jonah Reyes",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2025-04-19",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Elena Brightwater",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-05-10",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-05-10",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-05-31",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Kai Moreno",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2025-05-31",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Hugo Brenner",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-06-21",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-06-21",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Elena Brightwater",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Felix Ward",
+      4
+     ]
+    ],
+    "fastest": "Ava Lindqvist"
+   },
+   {
+    "date": "2025-07-12",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2025-07-12",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-08-02",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-08-02",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-08-23",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Lena Fischer",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-08-23",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-09-13",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Milo Grant",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2025-09-13",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-10-04",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2025-10-04",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Dario Venn",
+      4
+     ],
+     [
+      "Chloe Marsh",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-10-25",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2025-11-15",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Nora Pike",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2025-11-15",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2025-12-06",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Kai Moreno",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2025-12-06",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2026-01-24",
+    "class": "Masters",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Nora Pike",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Lena Fischer",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Kai Moreno",
+      6
+     ],
+     [
+      "Milo Grant",
+      7
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2026-01-24",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Bruno Okafor",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Iris Calder",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Elena Brightwater",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2026-02-14",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Milo Grant",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Nora Pike",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-02-14",
+    "class": "Open",
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Iris Calder"
+   },
+   {
+    "date": "2026-03-07",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Lena Fischer",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Nora Pike",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-03-07",
+    "class": "Open",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Chloe Marsh",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Hugo Brenner",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Greta Holm",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Iris Calder"
+   },
+   {
+    "date": "2026-03-28",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Nico Varga",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Iris Calder",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Hugo Brenner",
+      7
+     ],
+     [
+      "Bruno Okafor",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ],
+     [
+      "Dario Venn",
+      10
+     ]
+    ],
+    "speed": [
+     [
+      "Nico Varga",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Elena Brightwater",
+      7
+     ],
+     [
+      "Bruno Okafor",
+      8
+     ],
+     [
+      "Dario Venn",
+      9
+     ],
+     [
+      "Felix Ward",
+      10
+     ]
+    ],
+    "fastest": "Nico Varga"
+   },
+   {
+    "date": "2026-04-18",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-04-18",
+    "class": "Open",
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Felix Ward",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Elena Brightwater",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Iris Calder"
+   },
+   {
+    "date": "2026-05-09",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Nora Pike",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-05-09",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Iris Calder"
+   },
+   {
+    "date": "2026-05-30",
+    "class": "Masters",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Jonah Reyes",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-05-30",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Hugo Brenner",
+      6
+     ],
+     [
+      "Ava Lindqvist",
+      7
+     ],
+     [
+      "Felix Ward",
+      8
+     ],
+     [
+      "Bruno Okafor",
+      9
+     ]
+    ],
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "fastest": "Iris Calder"
+   },
+   {
+    "date": "2026-06-20",
+    "class": "Masters",
+    "finish": [
+     [
+      "Greta Holm",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-06-20",
+    "class": "Open",
+    "finish": [
+     [
+      "Nico Varga",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Greta Holm",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ],
+     [
+      "Bruno Okafor",
+      8
+     ]
+    ],
+    "speed": [
+     [
+      "Nico Varga",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Ava Lindqvist",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ]
+    ],
+    "fastest": "Nico Varga"
+   },
+   {
+    "date": "2026-07-11",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Kai Moreno",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Greta Holm",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2026-07-11",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Dario Venn",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2026-08-01",
+    "class": "Masters",
+    "finish": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ]
+    ],
+    "fastest": "Greta Holm"
+   },
+   {
+    "date": "2026-08-01",
+    "class": "Open",
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Bruno Okafor",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Iris Calder",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ]
+    ],
+    "fastest": "Iris Calder"
+   },
+   {
+    "date": "2026-08-22",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Kai Moreno",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Milo Grant",
+      4
+     ],
+     [
+      "Kai Moreno",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-08-22",
+    "class": "Open",
+    "finish": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Iris Calder",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Hugo Brenner"
+   },
+   {
+    "date": "2026-09-12",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Kai Moreno",
+      3
+     ],
+     [
+      "Jonah Reyes",
+      4
+     ],
+     [
+      "Lena Fischer",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ],
+     [
+      "Nora Pike",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Kai Moreno",
+      6
+     ],
+     [
+      "Nora Pike",
+      7
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2026-09-12",
+    "class": "Open",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Elena Brightwater",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Chloe Marsh",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Hugo Brenner",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Bruno Okafor",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Dario Venn",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   },
+   {
+    "date": "2026-10-03",
+    "class": "Masters",
+    "finish": [
+     [
+      "Ava Lindqvist",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Nora Pike",
+      5
+     ],
+     [
+      "Milo Grant",
+      6
+     ]
+    ],
+    "speed": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Ava Lindqvist",
+      2
+     ],
+     [
+      "Lena Fischer",
+      3
+     ],
+     [
+      "Kai Moreno",
+      4
+     ],
+     [
+      "Milo Grant",
+      5
+     ],
+     [
+      "Nora Pike",
+      6
+     ]
+    ],
+    "fastest": "Lena Fischer"
+   },
+   {
+    "date": "2026-10-03",
+    "class": "Open",
+    "finish": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Hugo Brenner",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Greta Holm",
+      5
+     ],
+     [
+      "Dario Venn",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Elena Brightwater",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "speed": [
+     [
+      "Iris Calder",
+      1
+     ],
+     [
+      "Chloe Marsh",
+      2
+     ],
+     [
+      "Greta Holm",
+      3
+     ],
+     [
+      "Ava Lindqvist",
+      4
+     ],
+     [
+      "Hugo Brenner",
+      5
+     ],
+     [
+      "Elena Brightwater",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ],
+     [
+      "Dario Venn",
+      8
+     ],
+     [
+      "Felix Ward",
+      9
+     ]
+    ],
+    "fastest": "Hugo Brenner"
+   },
+   {
+    "date": "2026-10-24",
+    "class": "Masters",
+    "finish": [
+     [
+      "Jonah Reyes",
+      1
+     ],
+     [
+      "Lena Fischer",
+      2
+     ],
+     [
+      "Milo Grant",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ]
+    ],
+    "speed": [
+     [
+      "Lena Fischer",
+      1
+     ],
+     [
+      "Jonah Reyes",
+      2
+     ],
+     [
+      "Milo Grant",
+      3
+     ],
+     [
+      "Nora Pike",
+      4
+     ]
+    ],
+    "fastest": "Jonah Reyes"
+   },
+   {
+    "date": "2026-10-24",
+    "class": "Open",
+    "finish": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Ava Lindqvist",
+      3
+     ],
+     [
+      "Chloe Marsh",
+      4
+     ],
+     [
+      "Elena Brightwater",
+      5
+     ],
+     [
+      "Felix Ward",
+      6
+     ],
+     [
+      "Bruno Okafor",
+      7
+     ]
+    ],
+    "speed": [
+     [
+      "Hugo Brenner",
+      1
+     ],
+     [
+      "Greta Holm",
+      2
+     ],
+     [
+      "Chloe Marsh",
+      3
+     ],
+     [
+      "Elena Brightwater",
+      4
+     ],
+     [
+      "Ava Lindqvist",
+      5
+     ],
+     [
+      "Bruno Okafor",
+      6
+     ],
+     [
+      "Felix Ward",
+      7
+     ]
+    ],
+    "fastest": "Chloe Marsh"
+   }
+  ],
+  "visitors": [
+   "Nico Varga"
+  ],
+  "rules": {
+   "name": "RaceRank default",
+   "rating": {
+    "starting_rating": 1500,
+    "starting_rd": 200,
+    "starting_volatility": 0.06,
+    "tau": 0.5,
+    "max_rd": 350,
+    "max_volatility": 0.15,
+    "speed_weight": 1.0,
+    "age_half_life_years": 4,
+    "newcomer_at_class_average": true,
+    "leaderboard_rd_multiplier": 3,
+    "missed_race_fade": {
+     "points_per_race": 3,
+     "max_points": 150
+    }
+   },
+   "results": {
+    "speed_run_laps": 3
+   },
+   "practice": {
+    "weight": 1.0,
+    "short_run_share": 0.25
+   },
+   "championship": {
+    "points_table": [],
+    "per_pilot_beaten": 1,
+    "podium_bonus": [
+     20,
+     10,
+     5
+    ],
+    "fastest_lap_point": 1,
+    "min_field": 3,
+    "counted": "half_plus_one",
+    "max_counted": 10
+   },
+   "awards": {
+    "min_races": 6,
+    "min_field": 3,
+    "rookie_years": 3,
+    "rookie_races_before": 24,
+    "rookie_share_points": 50,
+    "rookie_max_winners": 3,
+    "improved_share_points": 50,
+    "improved_max_winners": 2
+   },
+   "predict": {
+    "pull": 1.1,
+    "pull_per_100_uncertainty": 0.6,
+    "pull_from_uncertainty": 60,
+    "shown_min": 10,
+    "shown_max": 90
+   },
+   "forecast": {
+    "simulations": 1500,
+    "seed": 7919
+   }
+  },
+  "as_of": null,
+  "site": {
+   "name": "Riverside Racing Club",
+   "sport": "RC cars",
+   "language": "English",
+   "colour": "#2a7de1",
+   "address": "riverside"
+  },
+  "tabs": [
+   {
+    "name": "2026 Masters",
+    "class": "Masters",
+    "races": 13,
+    "rows": 68
+   },
+   {
+    "name": "2026 Open",
+    "class": "Open",
+    "races": 14,
+    "rows": 106
+   },
+   {
+    "name": "2025 Masters",
+    "class": "Masters",
+    "races": 15,
+    "rows": 78
+   },
+   {
+    "name": "2025 Open",
+    "class": "Open",
+    "races": 16,
+    "rows": 110
+   },
+   {
+    "name": "2024 Masters",
+    "class": "Masters",
+    "races": 15,
+    "rows": 80
+   },
+   {
+    "name": "2024 Open",
+    "class": "Open",
+    "races": 16,
+    "rows": 111
+   }
+  ]
+ }
+}

@@ -9,7 +9,7 @@ description = "Ratings, rankings, championships and season awards for racing, bu
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "MadLab"}]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.urls]

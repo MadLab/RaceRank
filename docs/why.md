@@ -46,6 +46,7 @@ Read this before changing a rule. Each number in `racerank/rulesets/default.json
 - **One level per pilot and year, scored against rivals' ratings before each race.** Nobody's rating resets, so a win against a strong rival counts for more than a win against a weak one.
 - **Driver of the Year and Overall Champion are different awards.** The fastest pilot of a year may skip the finals on purpose. Speed and championships are different honours.
 - **Rookies are counted in races, not seasons.** Hobby racers don't run full seasons. Fewer than 24 earlier races is about three years of a regular's racing.
+- **Nobody racing in the records' first year is a rookie.** The records can't show when those pilots started, so a club with two years of results would otherwise call everyone a rookie.
 - **Rookie of the Year looks at the first 3 years.** Strong rookies are rare and tend to arrive together. A crowded year's runner-up gets another chance.
 - **Most Improved compares with the pilot's best earlier season.** A rebound after one bad year shouldn't win it. Only a level never reached before counts.
 - **Close calls are shared.** Within 50 points the difference is a coin flip, so Rookie of the Year and Most Improved can be shared. Driver of the Year and Overall Champion never are.

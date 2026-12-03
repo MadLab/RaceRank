@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RaceRank Playground</title>
-<meta name="description" content="Paste race results and get ratings, rankings, championships and season awards. Runs in your browser.">
+<meta name="description" content="Rankings, championships, season awards and share images for any kind of race: RC cars, karting, motorsport, drones, sim racing, running, cycling and more. Free, open source, runs in your browser.">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1b1d21;--muted:#5d6370;--line:#e2e3e0;--accent:#c8361d;--soft:#f1efe9;--good:#1f7a4d}
 @media (prefers-color-scheme:dark){:root{--bg:#121315;--card:#1b1d20;--ink:#ecebe7;--muted:#9aa0aa;--line:#2c2f33;--accent:#ff6a4d;--soft:#24272b;--good:#4fc48a}}
@@ -14,20 +14,24 @@ main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 h1{font-size:26px;margin:0;letter-spacing:-.01em}
 h1 span{color:var(--accent)}
-h2{font-size:17px;margin:0 0 12px}
+h1 small{font-size:14px;font-weight:500;color:var(--muted)}
+h2{font-size:17px;margin:0 0 6px}
 a{color:var(--accent)}
-.lead{color:var(--muted);margin:0 0 20px;max-width:70ch}
+.lead{color:var(--muted);margin:0 0 20px;max-width:75ch}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step b{display:block;margin-bottom:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
-textarea{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:220px;resize:vertical}
+textarea{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:180px;resize:vertical}
 button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 16px;background:var(--accent);color:#fff;cursor:pointer}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .err{color:var(--accent);font-weight:600;margin-top:10px;white-space:pre-wrap}
+.ok{margin-top:12px;font-size:14px}
 .note{color:var(--muted);font-size:13px}
-details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:12px}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:14px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:14px}
 .tabs button{background:none;color:var(--muted);border-radius:0;padding:8px 12px;font-weight:500;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -40,54 +44,62 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
 th:nth-child(2),td:nth-child(2){text-align:left}
 td.drop{color:var(--muted);text-decoration:line-through}
 td.win{color:var(--good);font-weight:700}
-.big{font-size:30px;font-weight:700}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
 .vs .mid{color:var(--muted);padding-bottom:8px}
 .bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:14px;font-weight:700;color:#fff}
 .bar div{display:flex;align-items:center;padding:0 10px}
 .bar .a{background:var(--accent)}.bar .b{background:#59606b;justify-content:flex-end}
+.share{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:18px;align-items:start;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.share canvas{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:600px){.share{grid-template-columns:1fr}.share canvas{max-width:320px}}
 footer{color:var(--muted);font-size:13px;margin-top:28px}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>Race<span>Rank</span> Playground <small style="font-size:14px;font-weight:500;color:var(--muted)">by <a href="https://madlab.com">MadLab</a></small></h1>
+  <h1>Race<span>Rank</span> Playground <small>by <a href="https://madlab.com">MadLab</a></small></h1>
   <a href="https://github.com/MadLab/RaceRank">Code and docs on GitHub</a>
 </header>
-<p class="lead">Paste your race results and get ratings, a ranking list, championships and season awards. Everything runs in your browser: nothing is uploaded. The box starts with made-up sample results.</p>
+<p class="lead">Rankings, championships, season awards and images to share, for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing. Keep your results in a spreadsheet, open it here, and download the answers. Everything runs in your browser: nothing is uploaded.</p>
 
 <section class="card">
-  <h2>Results</h2>
-  <label for="data">One row per pilot per result: <code>date,class,result,place,pilot</code>. <code>result</code> is <code>finish</code>, <code>speed</code> or <code>fastest</code>. An events JSON file works too.</label>
-  <textarea id="data" spellcheck="false"></textarea>
-  <div class="grid">
-    <div><label for="asof">Ratings as of</label><input id="asof" type="date"></div>
-    <div><label for="rules">Rule set</label><select id="rules"></select></div>
-    <div style="grid-column:span 2"><label for="visitors">Visitors (rated one way, no championship points), comma-separated</label><input id="visitors"></div>
+  <div class="steps">
+    <div class="step"><b>1. Keep your results in the template</b>
+      <span class="note">A tab per season and class, one row per racer per race. <a href="./examples/racerank-template.xlsx" download>Download the empty template</a> or <a href="./examples/racerank-example.xlsx" download>a filled-in example</a> for Excel, Numbers or LibreOffice, or <a href="https://docs.google.com/spreadsheets/d/1jJUYJNVxa3RGGEKiD0IC25j6Ird1oIEOxgDyidd6PZM/copy" target="_blank" rel="noopener">copy the example into Google Sheets</a>.</span></div>
+    <div class="step"><b>2. Open it here</b>
+      <span class="note">Open the file, or paste a Google Sheet's link (shared as "anyone with the link can view").</span>
+      <div class="row" style="margin-top:8px"><button id="open">Open your workbook</button><button class="ghost" id="example">Try the example</button></div>
+      <input id="file" type="file" accept=".xlsx,.xls,.ods" hidden></div>
+    <div class="step"><b>3. Download the answers</b>
+      <span class="note">Every table as one Excel file, and an image of each to share.</span></div>
   </div>
-  <details><summary>Change individual rules</summary>
-    <p class="note">Any rule from the rule set, as JSON. These are merged over the rule set above. Example: <code>{"championship": {"max_counted": 8}}</code>. Every rule is explained in <a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">docs/why.md</a>.</p>
-    <textarea id="changes" spellcheck="false" style="min-height:90px">{}</textarea>
-  </details>
-  <div class="row">
-    <button id="go">Calculate</button>
-    <input id="file" type="file" accept=".csv,.json,text/csv,application/json" hidden>
-    <button class="ghost" id="open">Open a file</button>
-    <button class="ghost" id="sample">Load the sample</button>
-    <button class="ghost" id="clear">Clear</button>
-  </div>
+  <div class="row"><input id="sheet" placeholder="Or paste a Google Sheet link" style="flex:1;min-width:240px"><button class="ghost" id="loadsheet">Load the sheet</button></div>
+  <div class="ok" id="summary"></div>
   <div class="err" id="err"></div>
+  <div class="note" id="site"></div>
 </section>
 
 <section class="card" id="out" hidden>
+  <div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 id="outtitle" style="margin:0"></h2><button id="dlxlsx">Download all results (Excel)</button></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panel"></div>
+  <div class="row" id="tablebtns">
+    <button class="ghost" id="copytab">Copy this table</button>
+    <button class="ghost" id="csvtab">Download this table</button>
+    <span class="note" id="copied"></span>
+  </div>
+  <div class="share" id="share">
+    <canvas id="card" width="1080" height="1350"></canvas>
+    <div><h2>Share image</h2><p class="note">Made from the table above, sized for phones and social media. Change the class or year above to change the image.</p>
+      <div class="row"><button id="savecard">Download the image</button></div></div>
+  </div>
 </section>
 
-<footer>RaceRank is open source (Apache 2.0) by <a href="https://madlab.com">MadLab</a>. Ratings use Glicko-2. <a href="https://github.com/MadLab/RaceRank/blob/main/docs/format.md">Input format</a> · <a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">Why each rule</a></footer>
+<footer>RaceRank is free and open source (Apache 2.0), made by <a href="https://madlab.com">MadLab</a>. Ratings use Glicko-2. <a href="https://github.com/MadLab/RaceRank/blob/main/docs/format.md">Input format</a> · <a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">Why each rule</a><br>If you share these results online, please link to RaceRank and MadLab, so more people can find it, use it and help improve it.</footer>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import * as R from "./js/racerank.js";
 
@@ -95,138 +107,276 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const n0 = x => x == null ? "" : String(Math.round(x));
 const n1 = x => x == null ? "" : (Math.round(x * 10) / 10).toFixed(1);
-const table = (head, rows, cls = []) => `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${
-  rows.map(r => `<tr>${r.map((c, i) => `<td${cls[i] ? ` class="${cls[i]}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const pct = x => `${Math.round(x * 100)} %`;
 const select = (id, label, opts, val) => `<div><label for="${id}">${label}</label><select id="${id}">${
-  opts.map(o => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
+  opts.map(o => `<option value="${esc(o)}"${o === val ? " selected" : ""}>${esc(label === "Class" ? classLabel(o) : o)}</option>`).join("")}</select></div>`;
+const classLabel = c => c === "overall" ? "All classes together" : c || "(no class)";
+const fail = m => { $("err").textContent = m; };
 
-for (const r of R.availableRules()) $("rules").add(new Option(R.loadRules(r).name || r, r));
-$("rules").value = "default";
 
-let sample = "";
-async function loadSample() {
-  sample ||= await (await fetch("./examples/sample_results.csv")).text();
-  $("data").value = sample;
-  $("visitors").value = "Nico Varga";
-  $("asof").value = "2025-12-31";
+// ---------- reading ----------
+let D = null;  // readTabs output: {events, visitors, rules, asOf, site, tabs}
+function tabsFromWorkbook(buf) {
+  const wb = XLSX.read(buf, {type: "array"});
+  return Object.fromEntries(wb.SheetNames.map(n => [n, XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1, raw: true, defval: ""})]));
 }
-
-function parse() {
-  const text = $("data").value.trim();
-  if (!text) throw new Error("Paste some results first.");
-  let events, visitors = $("visitors").value.split(",").map(s => s.trim()).filter(Boolean), rules = $("rules").value;
-  if (text.startsWith("{") || text.startsWith("[")) {
-    const d = JSON.parse(text);
-    events = Array.isArray(d) ? d : d.events;
-    if (!Array.isArray(events)) throw new Error('The JSON needs an "events" list.');
-    if (!Array.isArray(d) && d.visitors && !visitors.length) { visitors = d.visitors; $("visitors").value = visitors.join(", "); }
-  } else events = R.readCsv(text);
-  let changes = {};
-  try { changes = JSON.parse($("changes").value || "{}"); } catch (e) { throw new Error("The rule changes aren't valid JSON: " + e.message); }
-  const bad = events.find(e => !/^\d{4}-\d{2}-\d{2}$/.test(e.date || ""));
-  if (bad) throw new Error(`Dates must look like 2025-03-14, not "${bad.date}".`);
-  return {events, visitors, rules: R.merge(R.loadRules(rules), changes)};
-}
-
-let S = null, tab = "Ranking";
-function run() {
+function use(d, source) {
   $("err").textContent = "";
+  if (!d.events.length) return fail("No results found. Each season tab needs a header row with date, racer and finish.");
+  D = d;
+  showSite(d.site);
+  const tabs = (d.tabs || []).filter(t => t.races);
+  $("summary").innerHTML = `Read ${esc(source)}: ${d.events.length} races` + (tabs.length ? ` from ${tabs.length} ${tabs.length === 1 ? "tab" : "tabs"} (${tabs.map(t => `${esc(t.name)}: ${t.races}`).join(", ")})` : "") +
+    (d.visitors.length ? `. Visitors: ${esc(d.visitors.join(", "))}` : "") + ".";
+  run();
+}
+async function openFile(f) {
   try {
-    const {events, visitors, rules} = parse();
-    if (!events.length) throw new Error("No results found.");
-    const last = events.map(e => e.date).sort().at(-1);
-    const asOf = $("asof").value || last;
-    if (!$("asof").value) $("asof").value = asOf;
-    const t = performance.now();
-    S = {events: events.filter(e => e.date <= asOf), visitors, rules, asOf, out: R.compute(events, asOf, rules, visitors)};
-    S.ms = Math.round(performance.now() - t);
+    use(R.readTabs(tabsFromWorkbook(await f.arrayBuffer())), f.name);
+  } catch (e) { fail("Couldn't read that file: " + e.message); }
+}
+async function loadExample() {
+  const buf = await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer();
+  use(R.readTabs(tabsFromWorkbook(buf)), "the example workbook");
+}
+async function loadSheet() {
+  const url = $("sheet").value.trim(), id = (url.match(/\/spreadsheets\/d\/([\w-]+)/) || [])[1];
+  if (!id) return fail("That doesn't look like a Google Sheet link.");
+  try {
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`);
+    if (!r.ok) throw new Error(r.status);
+    const buf = await r.arrayBuffer();
+    if (new Uint8Array(buf.slice(0, 2)).join() !== "80,75") throw new Error("not shared");
+    use(R.readTabs(tabsFromWorkbook(buf)), "the Google Sheet");
+  } catch (e) {
+    fail("Couldn't read that sheet. In Google Sheets, click Share and set General access to \"Anyone with the link\". " +
+      "If it still fails, use File > Download > Microsoft Excel in Google Sheets and open that file here.");
+  }
+}
+
+// ---------- club site settings (the same Settings tab the club site generator reads) ----------
+const SITE_CHECKS = {
+  language: v => /^(english|spanish|español|espanol|en|es)$/i.test(v) || "English or Spanish",
+  colour: v => /^#[0-9a-f]{6}$/i.test(v) || "a colour like #2a7de1",
+  logo: v => /^https:\/\/\S+$/i.test(v) || "a link starting with https://",
+  address: v => /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(v) || "lower-case letters, numbers and hyphens, such as riverside",
+};
+const SITE_LABELS = {name: "club name", sport: "sport", language: "language", colour: "colour", logo: "logo", address: "web address"};
+const siteColour = () => SITE_CHECKS.colour(D?.site?.colour || "") === true ? D.site.colour : "#ff5a3c";
+let logo = null;
+function showSite(site) {
+  const shown = Object.keys(SITE_LABELS).filter(k => site[k]).map(k => `${SITE_LABELS[k]}: ${esc(site[k])}`);
+  const bad = Object.entries(SITE_CHECKS).filter(([k, ok]) => site[k] && ok(site[k]) !== true)
+    .map(([k, ok]) => `The ${SITE_LABELS[k]} "${esc(site[k])}" should be ${ok(site[k])}.`);
+  $("site").innerHTML = (shown.length ? `Club site settings: ${shown.join(" · ")}.` : "No club site settings yet: fill in the Settings tab.") +
+    ` These come from the Settings tab, the same one a RaceRank club site reads.` + (bad.length ? `<br><b>${bad.join(" ")}</b>` : "");
+  logo = null;
+  if (site.logo && SITE_CHECKS.logo(site.logo) === true) {
+    const im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = () => { logo = im; if (S) show(tab); };
+    im.src = site.logo;
+  }
+}
+
+// ---------- results ----------
+let S = null, tab = "Ranking";
+const keep = {};
+function run() {
+  if (!D) return;
+  try {
+    const rules = D.rules, asOf = D.asOf || D.events.map(e => e.date).sort().at(-1);
+    S = {events: D.events.filter(e => e.date <= asOf), visitors: D.visitors, rules, asOf, club: D.site.name || "",
+         out: R.compute(D.events, asOf, rules, D.visitors)};
     S.classes = Object.keys(S.out.rankings);
+    $("outtitle").textContent = `${S.club || "Your results"}, as of ${S.asOf}`;
     $("out").hidden = false;
     show(tab);
-  } catch (e) { $("err").textContent = e.message; $("out").hidden = true; }
+  } catch (e) { fail(e.message); $("out").hidden = true; }
 }
-
-const TABS = ["Ranking", "Visitors", "Championship", "Season forecast", "Awards", "Head-to-head"];
+const TABS = ["Ranking", "Championship", "Season forecast", "Awards", "Head-to-head", "Visitors"];
 function show(name) {
   tab = name;
   $("tabs").innerHTML = TABS.map(t => `<button role="tab" aria-selected="${t === name}">${t}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => show(b.textContent));
-  $("panel").innerHTML = VIEWS[name]();
+  const v = VIEWS[name]();
+  $("panel").innerHTML = v.html;
   $("panel").querySelectorAll("select,input").forEach(el => el.onchange = el.oninput = () => { keep[el.id] = el.value; show(name); });
+  $("copytab").hidden = $("csvtab").hidden = !$("panel").querySelector("table");
+  $("share").hidden = !v.card;
+  if (v.card) drawCard(v.card);
 }
-const keep = {};
-const cls = () => keep.cls && S.classes.includes(keep.cls) ? keep.cls : S.classes[0];
-const label = c => c === "overall" ? "All classes together" : c || "(no class)";
+const pickClass = list => list.includes(keep.cls) ? keep.cls : list[0];
+const champClasses = () => Object.keys(S.out.championships);
+const champYear = c => { const ys = Object.keys(S.out.championships[c] || {}); return {ys, y: ys.includes(keep.year) ? keep.year : ys.at(-1)}; };
+const table = (head, rows, first = "") => `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+  rows.map((r, i) => `<tr>${r.map((c, j) => `<td${!i && !j && first ? ` class="${first}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 
 const VIEWS = {
   "Ranking"() {
-    const c = cls(), rows = S.out.rankings[c];
-    return `<div class="pick">${select("cls", "Class", S.classes, c)}</div>
-      <p class="note">Sorted by score: rating minus 3 times its uncertainty, minus a small fade for each race missed. ${rows.length} pilots, as of ${esc(S.asOf)}. Calculated in ${S.ms} ms.</p>
-      ${table(["#", "Pilot", "Score", "Rating", "Uncertainty", "Events", "Last raced", "Missed-race fade"],
-        rows.map((r, i) => [i + 1, esc(r.pilot), n1(r.score), n0(r.rating), n1(r.uncertainty), r.events, esc(r.last_raced), r.missed_race_fade || ""]))}`;
-  },
-  "Visitors"() {
-    const cs = Object.keys(S.out.visitors), c = cs.includes(keep.cls) ? keep.cls : cs[0], rows = (S.out.visitors[c] || []);
-    if (!S.visitors.length) return `<p class="note">No visitors set. Visitors are pilots from outside the community: list them above and they get their own list, while the locals are rated as if they weren't there.</p>`;
-    return `<div class="pick">${select("cls", "Class", cs, c)}</div>` + (rows.length ? table(["#", "Pilot", "Score", "Rating", "Uncertainty", "Events", "Last raced"],
-      rows.map((r, i) => [i + 1, esc(r.pilot), n1(r.score), n0(r.rating), n1(r.uncertainty), r.events, esc(r.last_raced)])) : `<p class="note">No visitors raced in this class.</p>`);
+    const c = pickClass(S.classes), rows = S.out.rankings[c];
+    return {html: `<div class="pick">${select("cls", "Class", S.classes, c)}</div>
+      <p class="note">Sorted by score: rating minus 3 times its uncertainty, minus a small fade for each race missed. ${rows.length} racers.</p>
+      ${table(["Place", "Racer", "Score", "Rating", "Uncertainty", "Races", "Last raced", "Missed-race fade"],
+        rows.map((r, i) => [i + 1, esc(r.pilot), n1(r.score), n0(r.rating), n1(r.uncertainty), r.events, esc(r.last_raced), r.missed_race_fade || ""]))}`,
+      card: {sub: `${classLabel(c)} ranking`, head: "Score", rows: rows.slice(0, 10).map((r, i) => [i + 1, r.pilot, n0(r.score)])}};
   },
   "Championship"() {
-    const cs = Object.keys(S.out.championships), c = cs.includes(keep.cls) ? keep.cls : cs[0];
-    const ys = Object.keys(S.out.championships[c] || {}), y = ys.includes(keep.year) ? keep.year : ys.at(-1);
-    const rows = (S.out.championships[c] || {})[y] || [];
+    const cs = champClasses(), c = pickClass(cs), {ys, y} = champYear(c), rows = (S.out.championships[c] || {})[y] || [];
     const n = rows[0]?.results.length || 0;
-    return `<div class="pick">${select("cls", "Class", cs, c)}${select("year", "Year", ys, y)}</div>
-      <p class="note">Points per final; struck-through results are dropped (only the best ones count). A blank is a final the pilot missed.</p>
-      ${rows.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Pilot</th><th>Points</th><th>Wins</th><th>Podiums</th><th>Finals</th>${
+    return {html: `<div class="pick">${select("cls", "Class", cs, c)}${select("year", "Year", ys, y)}</div>
+      <p class="note">Points per race. Struck-through results are dropped: only the best ones count. A blank is a race the racer missed.</p>
+      ${rows.length ? `<div class="scroll"><table><thead><tr><th>Place</th><th>Racer</th><th>Points</th><th>Wins</th><th>Podiums</th><th>Races</th>${
         Array.from({length: n}, (_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr><td${i ? "" : ' class="win"'}>${i + 1}</td><td>${esc(r.pilot)}</td><td><b>${r.points}</b></td><td>${r.wins}</td><td>${r.podiums}</td><td>${r.finals}</td>${
-        r.results.map(x => x == null ? "<td></td>" : x < 0 ? `<td class="drop">${-x}</td>` : `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="note">Not enough finals for a championship.</p>`}`;
+        r.results.map(x => x == null ? "<td></td>" : x < 0 ? `<td class="drop">${-x}</td>` : `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="note">Not enough races for a championship.</p>`}`,
+      card: rows.length && {sub: `${classLabel(c)} championship ${y}`, note: `After ${n} races`, head: "Points", rows: rows.slice(0, 10).map((r, i) => [i + 1, r.pilot, r.points])}};
   },
   "Season forecast"() {
-    const cs = Object.keys(S.out.championships), c = cs.includes(keep.cls) ? keep.cls : cs[0];
-    const y = Object.keys(S.out.championships[c] || {}).at(-1), standings = (S.out.championships[c] || {})[y] || [];
-    const held = standings[0]?.results.length || 0, left = Math.max(0, parseInt(keep.left ?? 6, 10) || 0);
-    if (!standings.length) return `<p class="note">No championship yet in this class.</p>`;
+    const cs = champClasses(), c = pickClass(cs), y = Object.keys(S.out.championships[c] || {}).at(-1), standings = (S.out.championships[c] || {})[y] || [];
+    const held = standings[0]?.results.length || 0, left = Math.max(0, parseInt(keep.left ?? 2, 10) || 0);
+    if (!standings.length) return {html: `<p class="note">No championship yet in this class.</p>`};
     const ratings = Object.fromEntries((S.out.rankings[c] || []).map(r => [r.pilot, r.rating]));
     const f = R.seasonForecast(standings, ratings, left, held, S.rules);
     const rows = Object.entries(f).sort((a, b) => b[1].title - a[1].title || a[1].likely_place - b[1].likely_place);
-    return `<div class="pick">${select("cls", "Class", cs, c)}<div><label for="left">Finals left in ${esc(y)}</label><input id="left" type="number" min="0" max="40" value="${left}"></div></div>
-      <p class="note">${held} finals held so far. Each remaining final is simulated ${S.rules.forecast.simulations.toLocaleString("en")} times from the current ratings, with each pilot's chance of turning up taken from how often they have raced.</p>
-      ${table(["#", "Pilot", "Title chance", "Podium chance", "Likely place", "Points now"],
-        rows.map(([p, v], i) => [i + 1, esc(p), `${Math.round(v.title * 100)} %`, `${Math.round(v.podium * 100)} %`, v.likely_place, standings.find(s => s.pilot === p)?.points ?? ""]))}`;
+    const pts = Object.fromEntries(standings.map(s => [s.pilot, s.points]));
+    return {html: `<div class="pick">${select("cls", "Class", cs, c)}<div><label for="left">Races left in ${esc(y)}</label><input id="left" type="number" min="0" max="40" value="${left}"></div></div>
+      <p class="note">${held} races held so far. The rest of the season is played out ${S.rules.forecast.simulations.toLocaleString("en")} times from the current ratings, with each racer's chance of turning up taken from how often they have raced.</p>
+      ${table(["Place", "Racer", "Title chance", "Podium chance", "Likely place", "Points now"],
+        rows.map(([p, v], i) => [i + 1, esc(p), pct(v.title), pct(v.podium), v.likely_place, pts[p] ?? ""]))}`,
+      card: {sub: `${classLabel(c)} ${y}: who takes the title?`, note: `${left} races left`, head: "Title chance",
+             rows: rows.filter(([, v]) => v.podium >= .01).slice(0, 10).map(([p, v], i) => [i + 1, p, pct(v.title)])}};
   },
   "Awards"() {
-    const ys = Object.keys(S.out.awards).sort().reverse();
-    const K = [["driver_of_the_year", "Driver of the Year"], ["overall_champion", "Overall Champion"], ["rookie_of_the_year", "Rookie of the Year"], ["most_improved", "Most Improved"]];
-    return `<p class="note">From each pilot's level that year, every race scored against the rivals' ratings right before it. Rookie of the Year and Most Improved can be shared when it's too close to call.</p>` +
-      table(["Year", ...K.map(k => k[1])], ys.map(y => [y, ...K.map(([k]) => esc((S.out.awards[y][k] || []).join(", ")) || "–")]));
+    const ys = Object.keys(S.out.awards).sort().reverse(), y = ys.includes(keep.year) ? keep.year : ys[0];
+    const K = [["driver_of_the_year", "Racer of the Year"], ["overall_champion", "Overall Champion"], ["rookie_of_the_year", "Rookie of the Year"], ["most_improved", "Most Improved"]];
+    return {html: `<div class="pick">${select("year", "Year for the image", ys, y)}</div>
+      <p class="note">From each racer's level that year, every race scored against the rivals' ratings right before it. Rookie of the Year and Most Improved can be shared when it's too close to call.</p>` +
+      table(["Year", ...K.map(k => k[1])], ys.map(yy => [yy, ...K.map(([k]) => esc((S.out.awards[yy][k] || []).join(", ")) || "–")])),
+      card: y && {sub: `Season awards ${y}`, awards: K.map(([k, l]) => [l, (S.out.awards[y][k] || []).join(", ")]).filter(x => x[1])}};
   },
   "Head-to-head"() {
-    const c = cls(), rows = S.out.rankings[c], names = rows.map(r => r.pilot);
-    if (names.length < 2) return `<p class="note">Needs at least two pilots.</p>`;
+    const c = pickClass(S.classes), rows = S.out.rankings[c], names = rows.map(r => r.pilot);
+    if (names.length < 2) return {html: `<p class="note">Needs at least two racers.</p>`};
     const a = names.includes(keep.a) ? keep.a : names[0], b = names.includes(keep.b) && keep.b !== a ? keep.b : names.find(x => x !== a);
     const ra = rows.find(r => r.pilot === a), rb = rows.find(r => r.pilot === b);
-    const p = R.winChance(ra.rating, ra.uncertainty, rb.rating, rb.uncertainty, S.rules), sh = R.shown(p, S.rules);
+    const sh = R.shown(R.winChance(ra.rating, ra.uncertainty, rb.rating, rb.uncertainty, S.rules), S.rules);
     let met = 0, aw = 0;
     for (const e of S.events) if ((e.class || "") === c || c === "overall") {
       const pl = Object.fromEntries((e.finish || []).map(x => [x[0], x[1]]));
       if (pl[a] != null && pl[b] != null) { met++; if (pl[a] < pl[b]) aw++; }
     }
-    return `<div class="pick">${select("cls", "Class", S.classes, c)}</div>
-      <div class="vs">${select("a", "Pilot", names, a)}<div class="mid">vs</div>${select("b", "Rival", names, b)}</div>
+    return {html: `<div class="pick">${select("cls", "Class", S.classes, c)}</div>
+      <div class="vs">${select("a", "Racer", names, a)}<div class="mid">vs</div>${select("b", "Rival", names, b)}</div>
       <div class="bar"><div class="a" style="width:${sh}%">${sh} %</div><div class="b" style="width:${100 - sh}%">${100 - sh} %</div></div>
-      <p class="note">The chance ${esc(a)} finishes ahead of ${esc(b)} in their next race together, from both ratings and their uncertainty. Shown between ${S.rules.predict.shown_min} and ${S.rules.predict.shown_max} %, because racing is never certain.</p>
-      <p>${met ? `They have met in ${met} finals: ${esc(a)} finished ahead ${aw} times, ${esc(b)} ${met - aw} times.` : "They have never met in a final."}</p>`;
+      <p class="note">The chance ${esc(a)} finishes ahead of ${esc(b)} in their next race together, from both ratings and how sure they are. Shown between ${S.rules.predict.shown_min} and ${S.rules.predict.shown_max} %, because racing is never certain.</p>
+      <p>${met ? `They have met in ${met} races: ${esc(a)} finished ahead ${aw} times, ${esc(b)} ${met - aw} times.` : "They have never met in a race."}</p>`,
+      card: {sub: `${classLabel(c)}: next race`, duel: [a, b, sh, met ? `Met ${met} times: ${aw} to ${met - aw}` : ""]}};
+  },
+  "Visitors"() {
+    if (!S.visitors.length) return {html: `<p class="note">No visitors. Mark racers from outside your club with an x on the workbook's Racers tab: they get their own list, and your racers are rated as if they weren't there.</p>`};
+    const cs = Object.keys(S.out.visitors).filter(c => S.out.visitors[c].length), c = pickClass(cs), rows = S.out.visitors[c] || [];
+    return {html: `<div class="pick">${select("cls", "Class", cs, c)}</div>` + table(["Place", "Racer", "Score", "Rating", "Uncertainty", "Races", "Last raced"],
+      rows.map((r, i) => [i + 1, esc(r.pilot), n1(r.score), n0(r.rating), n1(r.uncertainty), r.events, esc(r.last_raced)]))};
   },
 };
 
-$("go").onclick = run;
-$("sample").onclick = async () => { await loadSample(); run(); };
-$("clear").onclick = () => { $("data").value = ""; $("visitors").value = ""; $("asof").value = ""; $("out").hidden = true; $("err").textContent = ""; };
+// ---------- share images ----------
+function drawCard(c) {
+  const cv = $("card"), x = cv.getContext("2d"), W = 1080, H = 1350, P = 80, ACC = siteColour();
+  const font = (w, s) => `${w} ${s}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  const fit = (t, max) => { t = String(t); if (x.measureText(t).width <= max) return t; while (t && x.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; };
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1a1b1f"); g.addColorStop(1, "#101113");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = ACC; x.fillRect(P, P, 90, 10);
+  if (logo) { const L = 120, k = Math.min(L / logo.width, L / logo.height); x.drawImage(logo, W - P - logo.width * k, P - 20, logo.width * k, logo.height * k); }
+  let ts = 64; x.font = font(800, ts);
+  const TW = W - 2 * P - (logo ? 150 : 0);
+  while (ts > 40 && x.measureText(S.club || "Race results").width > TW) x.font = font(800, --ts);
+  x.fillStyle = "#fff"; x.fillText(fit(S.club || "Race results", TW), P, P + 100);
+  x.fillStyle = "#c9cbd1"; x.font = font(500, 40); x.fillText(fit(c.sub, W - 2 * P), P, P + 160);
+  if (c.note) { x.fillStyle = "#8a8f99"; x.font = font(400, 30); x.fillText(fit(c.note, W - 2 * P), P, P + 208); }
+  let top = P + 270;
+  if (c.rows) {
+    x.fillStyle = "#8a8f99"; x.font = font(600, 24); x.textAlign = "right"; x.fillText(c.head.toUpperCase(), W - P, top - 20); x.textAlign = "left";
+    const h = Math.min(c.rows.length > 7 ? 84 : 104, (H - top - 150) / Math.max(c.rows.length, 1));
+    c.rows.forEach(([pl, name, val], i) => {
+      const y = top + i * h;
+      if (i % 2 === 0) { x.fillStyle = "rgba(255,255,255,.04)"; x.fillRect(P - 20, y, W - 2 * P + 40, h); }
+      x.fillStyle = i < 3 ? ACC : "#8a8f99"; x.font = font(800, h > 90 ? 44 : 38); x.fillText(String(pl), P, y + h / 2 + 14);
+      x.fillStyle = "#fff"; x.font = font(i ? 500 : 700, h > 90 ? 46 : 40); x.fillText(fit(name, W - 2 * P - 300), P + 90, y + h / 2 + 15);
+      x.font = font(700, h > 90 ? 46 : 40); x.textAlign = "right"; x.fillText(String(val), W - P, y + h / 2 + 14); x.textAlign = "left";
+    });
+  } else if (c.awards) {
+    c.awards.forEach(([label, names], i) => {
+      const y = top + i * 230;
+      x.fillStyle = ACC; x.font = font(700, 30); x.fillText(label.toUpperCase(), P, y + 30);
+      x.fillStyle = "#fff"; x.font = font(700, names.length > 28 ? 44 : 58);
+      x.fillText(fit(names, W - 2 * P), P, y + 110);
+    });
+  } else if (c.duel) {
+    const [a, b, p, met] = c.duel;
+    x.fillStyle = "#fff"; x.font = font(800, 60); x.fillText(fit(a, W - 2 * P), P, top + 120);
+    x.fillStyle = "#8a8f99"; x.font = font(500, 36); x.fillText("vs", P, top + 210);
+    x.fillStyle = "#fff"; x.font = font(800, 60); x.fillText(fit(b, W - 2 * P), P, top + 300);
+    const by = top + 400, bw = W - 2 * P;
+    x.fillStyle = ACC; x.fillRect(P, by, bw * p / 100, 110); x.fillStyle = "#4a4f58"; x.fillRect(P + bw * p / 100, by, bw * (100 - p) / 100, 110);
+    x.fillStyle = "#fff"; x.font = font(800, 56); x.fillText(`${p} %`, P + 24, by + 76); x.textAlign = "right"; x.fillText(`${100 - p} %`, W - P - 24, by + 76); x.textAlign = "left";
+    x.fillStyle = "#c9cbd1"; x.font = font(400, 32); x.fillText("Chance of finishing ahead in their next race", P, by + 170);
+    if (met) x.fillText(met, P, by + 220);
+  }
+  x.fillStyle = "#8a8f99"; x.font = font(500, 26); x.fillText(`As of ${S.asOf}`, P, H - P + 10);
+  x.textAlign = "right"; x.fillStyle = "#c9cbd1"; x.fillText("RaceRank · madlab.github.io/RaceRank", W - P, H - P + 10); x.textAlign = "left";
+}
+
+// ---------- downloads ----------
+const fileBase = () => (S.club || "racerank").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "racerank";
+function save(name, blob) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function tableRows() {
+  const t = $("panel").querySelector("table");
+  return t ? [...t.rows].map(r => [...r.cells].map(c => c.classList.contains("drop") ? `(${c.textContent})` : c.textContent.trim())) : null;
+}
+function workbook() {
+  const wb = XLSX.utils.book_new(), used = new Set();
+  const add = (name, rows) => {
+    let n = name.replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31), k = 2;
+    while (used.has(n)) n = `${name.slice(0, 28)} ${k++}`;
+    used.add(n); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), n);
+  };
+  add("About", [[`${S.club || "Results"}: RaceRank results as of ${S.asOf}`], [`Rule set: ${S.rules.name || ""}`], [`${S.events.length} races`], [],
+    ["Made with RaceRank, free and open source by MadLab:"], ["https://madlab.github.io/RaceRank/"], ["https://github.com/MadLab/RaceRank"]]);
+  for (const c of S.classes) add(`Ranking ${classLabel(c)}`, [["Place", "Racer", "Score", "Rating", "Uncertainty", "Races", "Last raced", "Missed-race fade"],
+    ...S.out.rankings[c].map((r, i) => [i + 1, r.pilot, r.score, Math.round(r.rating), r.uncertainty, r.events, r.last_raced, r.missed_race_fade || 0])]);
+  for (const c of champClasses()) for (const y of Object.keys(S.out.championships[c]).sort().reverse()) {
+    const t = S.out.championships[c][y]; if (!t.length) continue;
+    add(`${y} ${c}`, [["Place", "Racer", "Points", "Wins", "Podiums", "Races", ...t[0].results.map((_, i) => `Race ${i + 1}`)],
+      ...t.map((r, i) => [i + 1, r.pilot, r.points, r.wins, r.podiums, r.finals, ...r.results.map(x => x == null ? "" : x < 0 ? `(${-x})` : x)])]);
+  }
+  add("Awards", [["Year", "Racer of the Year", "Overall Champion", "Rookie of the Year", "Most Improved"],
+    ...Object.keys(S.out.awards).sort().reverse().map(y => [y, ...["driver_of_the_year", "overall_champion", "rookie_of_the_year", "most_improved"].map(k => (S.out.awards[y][k] || []).join(", "))])]);
+  for (const c of Object.keys(S.out.visitors)) if (S.out.visitors[c].length) add(`Visitors ${classLabel(c)}`, [["Place", "Racer", "Score", "Rating", "Uncertainty", "Races", "Last raced"],
+    ...S.out.visitors[c].map((r, i) => [i + 1, r.pilot, r.score, Math.round(r.rating), r.uncertainty, r.events, r.last_raced])]);
+  return wb;
+}
+
 $("open").onclick = () => $("file").click();
-$("file").onchange = async e => { const f = e.target.files[0]; if (!f) return; $("data").value = await f.text(); $("asof").value = ""; run(); };
-loadSample().then(run);
+$("file").onchange = e => e.target.files[0] && openFile(e.target.files[0]);
+$("example").onclick = loadExample;
+$("loadsheet").onclick = loadSheet;
+$("dlxlsx").onclick = () => XLSX.writeFile(workbook(), `${fileBase()}-results-${S.asOf}.xlsx`);
+$("savecard").onclick = () => $("card").toBlob(b => save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.png`, b));
+$("copytab").onclick = async () => {
+  const rows = tableRows(); if (!rows) return;
+  await navigator.clipboard.writeText(rows.map(r => r.join("\t")).join("\n"));
+  $("copied").textContent = "Copied. Paste it into Google Sheets or any spreadsheet.";
+  setTimeout(() => $("copied").textContent = "", 4000);
+};
+$("csvtab").onclick = () => {
+  const rows = tableRows(); if (!rows) return;
+  save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.csv`, new Blob([rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n")], {type: "text/csv"}));
+};
+loadExample();
 </script>
 </body>
 </html>

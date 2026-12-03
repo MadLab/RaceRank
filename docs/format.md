@@ -1,5 +1,17 @@
 # Input format
 
+## Workbook (Excel or Google Sheets)
+
+The easiest way. Start from `examples/racerank-template.xlsx` (empty) or `examples/racerank-example.xlsx` (filled in with a made-up club).
+
+- **One tab per season and class**, named like `2026 Open`. The class is the tab's name without the year. Columns: `date`, `racer`, `finish`, and optionally `qualifying` and `fastest lap` (an `x`). One row per racer per race; blank rows are fine. The racer column can also be called `pilot`, `driver`, `rider`, `runner`, `athlete` or `name`.
+- **Racers** tab (optional): `racer`, `visitor` (an `x` for racers from outside the club), `also written as` (other spellings of the name, comma-separated).
+- **Settings** tab (optional): `setting`, `value`.
+  - The club site: `club name`, `sport`, `language` (English or Spanish), `colour` (such as `#2a7de1`), `logo` (an https link to an image) and `web address` (lower-case letters, numbers and hyphens). The playground and RaceRank club sites read the same tab.
+  - The maths: `rule set`, `as of`, or any single rule by its path, such as `championship.max_counted`.
+
+Read it with `readTabs` (JavaScript) or `racerank.io.read_xlsx` (Python, needs `openpyxl`).
+
 ## Events file (JSON)
 
 ```json
