@@ -2,11 +2,30 @@
 
 Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
 
+## Give your club its own rankings site: [RacingRank](https://racingrank.com)
+
+**Your club's rankings, championships, title races and season awards, on a site of its own, with no code.** Paste your results, link your spreadsheet or import from your timing system, and [RacingRank](https://racingrank.com) builds your club a full site like RaceRank CR below:
+
+- a ranking for every class, updated after every race;
+- championship standings with each racer's chances of the title;
+- season awards: champion, rookie of the year, most improved;
+- a page for every racer, with their history, best results and rivals;
+- head-to-head rivalries: who beats whom, and the odds next time;
+- images to share on WhatsApp, Instagram and Facebook after every race.
+
+Free at yourclub.racingrank.com, or on your club's own domain. RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race.
+
+### [**Get your club's site at racingrank.com**](https://racingrank.com)
+
+### [See it in use: RaceRank CR](https://racerankcr.com)
+
+[![RaceRank CR, a site built on RaceRank](docs/img/racerankcr.png)](https://racerankcr.com)
+
+[RaceRank CR](https://racerankcr.com) is built on RaceRank: rankings, championships with title forecasts, season awards, a page for every racer, head-to-head rivalries and share images, for RC cars, sim racing and FPV drones in Costa Rica, with races back to 2005. It shows what a full site can do with RaceRank.
+
 ### [Try it in your browser: the RaceRank playground](https://madlab.github.io/RaceRank/)
 
 Copy the example spreadsheet (a tab per season and class), clear it for your club, open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
-
-**Want a website for your club, with no code?** [RacingRank](https://racingrank.com) (coming soon) gives any racing club its own rankings, championships and awards site, made from its results spreadsheet, built on RaceRank.
 
 Made by [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
 
@@ -181,10 +200,6 @@ To try the playground page locally:
 ```bash
 mkdir -p _site && cp web/* _site/ && cp -r js examples _site/ && python3 -m http.server -d _site
 ```
-
-## See it in use
-
-[RaceRank CR](https://racerankcr.com) is built on RaceRank: rankings, championships with title forecasts, season awards, a page for every racer, head-to-head rivalries and share images, for RC cars, sim racing and FPV drones in Costa Rica. It shows what a full site can do with RaceRank.
 
 ## Please link back
 
