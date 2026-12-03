@@ -2,7 +2,11 @@
 
 Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
 
-**Try it in your browser:** [madlab.github.io/RaceRank](https://madlab.github.io/RaceRank/). Keep your results in the spreadsheet template (a tab per season and class), open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
+### [Try it in your browser: the RaceRank playground](https://madlab.github.io/RaceRank/)
+
+Keep your results in the spreadsheet template (a tab per season and class), open it there, and download every ranking, championship table and award as one Excel file, with images to share. Nothing is uploaded.
+
+**Want a website for your club, with no code?** [RacingRank](https://racingrank.com) (coming soon) gives any racing club its own rankings, championships and awards site, made from its results spreadsheet, built on RaceRank.
 
 Made by [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
 

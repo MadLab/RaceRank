@@ -17,7 +17,11 @@ h1 span{color:var(--accent)}
 h1 small{font-size:14px;font-weight:500;color:var(--muted)}
 h2{font-size:17px;margin:0 0 6px}
 a{color:var(--accent)}
-.lead{color:var(--muted);margin:0 0 20px;max-width:75ch}
+.lead{color:var(--muted);margin:0 0 16px;max-width:75ch}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center;margin-bottom:20px}
+.heroimg img{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);transform:rotate(2deg)}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.heroimg img{max-width:180px;transform:none}}
+.exnote{background:var(--soft);border-radius:6px;padding:10px 14px;margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .step b{display:block;margin-bottom:4px}
@@ -61,7 +65,9 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
   <h1>Race<span>Rank</span> Playground <small>by <a href="https://madlab.com">MadLab</a></small></h1>
   <a href="https://github.com/MadLab/RaceRank">Code and docs on GitHub</a>
 </header>
-<p class="lead">Rankings, championships, season awards and images to share, for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing. Keep your results in a spreadsheet, open it here, and download the answers. Everything runs in your browser: nothing is uploaded.</p>
+<div class="hero"><div><p class="lead">Rankings, championships, season awards and images to share, for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing. Keep your results in a spreadsheet, open it here, and download the answers. Everything runs in your browser: nothing is uploaded.</p>
+  <p><button id="seeex">See what you get</button> <span class="note">A made-up club's three seasons, worked out below.</span></p></div>
+  <a href="#out" id="heroimg" class="heroimg" aria-label="See the example's results"><img id="preview" alt="A share image from the example: a class ranking" hidden></a></div>
 
 <section class="card">
   <div class="steps">
@@ -69,7 +75,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
       <span class="note">A tab per season and class, one row per racer per race. <a href="./examples/racerank-template.xlsx" download>Download the empty template</a> or <a href="./examples/racerank-example.xlsx" download>a filled-in example</a> for Excel, Numbers or LibreOffice, or <a href="https://docs.google.com/spreadsheets/d/1jJUYJNVxa3RGGEKiD0IC25j6Ird1oIEOxgDyidd6PZM/copy" target="_blank" rel="noopener">copy the example into Google Sheets</a>.</span></div>
     <div class="step"><b>2. Open it here</b>
       <span class="note">Open the file, or paste a Google Sheet's link (shared as "anyone with the link can view").</span>
-      <div class="row" style="margin-top:8px"><button id="open">Open your workbook</button><button class="ghost" id="example">Try the example</button></div>
+      <div class="row" style="margin-top:8px"><button id="open">Open your workbook</button><button class="ghost" id="example">See the example</button></div>
       <input id="file" type="file" accept=".xlsx,.xls,.ods" hidden></div>
     <div class="step"><b>3. Download the answers</b>
       <span class="note">Every table as one Excel file, and an image of each to share.</span></div>
@@ -82,6 +88,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 
 <section class="card" id="out" hidden>
   <div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 id="outtitle" style="margin:0"></h2><button id="dlxlsx">Download all results (Excel)</button></div>
+  <p class="exnote" id="exnote" hidden><b>This is the made-up example.</b> Open your own workbook above to see your club here instead.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panel"></div>
   <div class="row" id="tablebtns">
@@ -96,6 +103,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
   </div>
 </section>
 
+<p class="note" style="margin-top:28px"><b>Want a website for your club, with no code?</b> <a href="https://racingrank.com">RacingRank</a> (coming soon) gives any racing club its own rankings, championships and awards site from this same spreadsheet.</p>
 <footer>RaceRank is free and open source (Apache 2.0), made by <a href="https://madlab.com">MadLab</a>. Ratings use Glicko-2. <a href="https://github.com/MadLab/RaceRank/blob/main/docs/format.md">Input format</a> · <a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">Why each rule</a><br>If you share these results online, please link to RaceRank and MadLab, so more people can find it, use it and help improve it.</footer>
 </main>
 
@@ -120,7 +128,8 @@ function tabsFromWorkbook(buf) {
   const wb = XLSX.read(buf, {type: "array"});
   return Object.fromEntries(wb.SheetNames.map(n => [n, XLSX.utils.sheet_to_json(wb.Sheets[n], {header: 1, raw: true, defval: ""})]));
 }
-function use(d, source) {
+function use(d, source, example = false) {
+  $("exnote").hidden = !example;
   $("err").textContent = "";
   if (!d.events.length) return fail("No results found. Each season tab needs a header row with date, racer and finish.");
   D = d;
@@ -137,7 +146,11 @@ async function openFile(f) {
 }
 async function loadExample() {
   const buf = await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer();
-  use(R.readTabs(tabsFromWorkbook(buf)), "the example workbook");
+  use(R.readTabs(tabsFromWorkbook(buf)), "the example workbook", true);
+}
+async function showExample() {
+  if ($("exnote").hidden) await loadExample();
+  $("out").scrollIntoView({behavior: "smooth", block: "start"});
 }
 async function loadSheet() {
   const url = $("sheet").value.trim(), id = (url.match(/\/spreadsheets\/d\/([\w-]+)/) || [])[1];
@@ -203,7 +216,7 @@ function show(name) {
   $("panel").querySelectorAll("select,input").forEach(el => el.onchange = el.oninput = () => { keep[el.id] = el.value; show(name); });
   $("copytab").hidden = $("csvtab").hidden = !$("panel").querySelector("table");
   $("share").hidden = !v.card;
-  if (v.card) drawCard(v.card);
+  if (v.card) { drawCard(v.card); if ($("preview").hidden) { $("preview").src = $("card").toDataURL("image/png"); $("preview").hidden = false; } }
 }
 const pickClass = list => list.includes(keep.cls) ? keep.cls : list[0];
 const champClasses = () => Object.keys(S.out.championships);
@@ -362,7 +375,9 @@ function workbook() {
 
 $("open").onclick = () => $("file").click();
 $("file").onchange = e => e.target.files[0] && openFile(e.target.files[0]);
-$("example").onclick = loadExample;
+$("example").onclick = showExample;
+$("seeex").onclick = showExample;
+$("heroimg").onclick = e => { e.preventDefault(); showExample(); };
 $("loadsheet").onclick = loadSheet;
 $("dlxlsx").onclick = () => XLSX.writeFile(workbook(), `${fileBase()}-results-${S.asOf}.xlsx`);
 $("savecard").onclick = () => $("card").toBlob(b => save(`${fileBase()}-${tab.toLowerCase().replace(/\W+/g, "-")}.png`, b));
