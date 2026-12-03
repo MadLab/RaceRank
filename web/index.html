@@ -20,6 +20,7 @@ a{color:var(--accent)}
 .lead{color:var(--muted);margin:0 0 16px;max-width:75ch}
 .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;margin-bottom:20px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.sheetcap{padding:6px 10px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}.sheetcap b{color:var(--ink)}
 .sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sheet th,.sheet td{border:1px solid var(--line);padding:3px 6px;text-align:left;white-space:nowrap}
 .sheet th{background:var(--soft);font-weight:600}
@@ -150,14 +151,44 @@ async function openFile(f) {
   } catch (e) { fail("Couldn't read that file: " + e.message); }
 }
 let EXAMPLE = null;  // the example workbook's tabs, read once
-const exampleTabs = async () => EXAMPLE ||= tabsFromWorkbook(await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer());
+// each visit dresses the made-up example as a different sport, with its own made-up club and classes
+// (the racers and results stay the same). Every club here is invented.
+const THEMES = [
+  {sport: "RC cars", who: "driver", classes: ["Buggy", "Touring"], colour: "#e4572e", clubs: ["Gravel Gremlins RC", "The Remote Possibility Club", "Tiny Tyre Society"]},
+  {sport: "Karting", who: "driver", classes: ["Senior", "Rental"], colour: "#f2a541", clubs: ["Late Brakers Kart Club", "Apex Predators Karting", "Sideways Sundays"]},
+  {sport: "Sim racing", who: "driver", classes: ["GT3", "Formula"], colour: "#7b61ff", clubs: ["Couch Grand Prix League", "Pixel Pit Lane", "Lag-Free Legends"]},
+  {sport: "FPV drones", who: "pilot", classes: ["Spec", "Open"], colour: "#00a6a6", clubs: ["Prop Wash Pilots", "The Gate Crashers", "Low Battery Racing"]},
+  {sport: "Running", who: "runner", classes: ["5K", "10K"], colour: "#2a9d8f", clubs: ["Wrong Turn Running Club", "Second Breakfast Runners", "Hill Haters 5K"]},
+  {sport: "Cycling", who: "rider", classes: ["Road", "Gravel"], colour: "#e76f51", clubs: ["Headwind Complainers CC", "Chain Reaction Velo", "Saddle Sore Sunday Ride"]},
+  {sport: "Swimming", who: "athlete", classes: ["Freestyle", "Open Water"], colour: "#1d7fd1", clubs: ["Chlorine Dreams Swim Club", "The Lane Hogs", "Cold Shock Masters"]},
+  {sport: "Rowing", who: "athlete", classes: ["Sprint", "Head Race"], colour: "#3a86ff", clubs: ["Catch a Crab Rowing", "Early Alarm Boat Club", "Blister Sisters Rowing"]},
+  {sport: "Car racing", who: "driver", classes: ["Club", "Pro-Am"], colour: "#d62828", clubs: ["Understeer Anonymous", "Track Day Heroes", "Weekend Warriors Motorsport"]},
+  {sport: "Soapbox racing", who: "driver", classes: ["Junior", "Open"], colour: "#ff7f11", clubs: ["Gravity Is Our Engine", "Hill Bombers Derby", "No Pedals Racing Club"]},
+];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const THEME = (t => ({...t, club: pick(t.clubs)}))(pick(THEMES));
+function dress(tabs) {
+  const cls = {Open: THEME.classes[0], Masters: THEME.classes[1]}, out = {};
+  for (const [name, rows] of Object.entries(tabs)) {
+    const m = name.match(/^((?:19|20)\d\d) (Open|Masters)$/);
+    if (m) { out[`${m[1]} ${cls[m[2]]}`] = rows.map((r, i) => i ? r : r.map(c => String(c).toLowerCase() === "racer" ? THEME.who : c)); continue; }
+    if (name === "Racers") { out[THEME.who[0].toUpperCase() + THEME.who.slice(1) + "s"] = rows.map((r, i) => i ? r : r.map(c => c === "racer" ? THEME.who : c)); continue; }
+    if (name === "Settings") {
+      const set = {"club name": THEME.club, sport: THEME.sport, colour: THEME.colour, "web address": THEME.club.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")};
+      out[name] = rows.map(r => r[0] in set ? [r[0], set[r[0]], ...r.slice(2)] : r); continue;
+    }
+    out[name] = rows;
+  }
+  return out;
+}
+const exampleTabs = async () => EXAMPLE ||= dress(tabsFromWorkbook(await (await fetch("./examples/racerank-example.xlsx")).arrayBuffer()));
 async function loadExample() { use(R.readTabs(await exampleTabs()), "the example workbook", true); }
 // the example as it goes in: a season tab's first rows, nothing worked out yet
 async function previewExample() {
   const tabs = await exampleTabs(), names = Object.keys(tabs), first = names.find(n => /^(19|20)\d\d\s/.test(n));
   const rows = tabs[first].filter(r => r.some(c => c !== "")).slice(0, 9);
   const cell = c => typeof c === "number" && c > 30000 ? R.isoDate(c) : c;
-  $("sheetprev").innerHTML = `<div class="stabs">${names.map(n => `<span class="${n === first ? "on" : ""}">${esc(n)}</span>`).join("")}</div>
+  $("sheetprev").innerHTML = `<div class="sheetcap">Today's made-up club: <b>${esc(THEME.club)}</b> · ${esc(THEME.sport)}</div><div class="stabs">${names.map(n => `<span class="${n === first ? "on" : ""}">${esc(n)}</span>`).join("")}</div>
     <table>${rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(cell(c))}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`;
 }
 async function showExample() {
