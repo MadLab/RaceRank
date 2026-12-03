@@ -241,10 +241,13 @@ export function season(finals, visitors = [], rules, points = placePoints) {
   return order.map(p => rows.get(p));
 }
 /** The finals of one season (a year, and a class when given), in date order, for season(). */
-export const finalsFromEvents = (events, year, cls = null, practice = false) => [...events]
-  .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
-  .filter(e => e.date.startsWith(year) && e.finish?.length && (cls === null || (e.class || "") === cls) && (practice || !e.practice))
-  .map(e => ({order: [...e.finish].sort((a, b) => a[1] - b[1]).map(x => x[0]), fastest: e.fastest}));
+export const finalsFromEvents = (events, year, cls = null, practice = false, division = null) => {
+  const keep = (e, p) => division === null || (e.divisions || {})[p] === division;
+  return [...events]
+    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
+    .filter(e => e.date.startsWith(year) && e.finish?.length && (cls === null || (e.class || "") === cls) && (practice || !e.practice))
+    .map(e => ({order: [...e.finish].sort((a, b) => a[1] - b[1]).map(x => x[0]).filter(p => keep(e, p)), fastest: keep(e, e.fastest ?? null) ? e.fastest : null}));
+};
 
 // ---------- predictions ----------
 
@@ -375,6 +378,8 @@ export function compute(events, asOf, rules, visitors = []) {
   for (const c of classes) for (const y of [...new Set(events.filter(e => (e.class || "") === c).map(e => e.date.slice(0, 4)))].sort()) {
     const t = season(finalsFromEvents(events, y, c), visitors, rules); (out.championships[c] ||= {})[y] = t;
     if (t.length) (champs[y] ||= []).push(t[0].pilot);
+    const divs = [...new Set(events.filter(e => (e.class || "") === c && e.date.startsWith(y)).flatMap(e => Object.values(e.divisions || {})))].sort();
+    for (const d of divs) (out.championships[c ? `${c} · ${d}` : d] ||= {})[y] = season(finalsFromEvents(events, y, c, false, d), visitors, rules);
   }
   const [levels, races] = seasonLevels(events, rules, visitors);
   out.awards = seasonAwards(levels, races, champs, rules);
@@ -393,7 +398,9 @@ export function isoDate(v) {
 
 /**
  * Events from a workbook: {tab name: rows (arrays of cells)}. See docs/format.md.
- * - Results tabs have a header row with date, pilot and finish (or qualifying); optional: fastest lap, class, event.
+ * - Results tabs have a header row with date, pilot and finish (or qualifying); optional: fastest lap, class, division,
+ *   subclass, car, race (or event), practice. See read_tabs in racerank/io.py for what each means; divisions named in
+ *   the "separate divisions" setting are ranked as their own class.
  *   The class is the tab's name without its year ("2026 Buggy" is Buggy) unless the tab has a class column.
  * - The racer column may be called racer, pilot, driver, rider, runner, athlete or name.
  * - A "Racers" tab (or Pilots, Drivers, Riders, Runners, Athletes): racer, visitor (x), also written as (other spellings, comma-separated).
@@ -407,7 +414,7 @@ export function readTabs(tabs) {
   const low = x => String(x ?? "").trim().toLowerCase(), yes = x => x === true || /^(x|yes|y|1|true)$/i.test(String(x ?? "").trim());
   const names = Object.keys(tabs), find = (...n) => names.find(t => n.includes(low(t)));
   const WHO = ["racer", "pilot", "driver", "rider", "runner", "athlete", "name"], who = h => WHO.map(n => h.indexOf(n)).find(i => i >= 0) ?? -1;
-  const alias = {}, visitors = new Set(), settings = {rules: "default", changes: {}, site: {}};
+  const alias = {}, visitors = new Set(), settings = {rules: "default", changes: {}, site: {}, separate: new Set()};
   const pt = find("racers", "pilots", "drivers", "riders", "runners", "athletes");
   if (pt) {
     const [h, ...rows] = tabs[pt], c = n => h.map(low).indexOf(n);
@@ -422,6 +429,7 @@ export function readTabs(tabs) {
     const k = low(k0); if (!k || k.startsWith("#") || v === "" || v == null) continue;
     if (k === "rule set") settings.rules = String(v).trim();
     else if (k === "as of") settings.asOf = isoDate(v);
+    else if (k === "separate divisions") settings.separate = new Set(String(v).split(",").map(x => x.trim().toLowerCase()).filter(Boolean));
     else if (SITE_SETTINGS[k]) settings.site[SITE_SETTINGS[k]] = String(v).trim();
     else if (k.includes(".")) {
       let val = v; if (typeof v === "string" && /^[\[{]/.test(v.trim())) val = JSON.parse(v);
@@ -434,7 +442,8 @@ export function readTabs(tabs) {
     const rows = tabs[name] || [], hi = rows.findIndex(r => r && r.some(x => low(x) === "date") && who(r.map(low)) >= 0);
     if (hi < 0) continue;
     const h = rows[hi].map(low), c = (...n) => n.map(x => h.indexOf(x)).find(i => i >= 0) ?? -1;
-    const cD = c("date"), cP = who(h), cF = c("finish"), cQ = c("qualifying", "speed"), cL = c("fastest lap", "fastest"), cC = c("class"), cE = c("event"), cV = c("visitor");
+    const cD = c("date"), cP = who(h), cF = c("finish"), cQ = c("qualifying", "speed"), cL = c("fastest lap", "fastest"), cC = c("class"), cE = c("race", "event"), cV = c("visitor");
+    const cDv = c("division"), cS = c("subclass"), cCar = c("car"), cPr = c("practice");
     if (cF < 0 && cQ < 0) continue;
     const tabClass = String(name).replace(/(^|\s)(19|20)\d\d(\s|$)/, " ").trim();
     const info = {name, class: tabClass, races: new Set(), rows: 0};
@@ -443,13 +452,19 @@ export function readTabs(tabs) {
       const date = isoDate(r[cD]); let pilot = String(r[cP] ?? "").trim();
       if (!/^\d{4}-\d\d-\d\d$/.test(date) || !pilot) continue;
       pilot = alias[pilot.toLowerCase()] || pilot;
-      const cls = cC >= 0 && String(r[cC] ?? "").trim() ? String(r[cC]).trim() : tabClass, ev = cE >= 0 ? String(r[cE] ?? "").trim() : "";
-      const key = [date, cls, ev].join("\u0000");
-      if (!events.has(key)) events.set(key, {date, ...(cls ? {class: cls} : {}), ...(ev ? {event: ev} : {})});
+      let cls = cC >= 0 && String(r[cC] ?? "").trim() ? String(r[cC]).trim() : tabClass;
+      const txt = i => i >= 0 ? String(r[i] ?? "").trim() : "", ev = txt(cE), sub = txt(cS), car = txt(cCar);
+      let div = txt(cDv);
+      if (div && settings.separate.has(div.toLowerCase())) { cls = `${cls} ${div}`.trim(); div = ""; }  // its own class: no division table inside it
+      const key = [date, cls, ev, sub].join("\u0000");
+      if (!events.has(key)) events.set(key, {date, ...(cls ? {class: cls} : {}), ...(ev ? {event: ev} : {}), ...(sub ? {subclass: sub} : {})});
       const e = events.get(key), f = parseInt(r[cF], 10), q = parseInt(r[cQ], 10);
       if (!isNaN(f)) (e.finish ||= []).push([pilot, f]);
       if (!isNaN(q)) (e.speed ||= []).push([pilot, q]);
       if (cL >= 0 && yes(r[cL])) e.fastest = pilot;
+      if (div) (e.divisions ||= {})[pilot] = div;
+      if (car) (e.cars ||= {})[pilot] = car;
+      if (cPr >= 0 && yes(r[cPr])) e.practice = true;
       if (cV >= 0 && yes(r[cV])) visitors.add(pilot);
       info.races.add(key); info.rows++;
     }

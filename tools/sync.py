@@ -46,6 +46,17 @@ def vectors():
     wb = openpyxl.load_workbook(os.path.join(ROOT, "examples", "racerank-example.xlsx"), data_only=True)
     tabs = {ws.title: [[iso_date(x) if hasattr(x, "year") else x for x in r] for r in ws.iter_rows(values_only=True)] for ws in wb.worksheets}
     cases["workbook"] = {"input": tabs, "output": read_tabs(tabs)}
+    # the optional columns: class, division (one ranked on its own), subclass, car, race, practice
+    cols = ["date", "race", "class", "division", "subclass", "car", "racer", "finish", "practice"]
+    rows = [cols] + [["2026-03-07", "Round 1", "Buggy", d, s, car, p, f, None] for p, f, d, s, car in [
+        ("Ana", 1, "Pro", "Nitro", "MBX8"), ("Ben", 2, "Novice", "Nitro", "MBX8"), ("Cy", 3, "Pro", "Nitro", "RC8"),
+        ("Dee", 4, "Novice", "Nitro", None), ("Eve", 1, "Junior", "Electric", "RC8"), ("Fay", 2, "Junior", "Electric", None),
+        ("Gus", 1, "Pro", "Electric", "MBX8e"), ("Hal", 2, "Novice", "Electric", None)]] + [
+        ["2026-03-14", "Round 2", "Buggy", d, "Nitro", None, p, f, None] for p, f, d in [("Ben", 1, "Novice"), ("Ana", 2, "Pro"), ("Dee", 3, "Novice"), ("Cy", 4, "Pro")]] + [
+        ["2026-03-10", "", "Buggy", "Pro", "Nitro", None, p, f, "x"] for p, f in [("Cy", 1), ("Ana", 2), ("Gus", 3)]]
+    cols_tabs = {"2026": rows, "Settings": [["setting", "value"], ["separate divisions", "Junior"]]}
+    out = read_tabs(cols_tabs)
+    cases["columns"] = {"input": cols_tabs, "output": out, "compute": compute(out["events"], "2026-12-31", out["rules"], out["visitors"])}
     for name, c in cases.items():
         with open(os.path.join(ROOT, "tests", "vectors", name + ".json"), "w", encoding="utf-8") as f:
             json.dump(c, f, indent=1, ensure_ascii=False)

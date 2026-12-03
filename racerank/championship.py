@@ -92,9 +92,12 @@ def season(finals, visitors=(), rules=None, place_points=place_points):
     return [rows[p] for p in order]
 
 
-def finals_from_events(events, year, cls=None, practice=False):
-    """The finals of one season (a year, and a class when events have them), in date order, for season()."""
-    return [{"order": [p for p, _ in sorted(e["finish"], key=lambda x: x[1])], "fastest": e.get("fastest")}
+def finals_from_events(events, year, cls=None, practice=False, division=None):
+    """The finals of one season (a year, and a class when events have them), in date order, for season().
+    With a division, only that division's racers, in their order among themselves."""
+    keep = lambda e, p: division is None or e.get("divisions", {}).get(p) == division  # noqa: E731
+    return [{"order": [p for p, _ in sorted(e["finish"], key=lambda x: x[1]) if keep(e, p)],
+             "fastest": e.get("fastest") if keep(e, e.get("fastest")) else None}
             for e in sorted(events, key=lambda e: e["date"])
             if e["date"].startswith(year) and e.get("finish") and (cls is None or e.get("class", "") == cls)
             and (practice or not e.get("practice"))]

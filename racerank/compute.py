@@ -36,6 +36,9 @@ def compute(events, as_of, rules=None, visitors=()):
             out["championships"].setdefault(c, {})[y] = table
             if table:
                 champs.setdefault(y, []).append(table[0]["pilot"])
+            for d in sorted({v for e in events if e.get("class", "") == c and e["date"].startswith(y) for v in e.get("divisions", {}).values()}):
+                out["championships"].setdefault(f"{c} · {d}" if c else d, {})[y] = championship.season(
+                    championship.finals_from_events(events, y, c, division=d), visitors, rules)
     levels, races = awards.season_levels(events, rules, visitors)
     out["awards"] = awards.season_awards(levels, races, champs, rules)
     return out

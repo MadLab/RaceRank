@@ -74,8 +74,14 @@ def read_tabs(tabs):
     """Events from a workbook: {tab name: rows (lists of cells)}. The same as readTabs in js/racerank.js.
 
     - Results tabs have a header row with date, pilot and finish (or qualifying); optional: fastest lap,
-      class, event. The class is the tab's name without its year ("2026 Buggy" is Buggy) unless the tab
-      has a class column.
+      class, division, subclass, car, race (or event), practice. The class is the tab's name without its year
+      ("2026 Buggy" is Buggy) unless the tab has a class column.
+      - class: what is ranked together, such as a vehicle type (Buggy, Mini-Z).
+      - division: a skill or age group (Pro, Novice, Masters). Ranked with its class; championships also get a
+        table per division. Divisions named in the "separate divisions" setting are ranked as their own class.
+      - subclass: a separate result inside a class on the same day (nitro and electric buggy), ranked with its class.
+      - car: what the racer drove that day (free text).
+      - race: tells apart two races of one class on the same day.
     - The racer column may be called racer, pilot, driver, rider, runner, athlete or name.
     - A "Racers" tab (or Pilots, Drivers, Riders, Runners, Athletes): racer, visitor (x), also written as
       (other spellings, comma-separated).
@@ -90,7 +96,7 @@ def read_tabs(tabs):
     find = lambda *n: next((t for t in tabs if low(t) in n), None)  # noqa: E731
     WHO = ("racer", "pilot", "driver", "rider", "runner", "athlete", "name")
     who = lambda h: next((h.index(n) for n in WHO if n in h), -1)  # noqa: E731
-    alias, visitors, settings = {}, [], {"rules": "default", "changes": {}, "site": {}}
+    alias, visitors, settings = {}, [], {"rules": "default", "changes": {}, "site": {}, "separate": set()}
     pt = find("racers", "pilots", "drivers", "riders", "runners", "athletes")
     if pt and tabs[pt]:
         h = [low(x) for x in tabs[pt][0]]
@@ -114,6 +120,8 @@ def read_tabs(tabs):
             settings["rules"] = str(v).strip()
         elif k == "as of":
             settings["as_of"] = iso_date(v)
+        elif k == "separate divisions":
+            settings["separate"] = {x.strip().lower() for x in str(v).split(",") if x.strip()}
         elif k in SITE_SETTINGS:
             settings["site"][SITE_SETTINGS[k]] = str(v).strip()
         elif "." in k:
@@ -131,7 +139,8 @@ def read_tabs(tabs):
             continue
         h = [low(x) for x in rows[hi]]
         c = lambda *n: next((h.index(x) for x in n if x in h), -1)  # noqa: E731
-        cD, cP, cF, cQ, cL, cC, cE, cV = c("date"), who(h), c("finish"), c("qualifying", "speed"), c("fastest lap", "fastest"), c("class"), c("event"), c("visitor")
+        cD, cP, cF, cQ, cL, cC, cE, cV = c("date"), who(h), c("finish"), c("qualifying", "speed"), c("fastest lap", "fastest"), c("class"), c("race", "event"), c("visitor")
+        cDv, cS, cCar, cPr = c("division"), c("subclass"), c("car"), c("practice")
         if cF < 0 and cQ < 0:
             continue
         tab_class = re.sub(r"(^|\s)(19|20)\d\d(\s|$)", " ", str(name), count=1).strip()
@@ -144,8 +153,20 @@ def read_tabs(tabs):
             pilot = alias.get(pilot.lower(), pilot)
             cls = str(cell(cC)).strip() if cC >= 0 and str(cell(cC) or "").strip() else tab_class
             ev = str(cell(cE) or "").strip() if cE >= 0 else ""
-            key = (date, cls, ev)
-            e = events.setdefault(key, {"date": date, **({"class": cls} if cls else {}), **({"event": ev} if ev else {})})
+            div = str(cell(cDv) or "").strip() if cDv >= 0 else ""
+            sub = str(cell(cS) or "").strip() if cS >= 0 else ""
+            car = str(cell(cCar) or "").strip() if cCar >= 0 else ""
+            if div and div.lower() in settings["separate"]:
+                cls, div = f"{cls} {div}".strip(), ""  # its own class: no division table inside it
+            key = (date, cls, ev, sub)
+            e = events.setdefault(key, {"date": date, **({"class": cls} if cls else {}), **({"event": ev} if ev else {}),
+                                        **({"subclass": sub} if sub else {})})
+            if div:
+                e.setdefault("divisions", {})[pilot] = div
+            if car:
+                e.setdefault("cars", {})[pilot] = car
+            if cPr >= 0 and yes(cell(cPr)):
+                e["practice"] = True
             for col, kind in ((cF, "finish"), (cQ, "speed")):
                 try:
                     e.setdefault(kind, []).append([pilot, int(float(cell(col)))]) if col >= 0 and str(cell(col) or "").strip() else None

@@ -1,0 +1,680 @@
+{
+ "input": {
+  "2026": [
+   [
+    "date",
+    "race",
+    "class",
+    "division",
+    "subclass",
+    "car",
+    "racer",
+    "finish",
+    "practice"
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    "MBX8",
+    "Ana",
+    1,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Novice",
+    "Nitro",
+    "MBX8",
+    "Ben",
+    2,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    "RC8",
+    "Cy",
+    3,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Novice",
+    "Nitro",
+    null,
+    "Dee",
+    4,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Junior",
+    "Electric",
+    "RC8",
+    "Eve",
+    1,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Junior",
+    "Electric",
+    null,
+    "Fay",
+    2,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Pro",
+    "Electric",
+    "MBX8e",
+    "Gus",
+    1,
+    null
+   ],
+   [
+    "2026-03-07",
+    "Round 1",
+    "Buggy",
+    "Novice",
+    "Electric",
+    null,
+    "Hal",
+    2,
+    null
+   ],
+   [
+    "2026-03-14",
+    "Round 2",
+    "Buggy",
+    "Novice",
+    "Nitro",
+    null,
+    "Ben",
+    1,
+    null
+   ],
+   [
+    "2026-03-14",
+    "Round 2",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    null,
+    "Ana",
+    2,
+    null
+   ],
+   [
+    "2026-03-14",
+    "Round 2",
+    "Buggy",
+    "Novice",
+    "Nitro",
+    null,
+    "Dee",
+    3,
+    null
+   ],
+   [
+    "2026-03-14",
+    "Round 2",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    null,
+    "Cy",
+    4,
+    null
+   ],
+   [
+    "2026-03-10",
+    "",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    null,
+    "Cy",
+    1,
+    "x"
+   ],
+   [
+    "2026-03-10",
+    "",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    null,
+    "Ana",
+    2,
+    "x"
+   ],
+   [
+    "2026-03-10",
+    "",
+    "Buggy",
+    "Pro",
+    "Nitro",
+    null,
+    "Gus",
+    3,
+    "x"
+   ]
+  ],
+  "Settings": [
+   [
+    "setting",
+    "value"
+   ],
+   [
+    "separate divisions",
+    "Junior"
+   ]
+  ]
+ },
+ "output": {
+  "events": [
+   {
+    "date": "2026-03-07",
+    "class": "Buggy",
+    "event": "Round 1",
+    "subclass": "Electric",
+    "divisions": {
+     "Gus": "Pro",
+     "Hal": "Novice"
+    },
+    "cars": {
+     "Gus": "MBX8e"
+    },
+    "finish": [
+     [
+      "Gus",
+      1
+     ],
+     [
+      "Hal",
+      2
+     ]
+    ]
+   },
+   {
+    "date": "2026-03-07",
+    "class": "Buggy",
+    "event": "Round 1",
+    "subclass": "Nitro",
+    "divisions": {
+     "Ana": "Pro",
+     "Ben": "Novice",
+     "Cy": "Pro",
+     "Dee": "Novice"
+    },
+    "cars": {
+     "Ana": "MBX8",
+     "Ben": "MBX8",
+     "Cy": "RC8"
+    },
+    "finish": [
+     [
+      "Ana",
+      1
+     ],
+     [
+      "Ben",
+      2
+     ],
+     [
+      "Cy",
+      3
+     ],
+     [
+      "Dee",
+      4
+     ]
+    ]
+   },
+   {
+    "date": "2026-03-07",
+    "class": "Buggy Junior",
+    "event": "Round 1",
+    "subclass": "Electric",
+    "cars": {
+     "Eve": "RC8"
+    },
+    "finish": [
+     [
+      "Eve",
+      1
+     ],
+     [
+      "Fay",
+      2
+     ]
+    ]
+   },
+   {
+    "date": "2026-03-10",
+    "class": "Buggy",
+    "subclass": "Nitro",
+    "divisions": {
+     "Cy": "Pro",
+     "Ana": "Pro",
+     "Gus": "Pro"
+    },
+    "practice": true,
+    "finish": [
+     [
+      "Cy",
+      1
+     ],
+     [
+      "Ana",
+      2
+     ],
+     [
+      "Gus",
+      3
+     ]
+    ]
+   },
+   {
+    "date": "2026-03-14",
+    "class": "Buggy",
+    "event": "Round 2",
+    "subclass": "Nitro",
+    "divisions": {
+     "Ben": "Novice",
+     "Ana": "Pro",
+     "Dee": "Novice",
+     "Cy": "Pro"
+    },
+    "finish": [
+     [
+      "Ben",
+      1
+     ],
+     [
+      "Ana",
+      2
+     ],
+     [
+      "Dee",
+      3
+     ],
+     [
+      "Cy",
+      4
+     ]
+    ]
+   }
+  ],
+  "visitors": [],
+  "rules": {
+   "name": "RaceRank default",
+   "rating": {
+    "starting_rating": 1500,
+    "starting_rd": 200,
+    "starting_volatility": 0.06,
+    "tau": 0.5,
+    "max_rd": 350,
+    "max_volatility": 0.15,
+    "speed_weight": 1.0,
+    "age_half_life_years": 4,
+    "newcomer_at_class_average": true,
+    "leaderboard_rd_multiplier": 3,
+    "missed_race_fade": {
+     "points_per_race": 3,
+     "max_points": 150
+    }
+   },
+   "results": {
+    "speed_run_laps": 3
+   },
+   "practice": {
+    "weight": 1.0,
+    "short_run_share": 0.25
+   },
+   "championship": {
+    "points_table": [],
+    "per_pilot_beaten": 1,
+    "podium_bonus": [
+     20,
+     10,
+     5
+    ],
+    "fastest_lap_point": 1,
+    "min_field": 3,
+    "counted": "half_plus_one",
+    "max_counted": 10
+   },
+   "awards": {
+    "min_races": 6,
+    "min_field": 3,
+    "rookie_years": 3,
+    "rookie_races_before": 24,
+    "rookie_share_points": 50,
+    "rookie_max_winners": 3,
+    "improved_share_points": 50,
+    "improved_max_winners": 2
+   },
+   "predict": {
+    "pull": 1.1,
+    "pull_per_100_uncertainty": 0.6,
+    "pull_from_uncertainty": 60,
+    "shown_min": 10,
+    "shown_max": 90
+   },
+   "forecast": {
+    "simulations": 1500,
+    "seed": 7919
+   }
+  },
+  "as_of": null,
+  "site": {},
+  "tabs": [
+   {
+    "name": "2026",
+    "class": "",
+    "races": 5,
+    "rows": 15
+   }
+  ]
+ },
+ "compute": {
+  "as_of": "2026-12-31",
+  "rules": {
+   "name": "RaceRank default",
+   "rating": {
+    "starting_rating": 1500,
+    "starting_rd": 200,
+    "starting_volatility": 0.06,
+    "tau": 0.5,
+    "max_rd": 350,
+    "max_volatility": 0.15,
+    "speed_weight": 1.0,
+    "age_half_life_years": 4,
+    "newcomer_at_class_average": true,
+    "leaderboard_rd_multiplier": 3,
+    "missed_race_fade": {
+     "points_per_race": 3,
+     "max_points": 150
+    }
+   },
+   "results": {
+    "speed_run_laps": 3
+   },
+   "practice": {
+    "weight": 1.0,
+    "short_run_share": 0.25
+   },
+   "championship": {
+    "points_table": [],
+    "per_pilot_beaten": 1,
+    "podium_bonus": [
+     20,
+     10,
+     5
+    ],
+    "fastest_lap_point": 1,
+    "min_field": 3,
+    "counted": "half_plus_one",
+    "max_counted": 10
+   },
+   "awards": {
+    "min_races": 6,
+    "min_field": 3,
+    "rookie_years": 3,
+    "rookie_races_before": 24,
+    "rookie_share_points": 50,
+    "rookie_max_winners": 3,
+    "improved_share_points": 50,
+    "improved_max_winners": 2
+   },
+   "predict": {
+    "pull": 1.1,
+    "pull_per_100_uncertainty": 0.6,
+    "pull_from_uncertainty": 60,
+    "shown_min": 10,
+    "shown_max": 90
+   },
+   "forecast": {
+    "simulations": 1500,
+    "seed": 7919
+   }
+  },
+  "rankings": {
+   "Buggy": [
+    {
+     "pilot": "Ana",
+     "score": 1128.3,
+     "rating": 1599.6,
+     "uncertainty": 157.1,
+     "events": 3,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Ben",
+     "score": 1121.7,
+     "rating": 1621.6,
+     "uncertainty": 166.6,
+     "events": 2,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Cy",
+     "score": 1004.1,
+     "rating": 1475.4,
+     "uncertainty": 157.1,
+     "events": 3,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Gus",
+     "score": 947.3,
+     "rating": 1480.5,
+     "uncertainty": 176.7,
+     "events": 2,
+     "last_raced": "2026-03-10",
+     "missed_race_fade": 3
+    },
+    {
+     "pilot": "Dee",
+     "score": 893.6,
+     "rating": 1399.6,
+     "uncertainty": 168.7,
+     "events": 2,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Hal",
+     "score": 836.5,
+     "rating": 1429.8,
+     "uncertainty": 194.8,
+     "events": 1,
+     "last_raced": "2026-03-07",
+     "missed_race_fade": 9
+    }
+   ],
+   "Buggy Junior": [
+    {
+     "pilot": "Eve",
+     "score": 985.8,
+     "rating": 1570.2,
+     "uncertainty": 194.8,
+     "events": 1,
+     "last_raced": "2026-03-07",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Fay",
+     "score": 845.5,
+     "rating": 1429.8,
+     "uncertainty": 194.8,
+     "events": 1,
+     "last_raced": "2026-03-07",
+     "missed_race_fade": 0
+    }
+   ],
+   "overall": [
+    {
+     "pilot": "Ana",
+     "score": 1128.3,
+     "rating": 1599.6,
+     "uncertainty": 157.1,
+     "events": 3,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Ben",
+     "score": 1121.7,
+     "rating": 1621.6,
+     "uncertainty": 166.6,
+     "events": 2,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Cy",
+     "score": 1004.1,
+     "rating": 1475.4,
+     "uncertainty": 157.1,
+     "events": 3,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Eve",
+     "score": 979.8,
+     "rating": 1570.2,
+     "uncertainty": 194.8,
+     "events": 1,
+     "last_raced": "2026-03-07",
+     "missed_race_fade": 6
+    },
+    {
+     "pilot": "Gus",
+     "score": 947.3,
+     "rating": 1480.5,
+     "uncertainty": 176.7,
+     "events": 2,
+     "last_raced": "2026-03-10",
+     "missed_race_fade": 3
+    },
+    {
+     "pilot": "Dee",
+     "score": 893.6,
+     "rating": 1399.6,
+     "uncertainty": 168.7,
+     "events": 2,
+     "last_raced": "2026-03-14",
+     "missed_race_fade": 0
+    },
+    {
+     "pilot": "Fay",
+     "score": 839.5,
+     "rating": 1429.8,
+     "uncertainty": 194.8,
+     "events": 1,
+     "last_raced": "2026-03-07",
+     "missed_race_fade": 6
+    },
+    {
+     "pilot": "Hal",
+     "score": 833.5,
+     "rating": 1429.8,
+     "uncertainty": 194.8,
+     "events": 1,
+     "last_raced": "2026-03-07",
+     "missed_race_fade": 12
+    }
+   ]
+  },
+  "visitors": {
+   "Buggy": [],
+   "Buggy Junior": []
+  },
+  "championships": {
+   "Buggy": {
+    "2026": [
+     {
+      "pilot": "Ana",
+      "points": 35,
+      "finals": 2,
+      "wins": 1,
+      "podiums": 2,
+      "results": [
+       23,
+       12
+      ]
+     },
+     {
+      "pilot": "Ben",
+      "points": 35,
+      "finals": 2,
+      "wins": 1,
+      "podiums": 2,
+      "results": [
+       12,
+       23
+      ]
+     },
+     {
+      "pilot": "Cy",
+      "points": 6,
+      "finals": 2,
+      "wins": 0,
+      "podiums": 1,
+      "results": [
+       6,
+       0
+      ]
+     },
+     {
+      "pilot": "Dee",
+      "points": 6,
+      "finals": 2,
+      "wins": 0,
+      "podiums": 1,
+      "results": [
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "Buggy · Novice": {
+    "2026": []
+   },
+   "Buggy · Pro": {
+    "2026": []
+   },
+   "Buggy Junior": {
+    "2026": []
+   }
+  },
+  "awards": {
+   "2026": {}
+  }
+ }
+}
