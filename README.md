@@ -1,12 +1,10 @@
 # RaceRank
 
-Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [Glicko-2](http://www.glicko.net/glicko/glicko2.pdf).
+Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built on [our Glicko-2 library](https://github.com/MadLab/glicko2), in 13 languages.
 
 ## ▶️ [**Try it in your browser: the RaceRank playground**](https://madlab.github.io/RaceRank/)
 
 **[Open the playground](https://madlab.github.io/RaceRank/)**, press one button, and see every ranking, championship table, season award and share image for a made-up club. Then copy the example spreadsheet, put in your own club's results and see yours. Nothing is uploaded and nothing to install.
-
-[![The RaceRank playground](docs/img/playground.png)](https://madlab.github.io/RaceRank/)
 
 ## Give your club its own rankings site: [RacingRank](https://racingrank.com)
 
@@ -47,7 +45,7 @@ It's one JavaScript file with no dependencies (`js/racerank.js`, installable as 
 | `compute.py` | Everything at once, JSON in and JSON out |
 | `io.py`, `report.py` | Reading JSON or CSV results; printing tables |
 | `rules.py`, `rulesets/` | Every number RaceRank uses, in one file |
-| `glicko2.py` | Standard Glicko-2, checked against the worked example in Glickman's paper |
+| `glicko2.py` | Standard Glicko-2, checked against the worked example in Glickman's paper (also as [its own library in 13 languages](https://github.com/MadLab/glicko2)) |
 
 ## Example
 

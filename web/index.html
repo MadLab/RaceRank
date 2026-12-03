@@ -28,7 +28,7 @@ a{color:var(--accent)}
 .sheet .stabs{display:flex;gap:2px;padding:4px;background:var(--soft);overflow:hidden;white-space:nowrap}
 .sheet .stabs span{padding:2px 8px;border-radius:4px;color:var(--muted)}.sheet .stabs .on{background:var(--card);color:var(--ink);font-weight:600}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
-.promo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 18px;margin:0 0 18px}.promo p{margin:0;max-width:70ch}.promo b{font-size:17px}.promo .btn{white-space:nowrap}
+.promo{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 0 16px;font-size:14px;color:var(--muted)}.promo b{color:var(--ink)}
 .btn{display:inline-block;font-weight:600;border-radius:6px;padding:9px 16px;background:var(--accent);color:#fff;text-decoration:none}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:400;text-decoration:underline;cursor:pointer}
 .readbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px}.readbox .ok{margin:0}
@@ -83,7 +83,7 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
   <h1><a id="home" href="./" title="Start over">Race<span>Rank</span> Playground</a> <small>by <a href="https://github.com/robertgentel">Robert Gentel</a> at <a href="https://madlab.com">MadLab</a></small></h1>
   <a href="https://github.com/MadLab/RaceRank">Code and docs on GitHub</a>
 </header>
-<div class="promo"><p><b>Want this as your club's own website?</b> <a href="https://racingrank.com" style="color:inherit">RacingRank</a> builds it from your results and keeps it updated after every race: rankings, championships with title chances, awards, a page for every racer, rivalries and images to share. No code, free to start.</p><a class="btn" href="https://racingrank.com">Get your club's site</a></div>
+<p class="promo"><b>Want this as your club's own website?</b> <a href="https://racingrank.com">RacingRank</a> builds it from your results and updates it after every race. No code, free to start. <a href="https://racingrank.com">Get your club's site →</a></p>
 <div class="hero"><div><p class="lead">Rankings, championships, season awards and images to share, for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing. Keep your results in a spreadsheet, open it here, and download the answers. Everything runs in your browser: nothing is uploaded.</p>
   <p><button id="seeex">Work out the example</button> <span class="note">Shown here: a made-up club's results spreadsheet, as it goes in. Press the button to see the rankings, championships, awards and share images it gives.</span></p></div>
   <div class="sheet" id="sheetprev" aria-label="The example spreadsheet"></div></div>
