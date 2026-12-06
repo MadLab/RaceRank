@@ -1,6 +1,8 @@
 # RaceRank
 
-Ratings, rankings, championships and season awards for any kind of race: RC cars, karting, car racing, FPV drones, sim racing, running, cycling, swimming, rowing, or anything where several people race at once. Built with the [Glicko-2 library](https://github.com/MadLab/glicko2).
+RaceRank is an open-source JavaScript library and Node.js CLI for race rankings and championship scoring. Turn race results into leaderboards, season standings, title forecasts and awards. Use it for sim racing, RC cars, karting, car racing, FPV drones, running, cycling, swimming, or rowing. Racer ratings use [Glicko-2](https://github.com/MadLab/glicko2).
+
+[Install the library or CLI](#how-to-use-it) · [Build a Formula 1 leaderboard from Jolpica results](docs/jolpica-f1.md)
 
 ## ▶️ [**Try it in your browser: the RaceRank playground**](https://madlab.github.io/RaceRank/)
 
@@ -31,7 +33,7 @@ Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://mad
 
 ## What it works out
 
-It's one JavaScript file with no dependencies (`js/racerank.js`, installable as `@madlab/racerank`), plus a command line for Node.
+The library has no runtime dependencies. Import it as `@madlab/racerank` after installing from GitHub. The Node.js CLI accepts CSV or JSON race results.
 
 | Function or file | What it does |
 |---|---|
