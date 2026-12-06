@@ -124,7 +124,7 @@ It's one JavaScript file with no dependencies (`js/racerank.js`, installable as 
 **In your own code.** RaceRank is one small JavaScript file with no dependencies. It runs in browsers, Node, Deno and Cloudflare Workers. It only does the maths: you give it races, it gives back rankings, championships and awards. Reading spreadsheets is up to you (the playground's `web/sheets.js` is one way).
 
 ```bash
-npm install github:MadLab/RaceRank
+npm install github:MadLab/RaceRank#v0.1.0
 ```
 
 ```js
@@ -146,6 +146,8 @@ Or straight from a web page, with no install:
 ```
 
 The races format is in [docs/format.md](docs/format.md). Every rule is a setting (see Changing the rules below). The pieces can also be used one by one: `Ranking`, `season`, `seasonForecast`, `winChance` and the rest.
+
+For a complete integration, [turn Jolpica F1 results into a leaderboard](https://github.com/MadLab/RaceRank/blob/main/docs/jolpica-f1.md) and score how well the ratings predict later finishes.
 
 **On the command line.** With Node 20 or newer, RaceRank reads a results file (the events JSON or a CSV, see [docs/format.md](docs/format.md)) and prints ranking lists as tables, everything as JSON, or the prediction test:
 

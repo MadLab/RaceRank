@@ -43,6 +43,7 @@
     "type": "git",
     "url": "git+https://github.com/MadLab/RaceRank.git"
   },
+  "bugs": { "url": "https://github.com/MadLab/RaceRank/issues" },
   "author": "MadLab (https://madlab.com)",
   "license": "Apache-2.0",
   "devDependencies": {
