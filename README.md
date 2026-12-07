@@ -164,7 +164,7 @@ npx racerank backtest my_results.csv
 npx racerank backtest my_results.csv --rules my-club.json
 ```
 
-Keep the rule set with the lower log loss. [docs/why.md](docs/why.md) explains why each rule is set the way it is.
+Keep the rule set with the lower log loss. For the reasoning behind the defaults and the results of testing alternatives, see the [RaceRank rule guide](docs/why.md) and the [RaceRank Lab rule sensitivity study](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/02-rule-sensitivity.md).
 
 ## The method in short
 
