@@ -30,3 +30,7 @@ loss of 0.549 and a Brier score of 0.181. For a season analysis, use more rounds
 and cache the fetched responses to avoid repeated API calls. Formula 1 data comes
 from [Jolpica F1](https://github.com/jolpica/jolpica-f1)
 via its [results endpoint](https://github.com/jolpica/jolpica-f1/blob/main/docs/endpoints/results.md).
+
+For a longer evaluation across rating models, RaceRank Lab warms up the ratings,
+tunes parameters on earlier race days, and measures predictions on later days.
+[RaceRank Lab benchmark protocol](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/01-model-comparison.md#what-we-held-fixed)

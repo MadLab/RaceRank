@@ -2,6 +2,10 @@
 
 Read this before changing a rule. Each number in `rulesets/default.json` is here for a reason. To change one, run the prediction test (`node bin/racerank.mjs backtest`, or `npx racerank backtest` where RaceRank is installed) with both rule sets and keep the one that predicts better.
 
+## RaceRank Lab studies
+
+RaceRank Lab runs comparisons on the same race results in chronological order. Start with the [model comparison](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/01-model-comparison.md) for Glicko-2, Elo and OpenSkill. The [rule sensitivity study](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/02-rule-sensitivity.md) tests individual settings and records which questions need different data or measures.
+
 ## Results
 
 - **Speed counts, not only the finish.** A finishing order carries luck: crashes, breakdowns, traffic. Lap times show pace. Using both gives each event two honest signals.
@@ -9,6 +13,8 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 - **Everyone who started gets a place.** Breakdowns happen at any point of a race. Any cut-off, such as "finished 80 % of the race", is arbitrary. A pilot who quits has still raced.
 - **A non-starter has no finishing result in the rating.** A car can break before the start. Placing them last would say they lost to everyone in a race they never ran. They keep their speed result. They still score championship points, because they took part.
 - **Groups fixed before the race are separate results.** Pilots in different fixed groups never raced each other. Mains connected on the day, with bump-ups, stay one order, because the day's speed linked them.
+
+The Lab tested learning from separate mains versus a class-wide result. Both variants predicted the same published class-wide finishes. [Class-wide and separate-main results](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/02-rule-sensitivity.md#race-structure-and-practice)
 
 ## Reading a race day
 
@@ -56,6 +62,8 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 - **Newcomers start at the class's current average.** Classes differ in level. Starting everyone at 1500 places newcomers wrongly in a very strong or very weak class.
 - **Volatility is capped.** One freak result shouldn't make a rating swing for months afterwards.
 
+The Lab varied field weights, starting uncertainty and ratings, age weights, and the volatility cap one at a time. The model comparison describes the tested rating models separately. [Rating-rule results](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/02-rule-sensitivity.md#rating-updates) · [Model comparison setup](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/01-model-comparison.md#what-we-held-fixed)
+
 ## The ranking list
 
 - **Score = rating − 3 × uncertainty.** A pilot with a few lucky results can't top the list over pilots who have proved it many times. The margin shrinks as a pilot races more.
@@ -70,6 +78,8 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 ## Practice nights
 
 - **A practice night counts, but short slow runs don't.** A fast lap proves speed even in a short run. A slow time from someone who barely ran says nothing: it was a test or a shakedown. So only runs that are both short and in the slower half are left out. People can use practice as practice without being hurt.
+
+The Lab tested how much classified practice finishes help later forecasts. The short-run rule needs lap-level measurements. [Practice-weight results](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/02-rule-sensitivity.md#race-structure-and-practice)
 
 ## Championships
 
@@ -91,7 +101,9 @@ Read this before changing a rule. Each number in `rulesets/default.json` is here
 ## Predictions
 
 - **Chances are pulled toward 50 %.** When checked against real results, raw chances ran overconfident: 85 to 90 % predicted, about 84 % happened, and far worse for pilots with few races.
-- **Shown between 10 % and 90 %, rounded toward 50.** Racing is never certain, and a softer number is closer to the truth.
+- **Shown between 10 % and 90 %, rounded toward 50.** The display uses whole percentages and keeps even the strongest forecasts within those bounds.
+
+The Lab measured the effect of pulling probabilities toward 50% and compared displayed percentages with unrounded probabilities. See the browser chart for calibration across models. [Probability-rule results](https://github.com/MadLab/RaceRank-Lab/blob/main/reports/02-rule-sensitivity.md#prediction-probabilities) · [Calibration chart](https://madlab.github.io/RaceRank-Lab/)
 
 ---
 
