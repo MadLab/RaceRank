@@ -1,35 +1,9 @@
 # RaceRank
 
-RaceRank is an open-source JavaScript library and Node.js CLI for race rankings and championship scoring. Turn race results into leaderboards, season standings, title forecasts and awards. Use it for sim racing, RC cars, karting, car racing, FPV drones, running, cycling, swimming, or rowing. Racer ratings use [Glicko-2](https://github.com/MadLab/glicko2).
+RaceRank is an open-source JavaScript library and Node.js CLI for race rankings and championship scoring. Turn race results into leaderboards, season standings, title forecasts and awards. Use it for sim racing, RC cars, karting, car racing, FPV drones, running, cycling, swimming, or rowing. Racer ratings use Glicko-2.
 
-[Install the library or CLI](#how-to-use-it) · [Build a Formula 1 leaderboard from Jolpica results](docs/jolpica-f1.md)
-
-## ▶️ [**Try it in your browser: the RaceRank playground**](https://madlab.github.io/RaceRank/)
-
-**[Open the playground](https://madlab.github.io/RaceRank/)**, press one button, and see every ranking, championship table, season award and share image for a made-up club. Then copy the example spreadsheet, put in your own club's results and see yours. Nothing is uploaded and nothing to install.
-
-## Give your club its own rankings site: [RacingRank](https://racingrank.com)
-
-**Your club's rankings, championships, title races and season awards, on a site of its own, with no code.** Paste your results, link your spreadsheet or import from your timing system, and [RacingRank](https://racingrank.com) builds your club a full site like RaceRank CR below:
-
-- a ranking for every class, updated after every race;
-- championship standings with each racer's chances of the title;
-- season awards: champion, rookie of the year, most improved;
-- a page for every racer, with their history, best results and rivals;
-- head-to-head rivalries: who beats whom, and the odds next time;
-- images to share on WhatsApp, Instagram and Facebook after every race.
-
-Free at yourclub.racingrank.com, or on your club's own domain. RC cars, karting, car racing, drones, sim racing, running, cycling, rowing: any sport where people race.
-
-### [**Get your club's site at racingrank.com**](https://racingrank.com)
-
-### [See it in use: RaceRank CR](https://racerankcr.com)
-
-[![RaceRank CR, a site built on RaceRank](docs/img/racerankcr.png)](https://racerankcr.com)
-
-[RaceRank CR](https://racerankcr.com) is built on RaceRank: rankings, championships with title forecasts, season awards, a page for every racer, head-to-head rivalries and share images, for RC cars, sim racing and FPV drones in Costa Rica, with races back to 2005. It shows what a full site can do with RaceRank.
-
-Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com). This repository holds only the method: the maths and the rules. It has no real race data; every name and result in it is made up.
+- **[RaceRank Playground](https://madlab.github.io/RaceRank/)** lets you run the sample club or load your own spreadsheet. Results stay in your browser.
+- **[RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)** compares racing rating models on the same races. Explore where their predictions differ and reproduce the benchmarks.
 
 ## What it works out
 
@@ -165,6 +139,11 @@ npx racerank backtest my_results.csv
 ```
 
 `compute` writes one JSON document with the ranking lists, every season's championship table, the season awards and the rules used, so a site in any language can run it and read its output. Use `-` in place of the file name to read from standard input. `npx racerank --help` lists every option. In a copy of this repository, use `node bin/racerank.mjs` in place of `npx racerank`.
+
+## Related projects
+
+- [RacingRank](https://racingrank.com) is a hosted product for racing clubs to publish their rankings and championship standings on a site of their own.
+- [RaceRank CR](https://racerankcr.com) uses RaceRank to publish results and rankings for RC cars, sim racing and FPV drones in Costa Rica, with race history going back to 2005.
 
 ## Changing the rules
 
@@ -303,10 +282,6 @@ To try the playground page locally:
 mkdir -p _site && cp web/* _site/ && cp -r js examples _site/ && npx http-server _site
 ```
 
-## Please link back
-
-If you use RaceRank on a site or in an app, please keep a link to [madlab.com](https://madlab.com) and to [this repository](https://github.com/MadLab/RaceRank), for example in the footer: "Rankings by RaceRank, made by MadLab". It isn't required, but it helps more people find RaceRank, use it and help improve it.
-
 ## Licence
 
-Apache 2.0. See `LICENSE`. Copyright MadLab.
+Apache 2.0. See `LICENSE`. Copyright MadLab. Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com).
