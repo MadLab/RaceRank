@@ -155,6 +155,8 @@ Every number lives in [`rulesets/default.json`](rulesets/default.json): rating s
 
 Use it with `--rules my-club.json`, or `"rules": "my-club.json"` in the events file. In code, pass the object itself: `compute(races, "2026-12-31", {championship: {max_counted: 8}})`. `classic-points` (25, 18, 15...) comes included.
 
+[Planned presets for RC, FPV, and sim racing](docs/tuned-variants.md) describes how we’ll test and version tuned rule sets.
+
 For a rule that's more than a number, pass your own function. For example, `season(finals, visitors, rules, myPoints)` scores with your own points: `myPoints(place, field, rules)` gives the points for a place.
 
 **Check a change before you keep it.** The prediction test replays every race and measures how well the ratings predicted each one:
