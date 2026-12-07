@@ -1,7 +1,7 @@
 {
   "name": "@madlab/racerank",
-  "version": "0.1.0",
-  "description": "Ratings, rankings, championships and season awards for racing, from race results: the maths, with every rule a setting. Runs in browsers, Node, Deno and Cloudflare Workers; no dependencies.",
+  "version": "0.2.0",
+  "description": "Ratings, rankings, championships and season awards for racing, from race results: the maths, with every rule a setting. Runs in browsers, Node, Deno and Cloudflare Workers.",
   "type": "module",
   "main": "./js/racerank.js",
   "exports": {
@@ -20,6 +20,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "build:playground": "node tools/build-playground.mjs",
     "test": "node --test tests/*.test.mjs",
     "demo": "node examples/demo.mjs",
     "sync": "node tools/sync.mjs"
@@ -46,6 +47,9 @@
   "bugs": { "url": "https://github.com/MadLab/RaceRank/issues" },
   "author": "MadLab (https://madlab.com)",
   "license": "Apache-2.0",
+  "dependencies": {
+    "@madlab/glicko2": "git+https://github.com/MadLab/glicko2.git#8cfffbb2a38367eebcea0836cbe5728604334e31"
+  },
   "devDependencies": {
     "exceljs": "4.4.0"
   }

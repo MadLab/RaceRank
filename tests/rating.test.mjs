@@ -1,7 +1,7 @@
 // Ratings: Glicko-2 itself, how a race becomes games, and the ranking list.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Player, Ranking, fieldWeight, pairGames, update } from "../js/racerank.js";
+import { Player, Ranking, fieldWeight, pairGames, safeUpdate, update } from "../js/racerank.js";
 
 test("Glicko-2 gives the worked example in Glickman's paper", () => {
   const p = new Player(1500, 200, 0.06);
@@ -10,6 +10,25 @@ test("Glicko-2 gives the worked example in Glickman's paper", () => {
   assert.ok(Math.abs(q.rating - 1464.05) < 0.01, `rating ${q.rating}`);
   assert.ok(Math.abs(q.rd - 151.52) < 0.01, `RD ${q.rd}`);
   assert.ok(Math.abs(q.sigma - 0.05999) < 0.00001, `volatility ${q.sigma}`);
+});
+
+test("a result with negligible information grows uncertainty as an idle period", () => {
+  const p = new Player(1500, 100);
+  const cfg = {tau: 0.5, max_rd: 350, max_volatility: 0.1};
+  assert.deepEqual(safeUpdate(p, [[0, 1, 1, 1e-14]], cfg), update(p, []));
+});
+
+test("capped volatility is used to recalculate the rating and deviation", () => {
+  const p = new Player(1500, 200, 0.2);
+  const cfg = {tau: 0.5, max_rd: 350, max_volatility: 0.08};
+  const games = [[0, 0, 1, 1]];
+  assert.ok(update(p, games).sigma > cfg.max_volatility);
+
+  const q = safeUpdate(p, games, cfg);
+  const phi = 1 / Math.sqrt(1 / (p.phi ** 2 + cfg.max_volatility ** 2) + 0.25);
+  assert.equal(q.sigma, cfg.max_volatility);
+  assert.ok(Math.abs(q.phi - phi) < 1e-12);
+  assert.ok(Math.abs(q.mu - phi ** 2 * 0.5) < 1e-12);
 });
 
 test("field weight: a result of n pilots is worth the square root of n - 1 games", () => {

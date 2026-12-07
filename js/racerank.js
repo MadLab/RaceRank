@@ -1,8 +1,9 @@
 // RaceRank: ratings, rankings, championships and season awards for racing, built on Glicko-2.
 // Checked against fixed expected results (tests/vectors/) and unit tests (tests/).
-// Runs in browsers, Node, Deno and Cloudflare Workers; no dependencies. Explanations of each rule: docs/why.md.
+// Runs in browsers, Node, Deno and Cloudflare Workers. Explanations of each rule: docs/why.md.
 // Made by MadLab (https://madlab.com). Apache 2.0.
 
+import { rate } from "@madlab/glicko2";
 import { RULESETS } from "./rulesets.js";
 
 // ---------- rules ----------
@@ -47,17 +48,14 @@ export function idle(p, maxRd = 350, extra = 0) { p.phi = Math.min(Math.sqrt(p.p
 /** One rating period, as published by Glickman. games: [[opponentMu, opponentPhi, score, weight]]. */
 export function update(p, games, tau = 0.5, maxRd = 350, eps = 1e-6) {
   if (!games.length) { const q = p.copy(); idle(q, maxRd); return q; }
-  let vInv = 0, dSum = 0;
-  for (const [muJ, phiJ, s, w] of games) { const gj = g(phiJ), e = expected(p.mu, muJ, phiJ); vInv += w * gj * gj * e * (1 - e); dSum += w * gj * (s - e); }
-  const v = 1 / vInv, delta = v * dSum, a = Math.log(p.sigma ** 2), phi2 = p.phi ** 2;
-  const f = x => { const ex = Math.exp(x), d = phi2 + v + ex; return ex * (delta ** 2 - phi2 - v - ex) / (2 * d * d) - (x - a) / (tau ** 2); };
-  let A = a, B;
-  if (delta ** 2 > phi2 + v) B = Math.log(delta ** 2 - phi2 - v);
-  else { let k = 1; while (f(a - k * tau) < 0) k++; B = a - k * tau; }
-  let fA = f(A), fB = f(B);
-  while (Math.abs(B - A) > eps) { const C = A + (A - B) * fA / (fB - fA), fC = f(C); if (fC * fB <= 0) { A = B; fA = fB; } else fA /= 2; B = C; fB = fC; }
-  const sigmaNew = Math.exp(A / 2), phiStar = Math.sqrt(phi2 + sigmaNew ** 2), phiNew = 1 / Math.sqrt(1 / phiStar ** 2 + 1 / v);
-  return raw(p.mu + phiNew ** 2 * dSum, Math.min(phiNew, maxRd / SCALE), sigmaNew);
+  const player = {rating: p.rating, rd: p.rd, volatility: p.sigma};
+  const results = games.map(([mu, phi, score, weight]) => ({
+    opponent: {rating: mu * SCALE + 1500, rd: phi * SCALE},
+    score,
+    weight,
+  }));
+  const rated = rate(player, results, {tau, maxRd, epsilon: eps});
+  return new Player(rated.rating, rated.rd, rated.volatility);
 }
 
 // ---------- ratings ----------

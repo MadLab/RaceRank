@@ -33,7 +33,7 @@ Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://mad
 
 ## What it works out
 
-The library has no runtime dependencies. Import it as `@madlab/racerank` after installing from GitHub. The Node.js CLI accepts CSV or JSON race results.
+RaceRank uses [`@madlab/glicko2`](https://github.com/MadLab/glicko2) for its Glicko-2 rating periods. Import RaceRank as `@madlab/racerank`. The Node.js CLI accepts CSV or JSON race results.
 
 | Function or file | What it does |
 |---|---|
@@ -50,6 +50,8 @@ The library has no runtime dependencies. Import it as `@madlab/racerank` after i
 | `Player`, `update` | Standard Glicko-2, checked against the worked example in Glickman's paper (also as [its own library in 13 languages](https://github.com/MadLab/glicko2)) |
 | `bin/racerank.mjs` | The command line: ranking lists, JSON out and the prediction test, from a JSON or CSV file |
 | `tools/` | Making the rule sets file, a made-up club's results and the example spreadsheet |
+
+RaceRank `0.2.0` installs from GitHub while npm publishing is pending. It pins the tested [Glicko-2 commit recorded in issue #1](https://github.com/MadLab/RaceRank/issues/1). Before an npm release, pin the exact public `@madlab/glicko2` version, update the lockfile, and repeat the parity, CLI, browser and clean-install checks.
 
 ## Example
 
@@ -123,10 +125,10 @@ The library has no runtime dependencies. Import it as `@madlab/racerank` after i
 
 **With a spreadsheet, no code.** Copy the example spreadsheet from [the playground page](https://madlab.github.io/RaceRank/), clear the made-up results as its Read me says, fill in your own, and open it there.
 
-**In your own code.** RaceRank is one small JavaScript file with no dependencies. It runs in browsers, Node, Deno and Cloudflare Workers. It only does the maths: you give it races, it gives back rankings, championships and awards. Reading spreadsheets is up to you (the playground's `web/sheets.js` is one way).
+**In your own code.** RaceRank runs in browsers, Node, Deno and Cloudflare Workers. It only does the maths: you give it races, it gives back rankings, championships and awards. Reading spreadsheets is up to you (the playground's `web/sheets.js` is one way).
 
 ```bash
-npm install github:MadLab/RaceRank#v0.1.0
+npm install --save-exact github:MadLab/RaceRank#v0.2.0
 ```
 
 ```js
@@ -139,11 +141,14 @@ const out = compute(races, "2026-12-31");
 console.log(out.rankings, out.championships, out.awards);
 ```
 
-Or straight from a web page, with no install:
+For a browser build, run `npm ci` and `npm run build:playground`, then serve `_site/` over HTTP. The build copies the installed Glicko-2 module into the playground, where an import map resolves it locally. Pages deploys the same build. A page served from that directory can use the same imports:
 
 ```html
+<script type="importmap">
+  {"imports": {"@madlab/racerank": "./js/racerank.js", "@madlab/glicko2": "./js/glicko2.js"}}
+</script>
 <script type="module">
-  import { compute } from "https://cdn.jsdelivr.net/gh/MadLab/RaceRank/js/racerank.js";
+  import { compute } from "@madlab/racerank";
 </script>
 ```
 
