@@ -1,5 +1,9 @@
 name: tests
-on: [push, pull_request]
+# Runs only on pushes to main, not on other branches, tags or pull requests,
+# to save GitHub Actions minutes.
+on:
+  push:
+    branches: [main]
 jobs:
   test:
     runs-on: ubuntu-latest
