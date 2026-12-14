@@ -43,6 +43,6 @@
   "author": "MadLab (https://madlab.com)",
   "license": "Apache-2.0",
   "dependencies": {
-    "@madlab/glicko2": "0.1.0"
+    "@madlab/glicko2": "0.2.0"
   }
 }
