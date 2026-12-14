@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RaceRank · Rating playground</title>
+<meta name="description" content="An open-source, Glicko-2–based algorithm for rating competitors, building rankings and predicting head-to-head outcomes from race results.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 50px;max-width:1200px;background:#f6f5f0;color:#18232f;font:16px/1.5 system-ui}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:14px;border-bottom:1px solid #cdd0cf}header strong{font-size:22px;letter-spacing:-1px;font-style:italic}
+header strong:before{content:"";display:inline-block;vertical-align:middle;background:repeating-linear-gradient(90deg,#e14526 0 7px,transparent 7px 10px);transform:skew(-20deg);width:28px;height:18px;margin-right:10px}
+a{color:inherit;text-underline-offset:4px}nav a{margin-left:15px}h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.06em;margin:36px 0 8px;line-height:1.1}
+h2{font-size:21px;letter-spacing:-.6px;margin:0}p{margin:6px 0 20px;color:#56616a}main{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:30px}
+section,article{border-radius:16px;background:white;padding:24px;border:1px solid #dedfdc;min-width:0}
+article{background:#16242f;color:white;grid-column:1/-1;padding:28px}article p{color:#ced6dc}article .row{flex-wrap:nowrap}
+button,select{font:inherit;border:1px solid #cdd0cf;border-radius:7px;padding:6px 10px;background:white;color:inherit;cursor:pointer}
+button:hover{border-color:#ca3a20}button{font-weight:600;font-size:14px}#add{background:#ce391f;color:white;border:0;padding:10px 18px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:12px 2px;border-bottom:1px solid #ececea;text-align:right}th{font-size:12px;color:#56616a}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}
+section p,small{font-size:14px}#order{margin:14px 0 18px}#order div{padding:7px 0;border-top:1px solid #ececea}
+article select{color:#fff;background:#223545;border-color:#516373}output{font-size:clamp(22px,4vw,40px);font-weight:700;letter-spacing:-1px}#bar{height:14px;background:#7cd7cd;border-radius:4px;overflow:hidden;margin:12px 0 20px}#left{height:100%;background:#ff785a;transition:width .2s}
+#pa{color:#ff937c}#pb{color:#7cd7cd}footer{border:0;color:#52606a}
+@media(max-width:850px){main{grid-template-columns:1fr}section,article{padding:16px}article select{max-width:41%}nav a{margin-left:4px}header strong{font-size:18px}body{padding-inline:3%}}
+</style>
+<script type="importmap">{"imports":{"@madlab/glicko2":"./glicko2.js"}}</script>
+<script type="module" src="./playground.js"></script>
+</head>
+<body>
+<header><strong>RaceRank</strong><nav><a href="https://madlab.github.io/RaceRank-Lab/">RaceRank Lab</a> <a href="https://github.com/MadLab/RaceRank">GitHub</a></nav></header>
+<h1>RaceRank playground</h1>
+<p>Change a finish order and see how RaceRank updates skill ratings and predictions using Glicko-2.</p>
+<main>
+<section><div class="row"><h2 id="round">Next race</h2><button id="reset">Reset example</button></div>
+<p>Choose a position for each driver. Equal places count as ties.</p>
+<div id="order"></div>
+<div class="row"><button id="add">Record race</button><button id="undo">Undo last race</button></div></section>
+<section><div class="row"><h2>Rankings</h2><small id="count"></small></div>
+<table><thead><tr><th>Driver</th><th>Rating</th><th>Uncertainty</th><th>Score</th></tr></thead><tbody id="board"></tbody></table>
+<p>Score subtracts three times the uncertainty from the rating. Every driver races each week in this example.</p>
+<details><summary>Race history</summary><ol id="history"></ol></details></section>
+<article><h2>Head-to-head prediction</h2>
+<p>Choose two drivers to compare their chances of finishing ahead of each other.</p>
+<div class="row"><select id="a" aria-label="First driver"></select>vs<select id="b" aria-label="Second driver"></select></div>
+<div class="row"><output id="pa"></output><output id="pb"></output></div>
+<div id="bar"><div id="left"></div></div>
+<small id="forecast" aria-live="polite"></small></article>
+</main>
+<footer><a href="https://github.com/MadLab/RaceRank/blob/main/docs/why.md">How the algorithm works</a><a href="https://madlab.github.io/RaceRank-Lab/">Test your own season in RaceRank Lab →</a></footer>
+</body></html>

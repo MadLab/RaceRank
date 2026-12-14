@@ -1,0 +1,48 @@
+{
+  "name": "@madlab/racerank",
+  "version": "0.3.0",
+  "description": "An open-source, Glicko-2–based algorithm for rating competitors, building rankings and predicting head-to-head outcomes from race results.",
+  "type": "module",
+  "main": "./js/algorithm.js",
+  "exports": {
+    ".": "./js/algorithm.js",
+    "./algorithm": "./js/algorithm.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "js/algorithm.js",
+    "js/defaults.js",
+    "docs/why.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/demo.mjs",
+    "build:playground": "node tools/build-playground.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "racing",
+    "rating",
+    "ranking",
+    "glicko",
+    "glicko-2",
+    "rc",
+    "karting",
+    "esports"
+  ],
+  "homepage": "https://madlab.github.io/RaceRank/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MadLab/RaceRank.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MadLab/RaceRank/issues"
+  },
+  "author": "MadLab (https://madlab.com)",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@madlab/glicko2": "0.1.0"
+  }
+}
