@@ -1,15 +1,16 @@
 # RaceRank
 
-An open-source, Glicko-2–based algorithm for rating competitors, building rankings and predicting head-to-head outcomes from race results.
+RaceRank calculates skill ratings, uncertainty and head-to-head probabilities from ordered results. It uses weighted [Glicko-2](https://github.com/MadLab/glicko2) updates. Each competitor needs a stable ID and a finishing place.
 
-[Try the interactive playground](https://madlab.github.io/RaceRank/) · [Benchmark your season in RaceRank Lab](https://madlab.github.io/RaceRank-Lab/)
+[Playground](https://madlab.github.io/RaceRank/) · [Benchmark methods and results](https://madlab.github.io/RaceRank-Lab/)
 
-The algorithm runs in memory and depends only on [Glicko-2](https://github.com/MadLab/glicko2).
+## Install
 
-## Try it
+```sh
+npm install @madlab/racerank
+```
 
-From this checkout with Node.js 20 or newer, run `npm ci`, `npm test` and `npm run demo`.
-To use this checkout in a neighboring project, run `npm install ../RaceRank` there.
+## Example
 
 ```js
 import { Ranking, winChance } from "@madlab/racerank";
@@ -40,6 +41,6 @@ The package root and `@madlab/racerank/algorithm` export the same ES module.
 
 ## Run the playground locally
 
-Run `npm run build:playground` and serve `_site/` with a local HTTP server. The playground uses the same algorithm as the package. Its UI stays outside the npm distribution.
+From a checkout with Node.js 20 or newer, run `npm ci` and `npm test`. Run `npm run demo` for the terminal example. Run `npm run build:playground` and serve `_site/` with a local HTTP server. The playground uses the same algorithm as the package. Its UI stays outside the npm distribution.
 
 Apache 2.0. Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com).
