@@ -41,7 +41,7 @@ The package root and `@madlab/racerank/algorithm` export the same ES module.
 
 ## Optional rating policies
 
-These options are available in the source tree. The npm release at 0.3.0 predates them.
+These options require `@madlab/racerank` 0.4.0 or newer.
 
 Pass a third argument to `new Ranking(settings, visitors, options)`. The same options are the last
 argument of `overall` and `byClass`. Existing calls keep calendar weeks and the default weights.

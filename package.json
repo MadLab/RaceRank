@@ -1,6 +1,6 @@
 {
   "name": "@madlab/racerank",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "An open-source, Glicko-2–based algorithm for rating competitors, building rankings and predicting head-to-head outcomes from race results.",
   "type": "module",
   "main": "./js/algorithm.js",
