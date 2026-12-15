@@ -28,7 +28,8 @@ test("each JSON checkpoint resumes exactly, including visitors, stage results an
     assert.deepEqual(next,expected);
     assert.deepEqual(next.leaderboard(cutoff),expected.leaderboard(cutoff));
     assert.deepEqual(next.leaderboard(cutoff,true),expected.leaderboard(cutoff,true));
-    assert.equal(original.racesHeld,i);
+    // The solo field on June 26 has no comparison and opens no attendance.
+    assert.equal(original.racesHeld, [0,1,2,3,4,4,5][i]);
   }
 });
 
@@ -61,7 +62,10 @@ test("malformed checkpoints fail before they can be used for new results",()=>{
     s=>s.rules.rating.extra=0,
     s=>s.visitors.push("v"),
     s=>s.racesHeld=0,
-    s=>s.latestWeek--,
+    s=>s.latestDate="2026-07-23",
+    s=>s.latestDate="2026-07-25",
+    s=>s.version=1,
+    s=>s.racesHeld++,
     s=>s.players.push(s.players[0]),
     s=>s.players[0][1]=Infinity,
     s=>s.players[0][2]=0,

@@ -22,7 +22,8 @@ function predict() {
   const a = get("a").value, b = get("b").value;
   for (const option of get("a").options) option.disabled = option.value === b;
   for (const option of get("b").options) option.disabled = option.value === a;
-  const x = ranking.on(a, asOf), y = ranking.on(b, asOf);
+  const next = date(results.length);
+  const x = ranking.prior(a, next), y = ranking.prior(b, next);
   const percent = Math.round(100 * winChance(x.rating, x.rd, y.rating, y.rd));
   get("pa").textContent = percent + "%";
   get("pb").textContent = (100-percent) + "%";
