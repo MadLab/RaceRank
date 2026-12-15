@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {Ranking,Player,safeUpdate,byClass,overall} from "@madlab/racerank";
+import {Ranking,Player,safeUpdate,byClass,idle} from "@madlab/racerank";
 
 const date="2026-01-05", finish=[["a",1],["b",2]], speed=[["b",1],["a",2]];
 const event={date,finish,speed};
@@ -52,25 +52,41 @@ test("combined field exclusions retain original field size and legs update toget
   assert.equal(ranking.racesHeld,1);
 });
 
-test("active weeks advance once per week with results, independently per class",()=>{
+test("calendar weeks keep advancing across class pauses and frozen rows stay fixed",()=>{
   const events=[{date,finish},{date:"2026-03-02",finish:[["b",1],["c",2]]},
     {date:"2026-03-04",finish:[["b",1],["c",2]]}];
   const asOf="2026-11-02";
-  const active=overall(events,asOf,{},[],{clock:"active"});
-  const calendar=overall(events,asOf);
-  assert.equal(active.activeWeeks.length,2);
-  assert.equal(active.on("a","2026-03-02",true).rd,active.players.get("a").rd);
-  assert.ok(active.on("a",asOf).rd<calendar.on("a",asOf).rd);
-  assert.ok(active.on("a",asOf).rd>active.players.get("a").rd);
-  assert.equal(active.on("b",asOf).rd,active.players.get("b").rd);
-  const classes=byClass(events.map((e,i)=>({...e,class:i?"two":"one"})),asOf,{},[],{clock:"active"});
-  assert.equal(classes.one.on("a",asOf).rd,classes.one.players.get("a").rd);
-  assert.throws(()=>active.addEvent(event),/chronological/);
+  const classes=byClass(events.map((e,i)=>({...e,class:i?"two":"one"})),asOf);
+  const ranking=classes.one;
+  const frozen=ranking.leaderboard(date);
+  const early=ranking.on("a",date);
+  assert.equal(ranking.on("a","2026-01-11").rd,early.rd);
+  assert.equal(ranking.on("a","2026-01-12",true).rd,early.rd);
+  assert.ok(ranking.on("a","2026-01-12").rd>early.rd);
+  assert.ok(ranking.on("a",asOf).rd>early.rd);
+  assert.equal(ranking.on("a",asOf).rating,early.rating);
+  assert.deepEqual(ranking.leaderboard(date),frozen);
+  assert.throws(()=>classes.two.addEvent(event),/chronological/);
+  assert.throws(()=>new Ranking({},[],{clock:"active"}),/calendar weeks/);
+});
+
+test("returning after four calendar weeks grows uncertainty for three idle periods before updating",()=>{
+  const ranking=new Ranking();
+  ranking.addEvent({date,finish});
+  const start=ranking.players.get("a").copy();
+  const opponent=ranking.players.get("b").copy();
+  for (let i=0;i<3;i++) {
+    idle(start,ranking.cfg.max_rd);
+    idle(opponent,ranking.cfg.max_rd);
+  }
+  const expected=safeUpdate(start,[[opponent.mu,opponent.phi,1,1]],ranking.cfg);
+  ranking.addEvent({date:"2026-02-02",finish});
+  assert.deepEqual(ranking.players.get("a"),expected);
 });
 
 test("bad weights and field definitions fail before changing state",()=>{
   let bad=false;
-  const ranking=new Ranking({},[],{clock:"active",comparisonWeight:()=>bad?NaN:1});
+  const ranking=new Ranking({},[],{comparisonWeight:()=>bad?NaN:1});
   ranking.addEvent(event);
   const before=snapshot(ranking);
   bad=true;
@@ -79,7 +95,9 @@ test("bad weights and field definitions fail before changing state",()=>{
   assert.throws(()=>ranking.addEvent({date,fields:[{stage:"grid",order:finish}]}),/stage/);
   assert.deepEqual(snapshot(ranking),before);
   assert.equal(ranking.racesHeld,1);
-  assert.equal(ranking.activeWeeks.length,1);
+  bad=false;
+  ranking.addEvent({...event,date:"2026-02-02"});
+  assert.equal(ranking.racesHeld,2);
 });
 
 test("visitor comparison fields are one-way and use the complete field for visitors",()=>{
@@ -87,4 +105,22 @@ test("visitor comparison fields are one-way and use the complete field for visit
   const r=new Ranking({},["v"],{comparisonWeight:({pilot,opponent})=>{calls.push(pilot+opponent);return 1;}});
   r.addEvent({date,fields:[{stage:"finish",order:[...finish,["v",3]]}]});
   assert.deepEqual(calls.sort(),["ab","ba","va","vb"]);
+});
+
+test("a fork resumes at full precision and isolates later changes",()=>{
+  const rank=new Ranking({},[],{stageRatings:true});
+  rank.addEvent(event);
+  const branch=rank.fork();
+  const original=rank.leaderboard(date);
+  const second={date:"2026-02-02",finish};
+  branch.addEvent(second);
+  rank.addEvent(second);
+  assert.deepEqual(branch.leaderboard(second.date),rank.leaderboard(second.date));
+  branch.players.get("a").mu=0;
+  branch.stageRatings.get("a").finish=0;
+  branch.events.clear();
+  assert.ok(rank.stageRatings.get("a").finish>0);
+  assert.equal(rank.events.get("a"),2);
+  assert.ok(original.every(row=>row.events===1));
+  assert.notEqual(rank.players.get("a").mu,0);
 });

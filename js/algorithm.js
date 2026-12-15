@@ -26,6 +26,12 @@ export function loadRules(rules = {}, changes = {}) {
       if (!Object.hasOwn(defaults, key)) throw new Error("Unknown RaceRank setting: " + key);
     }
   }
+  for (const {rating, predict} of [rules, changes]) {
+    if (rating && ("leaderboard_rd_multiplier" in rating || "missed_race_fade" in rating) ||
+        predict && ("shown_min" in predict || "shown_max" in predict)) {
+      throw new Error("Apply display settings to the returned ratings or probabilities.");
+    }
+  }
   return merge(merge(defaults, rules), changes);
 }
 
@@ -109,12 +115,94 @@ export function safeUpdate(p, games, cfg) {
   return raw(p.mu + phiNew ** 2 * dSum, Math.min(phiNew, cfg.max_rd / SCALE), sigma);
 }
 
+// The portable form stores raw Glicko coordinates. Converting to a displayed
+// rating and back would round them. Map insertion order affects newcomer means.
+function check(ok, field) {
+  if (!ok) throw new TypeError("Invalid RaceRank checkpoint " + field);
+}
+const hasKeys = (obj, keys) => isObj(obj) && Object.keys(obj).length === keys.length &&
+  keys.every(k => Object.hasOwn(obj, k));
+const validId = id => typeof id === "string" && id.length > 0;
+const positive = n => Number.isFinite(n) && n > 0;
+const validDate = date => typeof date === "string" && /^\d{4}-\d\d-\d\d$/.test(date) &&
+  Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
+
+function checkRules(rules) {
+  check(hasKeys(rules, Object.keys(defaults)), "rules");
+  for (const [group, settings] of Object.entries(defaults)) {
+    const values = rules[group];
+    check(hasKeys(values, Object.keys(settings)), group);
+    for (const [key, value] of Object.entries(values)) {
+      if (key === "newcomer_at_class_average") check(typeof value === "boolean", key);
+      else if (key === "starting_rating") check(Number.isFinite(value), key);
+      else if (key === "max_volatility" || key === "age_half_life_years") check(value === null || positive(value), key);
+      else if (group !== "rating" || key === "speed_weight") check(Number.isFinite(value) && value >= 0, key);
+      else check(positive(value), key);
+    }
+  }
+}
+
+function readCheckpoint(data, restore) {
+  check(hasKeys(data, ["version", "rules", "visitors", "racesHeld", "latestWeek", "players", "stages"]) &&
+    data.version === 1, "format");
+  const {rules, visitors, racesHeld, latestWeek, players, stages} = data;
+  checkRules(rules);
+  check(Array.isArray(visitors) && visitors.every(validId) && new Set(visitors).size === visitors.length, "visitors");
+  check(Number.isSafeInteger(racesHeld) && racesHeld >= 0 && (racesHeld === 0 ? latestWeek === null :
+    Number.isSafeInteger(latestWeek) && latestWeek >= 0 && latestWeek <= week("9999-12-31")), "calendar");
+  check(Array.isArray(players) && (stages === null || Array.isArray(stages)), "rows");
+  const result = restore ? new Ranking(rules, visitors, stages === null ? {} : {stageRatings: true}) : null;
+  if (result) {
+    result.racesHeld = racesHeld;
+    if (racesHeld) result.latestWeek = latestWeek;
+  }
+  const seen = new Set(), latest = new Set(), dates = new Map();
+  for (const row of players) {
+    check(Array.isArray(row) && row.length === 7, "player row");
+    const [id, mu, phi, sigma, date, events, raceAt] = row;
+    check(validId(id) && !seen.has(id), "player ID");
+    seen.add(id);
+    check(Number.isFinite(mu) && Number.isFinite(mu * SCALE) && positive(phi) &&
+      Number.isFinite(phi * SCALE) && positive(sigma), "player state");
+    check(Number.isSafeInteger(events) && Number.isSafeInteger(raceAt) &&
+      events > 0 && events <= raceAt && raceAt <= racesHeld, "activity");
+    // All competitors last seen in a given event must agree on its date.
+    if (!dates.has(raceAt)) {
+      check(validDate(date), "date");
+      dates.set(raceAt, {date, period: week(date)});
+    }
+    const event = dates.get(raceAt);
+    check(event.date === date && event.period <= latestWeek, "event date");
+    if (raceAt === racesHeld) {
+      check(event.period === latestWeek, "last event");
+      if (stages !== null) latest.add(id);
+    }
+    if (result) {
+      result.players.set(id, raw(mu, phi, sigma));
+      result.lastWeek.set(id, event.period);
+      result.lastDate.set(id, date);
+      result.events.set(id, events);
+      result.raceAt.set(id, raceAt);
+    }
+  }
+  if (stages !== null) {
+    for (const row of stages) {
+      check(Array.isArray(row) && row.length === 3 && latest.delete(row[0]), "stage participant");
+      const [id, finish, speed] = row;
+      check((finish === null || Number.isFinite(finish)) && (speed === null || Number.isFinite(speed)) &&
+        (finish !== null || speed !== null), "stage ratings");
+      if (result) result.stageRatings.set(id, {finish, speed});
+    }
+    check(!latest.size, "missing stages");
+  }
+  return result;
+}
+
 /** The ratings of one class (or a whole discipline), built by replaying its events in date order. */
 export class Ranking {
   constructor(rules, visitors = [], options = {}) {
-    if (!["calendar","active"].includes(options.clock ?? "calendar")) throw new TypeError("Unknown rating clock");
+    if ("clock" in options) throw new TypeError("Ratings use calendar weeks. Remove the clock option.");
     this.options = {...options};
-    this.activeWeeks = [];
     if (options.stageRatings) this.stageRatings = new Map();
     this.rules = loadRules(rules);
     this.cfg = {...this.rules.rating, practice_weight: this.rules.practice.weight};
@@ -122,16 +210,48 @@ export class Ranking {
     this.players = new Map(); this.lastWeek = new Map(); this.lastDate = new Map(); this.events = new Map();
     this.racesHeld = 0; this.raceAt = new Map();
   }
+  /** Independent in-memory checkpoint. Policy callbacks must be pure. */
+  fork() {
+    const copy = new Ranking(this.rules, this.visitors, this.options);
+    copy.cfg = {...this.cfg};
+    for (const [id, player] of this.players) copy.players.set(id, player.copy());
+    for (const key of ["lastWeek", "lastDate", "events", "raceAt"]) copy[key] = new Map(this[key]);
+    copy.racesHeld = this.racesHeld;
+    copy.latestWeek = this.latestWeek;
+    if (this.stageRatings) copy.stageRatings = structuredClone(this.stageRatings);
+    return copy;
+  }
+  /** Export portable data for resuming the same sequence and rating policy. */
+  snapshot() {
+    check(Object.keys(this.options).every(k => k === "stageRatings"), "options. Use fork() for callbacks.");
+    const expected = {...this.rules.rating, practice_weight: this.rules.practice.weight};
+    check(hasKeys(this.cfg, Object.keys(expected)) &&
+      Object.keys(expected).every(k => this.cfg[k] === expected[k]), "modified settings");
+    const data = {
+      version: 1,
+      rules: structuredClone(this.rules),
+      visitors: [...this.visitors],
+      racesHeld: this.racesHeld,
+      latestWeek: this.latestWeek ?? null,
+      players: Array.from(this.players, ([id, p]) => [
+        id, p.mu, p.phi, p.sigma, this.lastDate.get(id), this.events.get(id), this.raceAt.get(id)
+      ]),
+      stages: this.stageRatings ? Array.from(this.stageRatings, ([id, s]) => [id, s.finish, s.speed]) : null,
+    };
+    readCheckpoint(data, false);
+    return data;
+  }
+  /** Restore an independent ranking from a checked JSON checkpoint. */
+  static restore(data) {
+    return readCheckpoint(data, true);
+  }
   replay(events, asOf) {
     for (const ev of [...events].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)) if (ev.date <= asOf) this.addEvent(ev, asOf);
     return this;
   }
   addEvent(ev, asOf = ev.date) {
-    const cfg = this.cfg, calendarWeek = week(ev.date);
-    const active = this.options.clock === "active";
-    const previous = this.activeWeeks.at(-1);
-    if (active && calendarWeek < previous) throw new RangeError("Active weeks require chronological events");
-    const w = active ? this.activeWeeks.length - Number(calendarWeek === previous) : calendarWeek;
+    const cfg = this.cfg, w = week(ev.date);
+    if (w < this.latestWeek) throw new RangeError("Supply events in chronological order");
     let weight = ev.practice ? cfg.practice_weight : 1;
     if (cfg.age_half_life_years) weight *= 0.5 ** (Math.max(0, days(ev.date, asOf) / 365.25) / cfg.age_half_life_years);
     const fields = [
@@ -158,25 +278,36 @@ export class Ranking {
     }
 
     // Stage changes locally. A failed policy callback must leave the ranking intact.
-    const before = new Map(this.players);
+    // Only this field needs a copy. Compute the pre-event class mean at most once.
+    const before = new Map();
+    let prior;
     const newcomer = () => {
-      const act = [...before].filter(([o]) => !this.visitors.has(o) && w - (this.lastWeek.get(o) ?? -1e9) <= 52).map(([, q]) => q.rating);
-      const start = act.length && cfg.newcomer_at_class_average ? act.reduce((s, x) => s + x, 0) / act.length : cfg.starting_rating;
-      return new Player(start, cfg.starting_rd, cfg.starting_volatility);
+      if (prior === undefined) {
+        let sum = 0, count = 0;
+        if (cfg.newcomer_at_class_average) {
+          for (const [id, player] of this.players) {
+            if (this.visitors.has(id) || w - this.lastWeek.get(id) > 52) continue;
+            sum += player.rating;
+            count++;
+          }
+        }
+        prior = count ? sum / count : cfg.starting_rating;
+      }
+      return new Player(prior, cfg.starting_rd, cfg.starting_volatility);
     };
     for (const p of Object.keys(games)) {
-      if (!before.has(p)) before.set(p, newcomer());
+      if (!this.players.has(p)) before.set(p, newcomer());
       else {
-        const q = before.get(p).copy();
+        const q = this.players.get(p).copy();
         for (let k = 0; k < w - this.lastWeek.get(p) - 1; k++) idle(q, cfg.max_rd);
         before.set(p,q);
       }
     }
-    const fresh = newcomer(), next = new Map(), stages = new Map();
+    const next = new Map(), stages = new Map();
     for (const [p, gl] of Object.entries(games)) {
       const player = before.get(p);
       const weighted = gl.map(([o,score,wt,stage]) => {
-        const rival = before.get(o) ?? fresh;
+        const rival = before.get(o) ?? this.players.get(o) ?? newcomer();
         const factor = this.options.comparisonWeight ? this.options.comparisonWeight({
           pilot:p, opponent:o, score, stage, rating:player.rating, opponentRating:rival.rating
         }) : 1;
@@ -192,7 +323,7 @@ export class Ranking {
         stages.set(p,parts);
       }
     }
-    if (active && calendarWeek !== previous) this.activeWeeks.push(calendarWeek);
+    this.latestWeek = w;
     this.racesHeld++;
     if (this.options.stageRatings) this.stageRatings = stages;
     for (const [p,q] of next) {
@@ -206,22 +337,24 @@ export class Ranking {
   /** A copy of a pilot's rating on a date: uncertainty grown for the weeks since they last raced. */
   on(pilot, date, untilWeekBefore = false) {
     const q = this.players.get(pilot).copy();
-    const cutoff = week(date) - (untilWeekBefore ? 1 : 0);
-    const w = this.options.clock === "active" ? this.activeWeeks.findLastIndex(value => value <= cutoff) : cutoff;
+    const w = week(date) - (untilWeekBefore ? 1 : 0);
     for (let k = 0; k < w - this.lastWeek.get(pilot); k++) idle(q, this.cfg.max_rd);
     return q;
   }
-  /** The ranking list, best first: the locals, or with visitors = true the visitors' own list. */
+  /** Full precision rating and activity for one competitor at the cutoff. */
+  state(pilot, asOf) {
+    const q = this.on(pilot, asOf);
+    return {pilot, rating: q.rating, uncertainty: q.rd, volatility: q.sigma,
+      events: this.events.get(pilot), last_raced: this.lastDate.get(pilot),
+      missed: this.racesHeld - this.raceAt.get(pilot)};
+  }
+  /** Local competitors by raw rating, or the visitors' own list. */
   leaderboard(asOf, visitors = false) {
-    const cfg = this.cfg, rows = [], r1 = x => Math.round(x * 10) / 10;
+    const rows = [];
     for (const p of this.players.keys()) {
-      if (this.visitors.has(p) !== visitors) continue;
-      const q = this.on(p, asOf), mr = cfg.missed_race_fade;
-      const fade = mr ? Math.min(mr.max_points, mr.points_per_race * (this.racesHeld - this.raceAt.get(p))) : 0;
-      rows.push({pilot: p, score: r1(q.rating - cfg.leaderboard_rd_multiplier * q.rd - fade), rating: r1(q.rating), uncertainty: r1(q.rd),
-                 events: this.events.get(p), last_raced: this.lastDate.get(p), missed_race_fade: fade});
+      if (this.visitors.has(p) === visitors) rows.push(this.state(p, asOf));
     }
-    return rows.sort((a, b) => b.score - a.score);
+    return rows.sort((a, b) => b.rating - a.rating);
   }
 }
 
@@ -245,9 +378,4 @@ export function winChance(ratingA, rdA, ratingB, rdB, rules) {
   const gg = 1 / Math.sqrt(1 + 3 * q * q * (rdA ** 2 + rdB ** 2) / Math.PI ** 2), p0 = 1 / (1 + 10 ** (-gg * (ratingA - ratingB) / 400));
   const s = pr.pull + pr.pull_per_100_uncertainty * Math.max(0, Math.max(rdA, rdB) - pr.pull_from_uncertainty) / 100;
   return 1 / (1 + Math.exp(-Math.log(p0 / (1 - p0)) / s));
-}
-/** The chance as shown: a whole percent rounded toward 50, kept between 10 and 90. */
-export function shown(p, rules) {
-  const pr = predictionSettings(rules), v = p * 100;
-  return Math.min(pr.shown_max, Math.max(pr.shown_min, v >= 50 ? Math.floor(v) : Math.ceil(v)));
 }

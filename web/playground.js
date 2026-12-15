@@ -45,9 +45,9 @@ function render() {
     return li;
   }));
   get("board").replaceChildren();
-  for (const {pilot,rating,uncertainty,score} of ranking.leaderboard(asOf)) {
+  for (const {pilot,rating,uncertainty,events} of ranking.leaderboard(asOf)) {
     const row = get("board").insertRow();
-    for (const value of [pilot,rating,uncertainty,score]) row.insertCell().textContent = value;
+    for (const value of [pilot,rating.toFixed(1),uncertainty.toFixed(1),events]) row.insertCell().textContent = value;
   }
   predict();
 }

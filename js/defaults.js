@@ -8,12 +8,7 @@ export const defaults = {
     "max_volatility": 0.15,
     "speed_weight": 1.0,
     "age_half_life_years": 4,
-    "newcomer_at_class_average": true,
-    "leaderboard_rd_multiplier": 3,
-    "missed_race_fade": {
-      "points_per_race": 3,
-      "max_points": 150
-    }
+    "newcomer_at_class_average": true
   },
   "practice": {
     "weight": 1
@@ -21,8 +16,6 @@ export const defaults = {
   "predict": {
     "pull": 1.1,
     "pull_per_100_uncertainty": 0.6,
-    "pull_from_uncertainty": 60,
-    "shown_min": 10,
-    "shown_max": 90
+    "pull_from_uncertainty": 60
   }
 };

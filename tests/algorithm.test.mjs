@@ -11,8 +11,10 @@ test("both exports expose the same rating algorithm", () => {
   }
   assert.deepEqual(Object.keys(root.loadRules()), ["rating", "practice", "predict"]);
   assert.throws(() => root.loadRules({championship: {}}), /Unknown/);
-  root.loadRules().rating.missed_race_fade.max_points = 0;
-  assert.equal(root.loadRules().rating.missed_race_fade.max_points, 150);
+  root.loadRules().rating.starting_rating = 0;
+  assert.equal(root.loadRules().rating.starting_rating, 1500);
+  assert.throws(() => root.loadRules({rating:{missed_race_fade:null}}), /display/);
+  assert.equal("shown" in root, false);
 });
 
 test("forecast probabilities match the original reference values", () => {
@@ -20,7 +22,6 @@ test("forecast probabilities match the original reference values", () => {
   input.forEach((args, i) => {
     const p = root.winChance(...args);
     assert.ok(Math.abs(p - output[i][0]) < 1e-12);
-    assert.equal(root.shown(p), output[i][1]);
   });
 });
 
