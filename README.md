@@ -2,7 +2,7 @@
 
 RaceRank calculates skill ratings, uncertainty and head-to-head probabilities from ordered results. It uses weighted [Glicko-2](https://github.com/MadLab/glicko2) updates. A race can supply a finish order, a speed order or both. Each entry needs a stable competitor ID and a place in that order.
 
-[Playground](https://madlab.github.io/RaceRank/) · [Benchmark methods and results](https://madlab.github.io/RaceRank-Lab/)
+[Playground](https://madlab.github.io/RaceRank/) · [Benchmark methods and results](https://madlab.github.io/RaceRank-Lab/) · [RaceRank Pro](https://madlab.github.io/RaceRank/pro/)
 
 ## Install
 

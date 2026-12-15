@@ -1,6 +1,7 @@
 import {copyFile, mkdir} from "node:fs/promises";
 
-await mkdir("_site", {recursive: true});
+await mkdir("_site/pro", {recursive: true});
+await copyFile("web/pro/index.html", "_site/pro/index.html");
 for (const file of ["web/index.html", "web/playground.js", "js/algorithm.js", "js/defaults.js", "LICENSE"]) {
   await copyFile(file, "_site/" + file.split("/").at(-1));
 }
