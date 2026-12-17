@@ -2,7 +2,7 @@
 
 RaceRank calculates skill ratings, uncertainty and head-to-head probabilities from ordered results. It uses weighted [Glicko-2](https://github.com/MadLab/glicko2) updates. A race can supply a finish order, a speed order or both. Each entry needs a stable competitor ID and a place in that order.
 
-[Playground](https://madlab.github.io/RaceRank/) · [Benchmark methods and results](https://madlab.github.io/RaceRank-Lab/) · [RaceRank Pro](https://madlab.github.io/RaceRank/pro/)
+[Playground](https://madlab.github.io/RaceRank/) · [Benchmark methods and results](https://madlab.github.io/RaceRank-Lab/) · [RaceRank Pro](https://madlab.github.io/RaceRank/pro/) · [Changelog](https://github.com/MadLab/RaceRank/blob/main/CHANGELOG.md)
 
 ## Install
 
@@ -27,6 +27,8 @@ const a = ranking.prior("a", nextRace);
 const b = ranking.prior("b", nextRace);
 const probability = winChance(a.rating, a.rd, b.rating, b.rd);
 ```
+
+In the first race, `b` and `c` share second place. In the second race, `b` wins outright. The forecast uses both results and accounts for the week between the second race and the next one.
 
 The package root and `@madlab/racerank/algorithm` export the same ES module.
 
@@ -110,4 +112,14 @@ When resuming a saved checkpoint, use the same RaceRank version and keep the ori
 
 From a checkout with Node.js 20 or newer, run `npm ci` and `npm test`. Run `npm run demo` for the terminal example. Run `npm run build:playground` and serve `_site/` with a local HTTP server. The playground uses the same algorithm as the package. Its UI stays outside the npm distribution.
 
-Apache 2.0. Made by [Robert Gentel](https://github.com/robertgentel) at [MadLab](https://madlab.com).
+In the [playground](https://madlab.github.io/RaceRank/), give Avery and Mina first place and Casey third. Select **Record race**. Check their head-to-head forecast. Select **Undo last race**, put Avery second and compare the two forecasts.
+
+## Related projects
+
+- [Glicko-2](https://github.com/MadLab/glicko2) provides the rating updates RaceRank builds on.
+- [Open Race Record](https://robertgentel.github.io/open-race-record/spec/guide.html) stores races, finish orders and seasons.
+- [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/) compares predictions from RaceRank and other models on the same results.
+
+---
+
+Created by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com). [Apache 2.0](LICENSE)
